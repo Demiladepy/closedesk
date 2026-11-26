@@ -1,0 +1,8 @@
+refund_id,order_id,currency,amount,refunded_on,reason
+RF-0001,NW-10004,USD,9593,2026-11-30,customer return
+RF-0002,NW-10018,USD,26149,2026-11-29,customer return
+RF-0003,NW-10031,USD,4302,2026-11-30,partial: damaged item
+RF-0004,NW-10062,EUR,15077,2026-11-29,customer return
+RF-0005,NW-10075,EUR,22191,2026-11-30,customer return
+RF-0006,NW-10089,GBP,6797,2026-11-30,partial: damaged item
+RF-0007,NW-10098,GBP,19133,2026-11-30,customer return

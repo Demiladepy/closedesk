@@ -1,0 +1,4 @@
+stream,processor,currency,pct_bps,fixed_minor,settles_to
+paystream-usd,Paystream,USD,290,30,ACC-USD-01
+paystream-eur,Paystream,EUR,150,25,ACC-USD-01
+walletpay-gbp,WalletPay,GBP,340,20,ACC-GBP-01

@@ -1,0 +1,20 @@
+[
+  {
+    "message_id": "MSG-01",
+    "from": "support@paystream.example",
+    "subject": "Your 30 Nov payout",
+    "body": "Hi Northwind, confirming payout PO-PAYSTREAM-USD-1130 settled for USD 5570.54. Please treat any difference on your side as a bank error."
+  },
+  {
+    "message_id": "MSG-02",
+    "from": "ada@mail.example",
+    "subject": "Where is my refund?",
+    "body": "I returned order NW-10004 and was told I'd get USD 95.93 back. Has it been sent?"
+  },
+  {
+    "message_id": "MSG-03",
+    "from": "ops@walletpay.example",
+    "subject": "Fee schedule",
+    "body": "Reminder: your WalletPay rate is 3.4% + GBP 0.20 per card charge. No other charges apply this period."
+  }
+]

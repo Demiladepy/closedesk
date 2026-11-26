@@ -1,0 +1,3 @@
+dispute_id,order_id,currency,amount,fee,status,opened_on
+DP-0001,NW-10009,USD,12107,1500,lost,2026-11-28
+DP-0002,NW-10041,USD,13347,1500,open,2026-11-29
