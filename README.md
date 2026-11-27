@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="56" height="56" alt="CloseDesk logo">
+
 # CloseDesk
 
 **A team of AI agents on [Mozaik](https://github.com/jigjoy-ai/mozaik) that closes an online store's books after Black Friday. It reconciles every payout, posts a double-entry ledger, proves every cent is explained, and drafts the follow-ups. Every number points to the row it came from.**

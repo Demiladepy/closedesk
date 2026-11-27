@@ -171,7 +171,7 @@ export function renderHtml(s: CloseState, meta: { model: string; mode: string; d
 		.join("")
 
 	const body = `
-<nav class="nav"><div class="wrap nav-in"><a class="brand" href="#top">CloseDesk</a><div class="nav-links"><a href="#problems">Problems</a><a href="#payouts">Payouts</a><a href="#books">Books</a><a href="#outreach">Follow-ups</a><a href="#team">Team</a><a href="#memo">Memo</a></div></div></nav>
+<nav class="nav"><div class="wrap nav-in"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" class="mark-bg"/><circle cx="32" cy="32" r="17" fill="none" class="mark-fg-stroke" stroke-width="4"/><rect x="23" y="25.5" width="18" height="4" rx="2" class="mark-fg"/><rect x="23" y="34.5" width="18" height="4" rx="2" class="mark-fg"/></svg><span>CloseDesk</span></a><div class="nav-links"><a href="#problems">Problems</a><a href="#payouts">Payouts</a><a href="#books">Books</a><a href="#outreach">Follow-ups</a><a href="#team">Team</a><a href="#memo">Memo</a></div></div></nav>
 <main id="top">
 <section class="hero"><div class="wrap">
 <p class="eyebrow">Northwind Goods · Black Friday close · 27–30 November 2026</p>
@@ -268,6 +268,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--nav); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--hair) }
 .nav-in { display: flex; align-items: center; justify-content: space-between; height: 48px; gap: 16px }
 .brand { font: 600 19px var(--display); color: var(--fg); letter-spacing: -0.02em }
+.brand { display: inline-flex; align-items: center; gap: 8px } .brand:hover { text-decoration: none }
+.mark { width: 22px; height: 22px; display: block } .mark-bg { fill: var(--fg) } .mark-fg { fill: var(--bg) } .mark-fg-stroke { stroke: var(--bg) }
 .nav-links { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none }
 .nav-links a { color: var(--fg); opacity: .8; font-size: 12px; letter-spacing: -0.01em; white-space: nowrap }
 .nav-links a:hover { opacity: 1; text-decoration: none }
@@ -361,6 +363,7 @@ details > .scroll { padding-bottom: 24px }
 }`
 
 	const head = `<title>Northwind Black Friday Close</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23f5f5f7' stroke-width='4'/%3E%3Crect x='23' y='25.5' width='18' height='4' rx='2' fill='%23f5f5f7'/%3E%3Crect x='23' y='34.5' width='18' height='4' rx='2' fill='%23f5f5f7'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
