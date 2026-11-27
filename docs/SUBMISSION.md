@@ -6,11 +6,11 @@
 
 **Repository URL:** https://github.com/Demiladepy/closedesk
 
-**Live deployment URL:** (your Vercel URL)
+**Live deployment URL:** https://closedesk-brown.vercel.app (interactive demo: https://closedesk-brown.vercel.app/demo)
 
-**Demo or video URL:** upload `docs/demo/closedesk-demo.mp4` (89 s, 1080p, piano bed, no voiceover) to YouTube as *Unlisted* and paste the link.
+**Demo or video URL:** https://youtu.be/qkzr3qguKMA
 
-**Screenshots (4):** `docs/screenshots/1-verdict.png`, `2-agents-in-parallel.png`, `3-problems-by-who-acts.png`, `4-books-proof.png`
+**Screenshots (4):** `docs/screenshots/1-verdict.png`, `2-agents-in-parallel.png`, `5-proof-verified.png`, `6-proof-caught.png`
 
 ---
 

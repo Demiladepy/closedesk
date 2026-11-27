@@ -10,7 +10,7 @@
 
 [![ci](https://github.com/Demiladepy/closedesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Demiladepy/closedesk/actions/workflows/ci.yml)
 
-**Try it:** [live report](https://closedesk-brown.vercel.app) · [interactive demo](https://closedesk-brown.vercel.app/demo) (sign in → your weekend → watch the agents run → result) · [proof manifest](https://closedesk-brown.vercel.app/close-manifest.json)
+**Watch:** [90-second demo video](https://youtu.be/qkzr3qguKMA) · **Try it:** [live report](https://closedesk-brown.vercel.app) · [interactive demo](https://closedesk-brown.vercel.app/demo) (sign in → your weekend → watch the agents run → result) · [proof manifest](https://closedesk-brown.vercel.app/close-manifest.json)
 
 ### For judges: 60 seconds
 
@@ -274,6 +274,8 @@ The report is a single static page. `docs/index.html` is the sample from the def
 To publish a fresh run, regenerate the page and push: `npm start` then `cp out/close-report.html docs/index.html`.
 
 ## References
+
+The build journal ([`docs/JOURNAL.md`](docs/JOURNAL.md)) has the decisions, the bugs the system caught, and the full reference list on two pages.
 
 Everything below was in the hackathon briefing pack. The "Used for" column says what each source changed in CloseDesk.
 
