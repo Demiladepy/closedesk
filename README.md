@@ -2,6 +2,10 @@
 
 **A team of AI agents on [Mozaik](https://github.com/jigjoy-ai/mozaik) that closes an online store's books after Black Friday. It reconciles every payout, posts a double-entry ledger, proves every cent is explained, and drafts the follow-ups. Every number points to the row it came from.**
 
+![The close report: every figure footnoted to its source rows](docs/references/report-screenshot.png)
+
+<sub>The report each run produces (`out/close-report.html`). Live sample: see [Deploy](#deploy). Every superscript is a footnote to the fact and source rows behind that figure.</sub>
+
 Black Friday weekend leaves a small store with hundreds of card charges, refunds and chargebacks across several payment processors and currencies. Then the payouts arrive, net of fees, sometimes split across two deposits, sometimes short a bank fee, sometimes converted at a poor rate, and sometimes not at all, and **they don't add up to sales**. Closing the weekend means:
 - matching every payout line to an order and every payout to a deposit,
 - explaining every gap,
@@ -211,6 +215,76 @@ src/
   data/generate.ts seeded synthetic dataset with planted problems
 test/              Verifier, books and cross-seed tests
 ```
+
+## Deploy
+
+The report is a single static page. `docs/index.html` is the sample from the default seed, and `vercel.json` serves `docs/` as-is (no build step):
+
+1. Go to [vercel.com/new](https://vercel.com/new) and import `Demiladepy/closedesk`.
+2. Leave every setting as detected and press **Deploy**. `vercel.json` sets the output directory to `docs`.
+
+To publish a fresh run, regenerate the page and push: `npm start` then `cp out/close-report.html docs/index.html`.
+
+## References
+
+Everything below was in the hackathon briefing pack. The "Used for" column says what each source changed in CloseDesk.
+
+### The brief
+
+| Source | Used for |
+|---|---|
+| Mozaik hackathon track, "Agents in Finance" (judging criteria, ground rules) | The problem choice (back office: "match invoices to payments, chase what is missing, close the books"; Black Friday payments), the rules we hard-coded: synthetic data only, every number has a source, not-advice disclaimer, built on Mozaik with several agents |
+
+### Mozaik (the framework and its authors' ideas)
+
+| Source | Used for |
+|---|---|
+| [Mozaik on GitHub](https://github.com/jigjoy-ai/mozaik) and the `@mozaik-ai/core` 6.0.0 README | The whole runtime: `defineRuntime`, `RuntimeState`, participants, situation handlers, `runLoop`, `InterceptionHandler`. We built against 6.0.0's documented API, not the older examples in the blog posts |
+| Miodrag Vilotijevic, *Domain Distillation: Rethinking AI Agent Architecture* | Agents that react to events instead of a central controller deciding turns; rules that react to events (our Coordinator's rework rules) |
+| Miodrag Vilotijevic, [*Loop Breakpoint Design Pattern*](https://www.miodragvilotijevic.com/patterns/loop-breakpoint) | Both gates: evaluate an instruction before the loop executes it. The Number Gate redirects an answer back to inference; the Approval Gate stamps a human decision into a pending tool call |
+| Miodrag Vilotijevic, *Multi-provider LLM Gateway* | Using Mozaik's own provider runner (Anthropic, OpenAI, Gemini, DeepSeek) and wrapping it with a concurrency limit and retries instead of calling an SDK directly |
+| JigJoy blog, [*Reactive Agents, Typed Event Handlers, and Agent Swarms*](https://jigjoy.ai/blog/mozaik-reactive-agents) | The swarm shape: focused agents (matchers, reviewer, observers) joining one environment; the Auditor as a passive observer of every event |
+| *My Story of Building a TypeScript Framework for AI Agents* (Mozaik origin) | Non-blocking agents; a shared environment participants subscribe to |
+| *How I Split a Vibe Coding Platform into 8 Microservices Using DDD* | Bounded contexts: one matcher per processor stream, each seeing only its own data, so agents keep a focused context |
+| Miodrag Vilotijevic, *Agent Glossary: Context*, *Agent and Agent Loop* | Vocabulary for context items and the loop; why the Chaser and Reviewer start fresh contexts per task |
+| Miodrag Vilotijevic, [*Preload or Tool Call? Benchmarking How Memory Reaches an AI Agent*](https://www.miodragvilotijevic.com/blog/memory-benchmark) | Measuring instead of claiming: a ground-truth answer key, controlled variables, and `npm run bench` reporting agent findings and safety-net findings separately |
+
+The Mozaik author on why Mozaik dropped modelling agent loops as state machines. It shaped how we model the close: phases move on events and rules, not a fixed state chart.
+
+![Mozaik thread on state machines vs rules](docs/references/tweet-mozaik-thread-state-machines.png)
+
+### Finance agents in production
+
+| Source | Used for |
+|---|---|
+| Nicolas Bustamante (Fintool), *Lessons from Building AI Agents for Financial Services* | Normalising data into clean context; integer money and unit handling; **adversarial grounding** (our planted false email, MSG-01); **evaluation is not optional** (answer key, `npm test`, bench); skills as readable instructions (our agent instructions) |
+| Hebbia, *AI Agents in Finance: Definition, Benefits, and Key Use Cases* and *The 9 Best Credit Risk Assessment Tools* | Source-linked outputs and audit trails as the bar for finance agents: every figure in our report links to its source rows; `audit.jsonl` |
+| Kevin Simback, *Agents of Finance: Building an Agentic Hedge Fund* | Role separation with one risk owner that can veto; shared state written by one owner (only the Verifier marks anything accepted); append-only logs |
+| [x]cube LABS, *AI Agents in Finance* | Explainability and human-in-the-loop as adoption requirements (Approval Gate, Reviewer, drafts a person sends) |
+| Airwallex, *The Airwallex Economy* and the Highbeam case study | The customer: small businesses selling across borders, settling in several currencies, with founders "stitching together banking, spreadsheets, and dashboards"; multi-currency payouts and FX in our dataset |
+| Airwallex, *The Agentic Banking Era* | The loop "observe, decide, act within rules, reconcile the result"; the unit of work shifting from transaction to outcome ("close the weekend") |
+| Aman Saxena, *The Secret Sauce of Black Friday: Inside the Scalable Software Architecture of E-Commerce* | The setting: Black Friday volume spikes that leave reconciliation work behind |
+
+![Dan Kim on joining Airwallex: getting money there is one problem, making it usable is another](docs/references/tweet-dankim-airwallex.png)
+
+![Shannon Scott introducing Airwallex Agentic Business Accounts: agents working within the rules and approvals you set](docs/references/tweet-shannonscott-agentic-accounts.png)
+
+### Agent-first API design
+
+| Source | Used for |
+|---|---|
+| Dhravya Shah, *Designing an Agent-first API* (supermemory API v5) | Tool design: few, boring, well-named tools; outputs shaped for the context window (amounts pre-formatted, ids explicit); errors that tell the agent exactly what to fix (every Verifier rejection carries its reason) |
+| Coinbase Institute, *Machine-to-machine payments in the AiFi era* | Background on agent payments; why we kept money movement out of scope and only drafted actions for a human |
+
+![Dhravya Shah on naming things for agents](docs/references/tweet-dhravya-supermemory.png)
+
+### Design
+
+| Source | Used for |
+|---|---|
+| [apple.com](https://www.apple.com) product pages | The report's visual language: system type with tight display tracking, alternating white and light-grey bands, a translucent sticky nav, spec-sheet tables, large stat tiles, and numbered footnotes for claims. Here the footnotes are the fact registry, so the fine print lists the source rows for every figure |
+
+Tweet images are cropped from the briefing pack and belong to their authors. They're included for attribution only.
 
 ## Limits
 
