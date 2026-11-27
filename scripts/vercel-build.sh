@@ -19,6 +19,7 @@ echo "Running the CloseDesk team live (model: ${CLOSEDESK_MODEL:-claude-sonnet-4
 if npx tsx src/main.ts --quiet --out site/live --max-calls 400 --timeout 1500; then
   cp site/live/close-report.html site/index.html
   cp site/live/eval.json site/eval.json
+  cp site/live/close-manifest.json site/close-manifest.json
   rm -f site/live/close-report.fragment.html
   echo "Live run published."
   cat site/eval.json

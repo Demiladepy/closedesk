@@ -17,6 +17,7 @@ import { ResilientRunner, providerRunner, usage } from "./runner.js"
 import { OfflineModel } from "./mock-model.js"
 import { renderReport } from "./report.js"
 import { renderHtml } from "./html.js"
+import { buildManifest, verifyManifest } from "./proof.js"
 import { evaluate } from "./eval.js"
 import { explainFacts } from "./tools.js"
 
@@ -136,7 +137,11 @@ const tokens = offline ? "offline: 0 tokens" : `${usage.calls} model calls, ${us
 const report = renderReport(s, { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens })
 writeFileSync(join(OUT, "close-report.md"), report)
 const ev = evaluate(s)
-const meta = { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens, ev }
+const manifest = buildManifest(s)
+s.proofRoot = manifest.root
+writeFileSync(join(OUT, "close-manifest.json"), JSON.stringify(manifest, null, 2))
+const proofCheck = verifyManifest(manifest, s.ledger.dir)
+const meta = { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens, ev, proof: { root: manifest.root, ...proofCheck } }
 writeFileSync(join(OUT, "close-report.html"), renderHtml(s, meta, { standalone: true }))
 writeFileSync(join(OUT, "close-report.fragment.html"), renderHtml(s, meta, { standalone: false }))
 writeFileSync(join(OUT, "facts.json"), JSON.stringify(s.facts.all(), null, 2))

@@ -31,7 +31,7 @@ const KIND: Record<string, { title: string; who: "Processor" | "Bank" | "Custome
 }
 const WHO_ORDER = ["Processor", "Bank", "Customer", "Store team", "Sender"]
 
-export function renderHtml(s: CloseState, meta: { model: string; mode: string; durationMs: number; tokens: string; ev?: Record<string, any> }, opts: { standalone: boolean }) {
+export function renderHtml(s: CloseState, meta: { model: string; mode: string; durationMs: number; tokens: string; ev?: Record<string, any>; proof?: { root: string; ok: boolean; checks: { name: string; ok: boolean; detail: string }[] } }, opts: { standalone: boolean }) {
 	// ---------- footnotes: facts numbered in order of first use ----------
 	const notes = new Map<string, number>()
 	const fact = (id: string) => s.facts.get(id)
@@ -185,7 +185,7 @@ export function renderHtml(s: CloseState, meta: { model: string; mode: string; d
 		.join("")
 
 	const body = `
-<nav class="nav"><div class="wrap nav-in"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" class="mark-bg"/><circle cx="32" cy="32" r="17" fill="none" class="mark-fg-stroke" stroke-width="4"/><rect x="23" y="25.5" width="18" height="4" rx="2" class="mark-fg"/><rect x="23" y="34.5" width="18" height="4" rx="2" class="mark-fg"/></svg><span>CloseDesk</span></a><div class="nav-links"><a href="#problems">Problems</a><a href="#payouts">Payouts</a><a href="#books">Books</a><a href="#outreach">Follow-ups</a><a href="#team">Team</a>${meta.ev ? '<a href="#score">Score</a>' : ""}<a href="#memo">Memo</a></div></div></nav>
+<nav class="nav"><div class="wrap nav-in"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" class="mark-bg"/><circle cx="32" cy="32" r="17" fill="none" class="mark-fg-stroke" stroke-width="4"/><rect x="23" y="25.5" width="18" height="4" rx="2" class="mark-fg"/><rect x="23" y="34.5" width="18" height="4" rx="2" class="mark-fg"/></svg><span>CloseDesk</span></a><div class="nav-links"><a href="#problems">Problems</a><a href="#payouts">Payouts</a><a href="#books">Books</a><a href="#outreach">Follow-ups</a><a href="#team">Team</a>${meta.proof ? '<a href="#proof">Proof</a>' : ""}${meta.ev ? '<a href="#score">Score</a>' : ""}<a href="#memo">Memo</a></div></div></nav>
 <main id="top">
 <section class="hero"><div class="wrap">
 <p class="eyebrow">Northwind Goods · Black Friday close · 27–30 November 2026</p>
@@ -232,6 +232,14 @@ ${drafts.length ? `<section id="outreach" class="band"><div class="wrap">
 </div>
 </div></section>
 
+${meta.proof ? `<section id="proof" class="proof"><div class="wrap">
+<p class="eyebrow-l">Proof of Close</p>
+<h2>Don't trust the agents. Check them.</h2>
+<p class="section-lede">Every close ships with a manifest: hashes of the source files, every decision the team made, and the resulting books, sealed under one root hash. Anyone can replay it through a fresh Verifier against the raw files, with no model and no API key.</p>
+<div class="root"><span class="root-label">Root</span><code>${esc(meta.proof.root)}</code></div>
+<ul class="checks">${meta.proof.checks.map((c) => `<li class="${c.ok ? "ok" : "bad"}"><span class="mark-ok">${c.ok ? "✓" : "✗"}</span><span class="c-name">${esc(c.name)}</span><span class="c-detail">${esc(c.detail)}</span></li>`).join("")}</ul>
+<p class="cmd"><code>npm run verify</code> <span>${meta.proof.ok ? "Verified, no model used." : "Not verified."}</span></p>
+</div></section>` : ""}
 ${meta.ev ? scoreSection(meta.ev, meta.mode) : ""}
 <section id="memo" class="band"><div class="wrap narrow">
 <h2>The controller's memo.</h2>
@@ -371,6 +379,16 @@ details > .scroll { padding-bottom: 24px }
 .a-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
 .a-id { font: 600 13px var(--mono); color: var(--muted) } .a-title { font: 600 17px var(--display) }
 .memo-verified { font-size: 16px; color: var(--muted) } .memo-note { font: 500 13px var(--display); color: var(--muted) }
+.proof { background: #000; color: #f5f5f7 } .proof .section-lede { color: #a1a1a6 } .proof h2 { color: #f5f5f7 }
+.eyebrow-l { margin: 0 0 10px; font: 600 15px var(--display); color: #30d158; letter-spacing: 0.02em }
+.root { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; padding: 18px 22px; border: 1px solid #424245; border-radius: 14px; margin-bottom: 28px; min-width: 0 }
+.root-label { font: 600 13px var(--display); color: #a1a1a6 } .root code { font-size: 15px; color: #f5f5f7; overflow-wrap: anywhere; min-width: 0 }
+.checks { list-style: none; padding: 0; margin: 0 0 28px; border-top: 1px solid #2c2c2e }
+.checks li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid #2c2c2e; align-items: baseline }
+.mark-ok { color: #30d158; font-weight: 700 } .checks li.bad .mark-ok { color: #ff6961 }
+.c-name { font: 600 16px var(--display) } .c-detail { font: 500 14px var(--display); color: #a1a1a6; text-align: right }
+.cmd { display: flex; gap: 14px; align-items: center; margin: 0 } .cmd code { background: #1d1d1f; padding: 8px 14px; border-radius: 10px; color: #f5f5f7 } .cmd span { color: #30d158; font: 600 15px var(--display) }
+@media (max-width: 760px) { .checks li { grid-template-columns: 24px minmax(0, 1fr) } .c-detail { grid-column: 2; text-align: left } }
 .fine { padding-block: 40px 64px; background: var(--band); border-top: 1px solid var(--hair); color: var(--muted); font-size: 12px; line-height: 1.5; letter-spacing: -0.01em }
 .disclaimer { margin: 0 0 20px; font-weight: 600 }
 .notes { margin: 0; padding-left: 2.2em; display: grid; gap: 6px }

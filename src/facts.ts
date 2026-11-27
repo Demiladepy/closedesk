@@ -35,6 +35,9 @@ export class FactRegistry {
 	}
 
 	get = (id: string) => this.facts.get(id)
+	/** Stable key a fact was registered under (fact ids depend on registration order; keys do not). */
+	keyOf = (id: string) => [...this.byKey.entries()].find(([, v]) => v === id)?.[0]
+	idOf = (key: string) => this.byKey.get(key)
 	all = () => [...this.facts.values()]
 
 	display(f: Fact): string {

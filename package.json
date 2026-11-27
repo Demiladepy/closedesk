@@ -8,7 +8,8 @@
     "offline": "tsx src/main.ts --offline",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
-    "bench": "tsx src/bench.ts"
+    "bench": "tsx src/bench.ts",
+    "verify": "tsx src/verify-close.ts"
   },
   "license": "MIT",
   "dependencies": {

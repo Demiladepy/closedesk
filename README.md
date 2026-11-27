@@ -22,7 +22,7 @@ npm start                  # same with Claude (ANTHROPIC_API_KEY in .env)
 |---|---|
 | **Useful** (30) | A small cross-border store's Black Friday payouts don't match sales. CloseDesk finds why (14 kinds of problem), books it in a double-entry ledger, **proves every cent is explained** (processor clearing nets to zero), and drafts the follow-up to the processor, bank or customer. |
 | **Multi-agent on Mozaik** (30) | 8 agents + 2 code participants on one runtime, all event-driven. Five work **in parallel** from one kickoff; the Chaser reacts to each problem the moment it is confirmed; shared typed `CloseState`; **checks between them**: Verifier on every proposal, Number Gate and Approval Gate (interception), a Reviewer agent that sends the memo back. See the timeline on the report page and [`docs/patterns.md`](docs/patterns.md). |
-| **It works** (25) | Offline mode needs no key; `npm test` (23 tests, incl. a 25-seed property test); CI runs tests, an offline close and a 5-seed benchmark on every push. |
+| **It works** (25) | Offline mode needs no key; `npm test` (27 tests, incl. tamper tests and a 25-seed property test), `npm run verify` re-checks any close with no model; CI runs tests, an offline close and a 5-seed benchmark on every push. |
 | **Care with financial data** (15) | Agents cannot type numbers. Every figure is a fact with source rows; the page footnotes each one. A planted fake "processor support" email is caught. Synthetic data only; not-advice disclaimer on every output. |
 
 **What the agents decide vs what code checks.** Agents do the judgement: reading messy references (`#NW10023`, `Order NW-10023 (gift)`), choosing among ambiguous deposits, deciding which problem applies, assembling journal entries, choosing whom to chase and writing to them, judging the memo. Code does the arithmetic and refuses anything it cannot prove.
@@ -60,7 +60,8 @@ Open **`out/close-report.html`** in a browser: the close as a single page, with 
 - `out/exceptions.json`
 
 ```bash
-npm test                                # 23 tests: Verifier, books, 25-seed property test
+npm test                                # 27 tests: Verifier, books, Proof of Close tamper tests, 25-seed property test
+npm run verify                          # re-check the last close from its manifest: no model, no key
 npm run bench -- --offline              # whole team on 10 freshly generated datasets
 npm run bench -- --seeds 5 --model claude-sonnet-4-6
 npm run data                            # regenerate data/ (seeded, deterministic)
@@ -172,6 +173,30 @@ After posting, code computes the trial balance per currency and the **clearing p
 ### Every number has a source
 
 Agents never type amounts. Code computes each figure and registers it in the **fact registry** (`src/facts.ts`) with its source rows (e.g. `payout_lines.csv#L-0112`, `fee_contracts.csv#walletpay-gbp`) and its derivation. Agents cite it as `{{F-012}}`. The report renders each figure as a value plus a link to its fact, and ends with a facts table. Money is integer minor units throughout.
+
+## Proof of Close
+
+**Don't trust the agents. Check them.** Every run writes `out/close-manifest.json` (protocol `closedesk.proof-of-close/1`):
+- SHA-256 of every source file;
+- every decision the team made and the Verifier accepted: line links, deposit links, inbox verdicts, exceptions, journal entries (facts referenced by stable keys);
+- the resulting books: trial balance and clearing per currency;
+- one root hash over all of it.
+
+`npm run verify` replays every decision through a **fresh Verifier against the raw files**, with no model and no API key, and checks that the recomputed books equal the recorded ones. It takes about 50 ms. Change one byte of the source data, edit one decision, or forge a decision and recompute the hash: verification fails. The tamper cases are in `test/proof.test.ts`.
+
+```
+✓ Root hash matches the manifest's content
+✓ Source files are the ones the close was made from        9 files, SHA-256 match
+✓ Every payout line link holds                             124 re-accepted
+✓ Every deposit link holds                                 12 re-accepted
+✓ Every inbox verdict holds                                4 re-accepted
+✓ Every exception is proven by the source rows             14 re-accepted
+✓ Every journal entry balances and obeys the posting rules 28 re-accepted
+✓ Recomputed books equal the recorded books                clearing nets to zero in every currency
+VERIFIED: every decision re-checked against the source files, no model used.
+```
+
+An agent's close becomes something an auditor can check, not something they have to believe.
 
 ## Results
 

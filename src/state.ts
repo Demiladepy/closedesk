@@ -52,6 +52,7 @@ export class CloseState extends RuntimeState {
 	reviews: Review[] = []
 	reviewRequests = 0
 	memo?: Memo
+	proofRoot?: string
 	/** One span per agent loop, for the timeline (ms since start). */
 	spans: { agent: string; loopId: string; start: number; end?: number; calls: number }[] = []
 	startedAt = Date.now() // memo drafts sent to the Reviewer

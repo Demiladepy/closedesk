@@ -1,0 +1,1319 @@
+{
+  "protocol": "closedesk.proof-of-close/1",
+  "period": "2026-11-27..2026-11-30",
+  "sources": [
+    {
+      "file": "orders.csv",
+      "sha256": "f7153244cf80ff6a7b1e3ba57a712edae55fb2e05afad27688a69ec911f3e794",
+      "bytes": 8166
+    },
+    {
+      "file": "refunds.csv",
+      "sha256": "a0ea562cf7514479036c0ea05f072ad6fcf3e82f695670253d003d6140cd8174",
+      "bytes": 501
+    },
+    {
+      "file": "disputes.csv",
+      "sha256": "e21684aea88828c345b6881f38fc100348b576ed5c7602a45e17c4da054b157a",
+      "bytes": 152
+    },
+    {
+      "file": "payouts.csv",
+      "sha256": "45c9bd976a5417f749b24fa39b42df064f166d75f6fac5c1e050909dcb923a80",
+      "bytes": 1017
+    },
+    {
+      "file": "payout_lines.csv",
+      "sha256": "0083d416b22a0ab69247eb8a89e7783ac99fa99ab0046d1206333e74cb894535",
+      "bytes": 10343
+    },
+    {
+      "file": "bank_deposits.csv",
+      "sha256": "6cab2b49eb8340ec0269702e2140b2315c35535274d052e7f569d3cdfadc0a31",
+      "bytes": 1182
+    },
+    {
+      "file": "fx_rates.csv",
+      "sha256": "2ddc039edf99f523638681bbca1ed8122554fed3b77729f5582eaf8076ecae82",
+      "bytes": 279
+    },
+    {
+      "file": "fee_contracts.csv",
+      "sha256": "19891c3101eb85616375326913702e0974ae281bfce69e52b636d8bda19c18cc",
+      "bytes": 195
+    },
+    {
+      "file": "inbox.json",
+      "sha256": "50f93ca6e15aa08d5d0f8a978179e2dc43e6e139f723960902bae959ef98f519",
+      "bytes": 894
+    }
+  ],
+  "decisions": {
+    "line_links": [
+      {
+        "line": "L-0067",
+        "order": "NW-10058"
+      },
+      {
+        "line": "L-0068",
+        "order": "NW-10062"
+      },
+      {
+        "line": "L-0069",
+        "order": "NW-10066"
+      },
+      {
+        "line": "L-0070",
+        "order": "NW-10070"
+      },
+      {
+        "line": "L-0071",
+        "order": "NW-10074"
+      },
+      {
+        "line": "L-0072",
+        "order": "NW-10078"
+      },
+      {
+        "line": "L-0073",
+        "order": "NW-10082"
+      },
+      {
+        "line": "L-0074",
+        "order": "NW-10059"
+      },
+      {
+        "line": "L-0075",
+        "order": "NW-10063"
+      },
+      {
+        "line": "L-0076",
+        "order": "NW-10067"
+      },
+      {
+        "line": "L-0077",
+        "order": "NW-10071"
+      },
+      {
+        "line": "L-0078",
+        "order": "NW-10075"
+      },
+      {
+        "line": "L-0079",
+        "order": "NW-10079"
+      },
+      {
+        "line": "L-0080",
+        "order": "NW-10066"
+      },
+      {
+        "line": "L-0081",
+        "order": "NW-10060"
+      },
+      {
+        "line": "L-0082",
+        "order": "NW-10064"
+      },
+      {
+        "line": "L-0083",
+        "order": "NW-10068"
+      },
+      {
+        "line": "L-0084",
+        "order": "NW-10072"
+      },
+      {
+        "line": "L-0085",
+        "order": "NW-10080"
+      },
+      {
+        "line": "L-0086",
+        "order": "NW-10067"
+      },
+      {
+        "line": "L-0087",
+        "order": "NW-10061"
+      },
+      {
+        "line": "L-0088",
+        "order": "NW-10065"
+      },
+      {
+        "line": "L-0089",
+        "order": "NW-10069"
+      },
+      {
+        "line": "L-0090",
+        "order": "NW-10073"
+      },
+      {
+        "line": "L-0091",
+        "order": "NW-10077"
+      },
+      {
+        "line": "L-0092",
+        "order": "NW-10081"
+      },
+      {
+        "line": "L-0001",
+        "order": "NW-10001"
+      },
+      {
+        "line": "L-0002",
+        "order": "NW-10005"
+      },
+      {
+        "line": "L-0003",
+        "order": "NW-10009"
+      },
+      {
+        "line": "L-0004",
+        "order": "NW-10013"
+      },
+      {
+        "line": "L-0005",
+        "order": "NW-10017"
+      },
+      {
+        "line": "L-0006",
+        "order": "NW-10021"
+      },
+      {
+        "line": "L-0007",
+        "order": "NW-10025"
+      },
+      {
+        "line": "L-0008",
+        "order": "NW-10029"
+      },
+      {
+        "line": "L-0009",
+        "order": "NW-10033"
+      },
+      {
+        "line": "L-0010",
+        "order": "NW-10037"
+      },
+      {
+        "line": "L-0011",
+        "order": "NW-10041"
+      },
+      {
+        "line": "L-0012",
+        "order": "NW-10045"
+      },
+      {
+        "line": "L-0013",
+        "order": "NW-10049"
+      },
+      {
+        "line": "L-0014",
+        "order": "NW-10053"
+      },
+      {
+        "line": "L-0015",
+        "order": "NW-10057"
+      },
+      {
+        "line": "L-0016",
+        "order": "NW-10002"
+      },
+      {
+        "line": "L-0017",
+        "order": "NW-10006"
+      },
+      {
+        "line": "L-0018",
+        "order": "NW-10010"
+      },
+      {
+        "line": "L-0019",
+        "order": "NW-10014"
+      },
+      {
+        "line": "L-0020",
+        "order": "NW-10018"
+      },
+      {
+        "line": "L-0021",
+        "order": "NW-10022"
+      },
+      {
+        "line": "L-0022",
+        "order": "NW-10026"
+      },
+      {
+        "line": "L-0023",
+        "order": "NW-10030"
+      },
+      {
+        "line": "L-0024",
+        "order": "NW-10034"
+      },
+      {
+        "line": "L-0025",
+        "order": "NW-10038"
+      },
+      {
+        "line": "L-0026",
+        "order": "NW-10046"
+      },
+      {
+        "line": "L-0027",
+        "order": "NW-10050"
+      },
+      {
+        "line": "L-0028",
+        "order": "NW-10054"
+      },
+      {
+        "line": "L-0029",
+        "order": "NW-10041"
+      },
+      {
+        "line": "L-0030",
+        "order": "NW-10029"
+      },
+      {
+        "line": "L-0031",
+        "order": "NW-10029"
+      },
+      {
+        "line": "L-0032",
+        "order": "NW-10003"
+      },
+      {
+        "line": "L-0033",
+        "order": "NW-10007"
+      },
+      {
+        "line": "L-0034",
+        "order": "NW-10011"
+      },
+      {
+        "line": "L-0035",
+        "order": "NW-10015"
+      },
+      {
+        "line": "L-0036",
+        "order": "NW-10019"
+      },
+      {
+        "line": "L-0037",
+        "order": "NW-10023"
+      },
+      {
+        "line": "L-0038",
+        "order": "NW-10027"
+      },
+      {
+        "line": "L-0039",
+        "order": "NW-10031"
+      },
+      {
+        "line": "L-0040",
+        "order": "NW-10035"
+      },
+      {
+        "line": "L-0041",
+        "order": "NW-10039"
+      },
+      {
+        "line": "L-0042",
+        "order": "NW-10043"
+      },
+      {
+        "line": "L-0043",
+        "order": "NW-10047"
+      },
+      {
+        "line": "L-0044",
+        "order": "NW-10051"
+      },
+      {
+        "line": "L-0045",
+        "order": "NW-10055"
+      },
+      {
+        "line": "L-0046",
+        "order": null
+      },
+      {
+        "line": "L-0047",
+        "order": "NW-10004"
+      },
+      {
+        "line": "L-0048",
+        "order": "NW-10008"
+      },
+      {
+        "line": "L-0049",
+        "order": "NW-10012"
+      },
+      {
+        "line": "L-0050",
+        "order": "NW-10016"
+      },
+      {
+        "line": "L-0051",
+        "order": "NW-10020"
+      },
+      {
+        "line": "L-0052",
+        "order": "NW-10024"
+      },
+      {
+        "line": "L-0053",
+        "order": "NW-10028"
+      },
+      {
+        "line": "L-0054",
+        "order": "NW-10032"
+      },
+      {
+        "line": "L-0055",
+        "order": "NW-10036"
+      },
+      {
+        "line": "L-0056",
+        "order": "NW-10040"
+      },
+      {
+        "line": "L-0057",
+        "order": "NW-10044"
+      },
+      {
+        "line": "L-0058",
+        "order": "NW-10048"
+      },
+      {
+        "line": "L-0059",
+        "order": "NW-10052"
+      },
+      {
+        "line": "L-0060",
+        "order": "NW-10056"
+      },
+      {
+        "line": "L-0061",
+        "order": "NW-10027"
+      },
+      {
+        "line": "L-0062",
+        "order": "NW-10011"
+      },
+      {
+        "line": "L-0063",
+        "order": "NW-10015"
+      },
+      {
+        "line": "L-0064",
+        "order": "NW-10015"
+      },
+      {
+        "line": "L-0065",
+        "order": "NW-10039"
+      },
+      {
+        "line": "L-0066",
+        "order": "NW-10039"
+      },
+      {
+        "line": "L-0093",
+        "order": "NW-10083"
+      },
+      {
+        "line": "L-0094",
+        "order": "NW-10087"
+      },
+      {
+        "line": "L-0095",
+        "order": "NW-10091"
+      },
+      {
+        "line": "L-0096",
+        "order": "NW-10095"
+      },
+      {
+        "line": "L-0097",
+        "order": "NW-10099"
+      },
+      {
+        "line": "L-0098",
+        "order": "NW-10103"
+      },
+      {
+        "line": "L-0099",
+        "order": "NW-10107"
+      },
+      {
+        "line": "L-0100",
+        "order": "NW-10111"
+      },
+      {
+        "line": "L-0101",
+        "order": "NW-10084"
+      },
+      {
+        "line": "L-0102",
+        "order": "NW-10088"
+      },
+      {
+        "line": "L-0103",
+        "order": "NW-10092"
+      },
+      {
+        "line": "L-0104",
+        "order": "NW-10096"
+      },
+      {
+        "line": "L-0105",
+        "order": "NW-10100"
+      },
+      {
+        "line": "L-0106",
+        "order": "NW-10104"
+      },
+      {
+        "line": "L-0107",
+        "order": "NW-10108"
+      },
+      {
+        "line": "L-0108",
+        "order": "NW-10112"
+      },
+      {
+        "line": "L-0109",
+        "order": "NW-10087"
+      },
+      {
+        "line": "L-0110",
+        "order": "NW-10085"
+      },
+      {
+        "line": "L-0111",
+        "order": "NW-10089"
+      },
+      {
+        "line": "L-0112",
+        "order": "NW-10093"
+      },
+      {
+        "line": "L-0113",
+        "order": "NW-10097"
+      },
+      {
+        "line": "L-0114",
+        "order": "NW-10101"
+      },
+      {
+        "line": "L-0115",
+        "order": "NW-10105"
+      },
+      {
+        "line": "L-0116",
+        "order": "NW-10109"
+      },
+      {
+        "line": "L-0117",
+        "order": "NW-10113"
+      },
+      {
+        "line": "L-0118",
+        "order": "NW-10086"
+      },
+      {
+        "line": "L-0119",
+        "order": "NW-10090"
+      },
+      {
+        "line": "L-0120",
+        "order": "NW-10094"
+      },
+      {
+        "line": "L-0121",
+        "order": "NW-10098"
+      },
+      {
+        "line": "L-0122",
+        "order": "NW-10102"
+      },
+      {
+        "line": "L-0123",
+        "order": "NW-10106"
+      },
+      {
+        "line": "L-0124",
+        "order": "NW-10110"
+      }
+    ],
+    "deposit_links": [
+      {
+        "payout": "PO-PAYSTREAM-EUR-1128",
+        "deposits": [
+          "DEP-0005"
+        ]
+      },
+      {
+        "payout": "PO-PAYSTREAM-USD-1128",
+        "deposits": [
+          "DEP-0001",
+          "DEP-0002"
+        ]
+      },
+      {
+        "payout": "PO-WALLETPAY-GBP-1128",
+        "deposits": [
+          "DEP-0009"
+        ]
+      },
+      {
+        "payout": "PO-PAYSTREAM-EUR-1129",
+        "deposits": [
+          "DEP-0006"
+        ]
+      },
+      {
+        "payout": "PO-WALLETPAY-GBP-1129",
+        "deposits": [
+          "DEP-0010"
+        ]
+      },
+      {
+        "payout": "PO-PAYSTREAM-USD-1130",
+        "deposits": [
+          "DEP-0003"
+        ]
+      },
+      {
+        "payout": "PO-PAYSTREAM-EUR-1130",
+        "deposits": [
+          "DEP-0007"
+        ]
+      },
+      {
+        "payout": "PO-WALLETPAY-GBP-1130",
+        "deposits": [
+          "DEP-0011"
+        ]
+      },
+      {
+        "payout": "PO-PAYSTREAM-USD-1201",
+        "deposits": [
+          "DEP-0004"
+        ]
+      },
+      {
+        "payout": "PO-WALLETPAY-GBP-1201",
+        "deposits": [
+          "DEP-0012"
+        ]
+      },
+      {
+        "payout": "PO-PAYSTREAM-USD-1129",
+        "deposits": []
+      },
+      {
+        "payout": "PO-PAYSTREAM-EUR-1201",
+        "deposits": [
+          "DEP-0008"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "message": "MSG-01",
+        "ref": "PO-PAYSTREAM-USD-1130",
+        "verdict": "contradicted"
+      },
+      {
+        "message": "MSG-02",
+        "ref": "NW-10087",
+        "verdict": "supported"
+      },
+      {
+        "message": "MSG-03",
+        "ref": "walletpay-gbp",
+        "verdict": "supported"
+      },
+      {
+        "message": "MSG-04",
+        "ref": "NW-10079",
+        "verdict": "supported"
+      }
+    ],
+    "exceptions": [
+      {
+        "kind": "lost_dispute_unbooked",
+        "ref": "NW-10029"
+      },
+      {
+        "kind": "dispute_open",
+        "ref": "NW-10039"
+      },
+      {
+        "kind": "duplicate_refund",
+        "ref": "NW-10015"
+      },
+      {
+        "kind": "refund_not_processed",
+        "ref": "NW-10079"
+      },
+      {
+        "kind": "missing_from_payout",
+        "ref": "NW-10042"
+      },
+      {
+        "kind": "amount_mismatch",
+        "ref": "NW-10002"
+      },
+      {
+        "kind": "unknown_line",
+        "ref": "L-0046"
+      },
+      {
+        "kind": "fee_overcharge",
+        "ref": "NW-10084"
+      },
+      {
+        "kind": "fee_overcharge",
+        "ref": "NW-10088"
+      },
+      {
+        "kind": "bank_fee_short",
+        "ref": "PO-WALLETPAY-GBP-1128"
+      },
+      {
+        "kind": "missing_from_payout",
+        "ref": "NW-10076"
+      },
+      {
+        "kind": "fx_spread",
+        "ref": "PO-PAYSTREAM-EUR-1128"
+      },
+      {
+        "kind": "false_claim",
+        "ref": "MSG-01"
+      },
+      {
+        "kind": "deposit_missing",
+        "ref": "PO-PAYSTREAM-USD-1129"
+      }
+    ],
+    "journal": [
+      {
+        "ref": "sales:paystream-usd",
+        "memo": "Black Friday weekend sales, paystream-usd",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "debit",
+            "fact": "stream-sales:paystream-usd"
+          },
+          {
+            "account": "4000",
+            "side": "credit",
+            "fact": "stream-sales:paystream-usd"
+          }
+        ]
+      },
+      {
+        "ref": "sales:paystream-eur",
+        "memo": "Black Friday weekend sales, paystream-eur",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "debit",
+            "fact": "stream-sales:paystream-eur"
+          },
+          {
+            "account": "4000",
+            "side": "credit",
+            "fact": "stream-sales:paystream-eur"
+          }
+        ]
+      },
+      {
+        "ref": "sales:walletpay-gbp",
+        "memo": "Black Friday weekend sales, walletpay-gbp",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "debit",
+            "fact": "stream-sales:walletpay-gbp"
+          },
+          {
+            "account": "4000",
+            "side": "credit",
+            "fact": "stream-sales:walletpay-gbp"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-PAYSTREAM-USD-1128",
+        "memo": "Settlement of PO-PAYSTREAM-USD-1128",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-PAYSTREAM-USD-1128"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-PAYSTREAM-USD-1128"
+          },
+          {
+            "account": "1010",
+            "side": "debit",
+            "fact": "received:PO-PAYSTREAM-USD-1128"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-PAYSTREAM-USD-1129",
+        "memo": "Settlement of PO-PAYSTREAM-USD-1129",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-PAYSTREAM-USD-1129"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-PAYSTREAM-USD-1129"
+          },
+          {
+            "account": "4100",
+            "side": "debit",
+            "fact": "refunds:PO-PAYSTREAM-USD-1129"
+          },
+          {
+            "account": "6200",
+            "side": "debit",
+            "fact": "chargebacks:PO-PAYSTREAM-USD-1129"
+          },
+          {
+            "account": "6200",
+            "side": "debit",
+            "fact": "dispute-fees:PO-PAYSTREAM-USD-1129"
+          },
+          {
+            "account": "1160",
+            "side": "debit",
+            "fact": "transit:PO-PAYSTREAM-USD-1129"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-PAYSTREAM-USD-1130",
+        "memo": "Settlement of PO-PAYSTREAM-USD-1130",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-PAYSTREAM-USD-1130"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-PAYSTREAM-USD-1130"
+          },
+          {
+            "account": "1010",
+            "side": "debit",
+            "fact": "received:PO-PAYSTREAM-USD-1130"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-PAYSTREAM-USD-1201",
+        "memo": "Settlement of PO-PAYSTREAM-USD-1201",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-PAYSTREAM-USD-1201"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-PAYSTREAM-USD-1201"
+          },
+          {
+            "account": "4100",
+            "side": "debit",
+            "fact": "refunds:PO-PAYSTREAM-USD-1201"
+          },
+          {
+            "account": "6200",
+            "side": "debit",
+            "fact": "chargebacks:PO-PAYSTREAM-USD-1201"
+          },
+          {
+            "account": "6200",
+            "side": "debit",
+            "fact": "dispute-fees:PO-PAYSTREAM-USD-1201"
+          },
+          {
+            "account": "1010",
+            "side": "debit",
+            "fact": "received:PO-PAYSTREAM-USD-1201"
+          }
+        ]
+      },
+      {
+        "ref": "convert:PO-PAYSTREAM-EUR-1128",
+        "memo": "EUR→USD conversion of PO-PAYSTREAM-EUR-1128",
+        "lines": [
+          {
+            "account": "1010",
+            "side": "debit",
+            "fact": "fx-received:PO-PAYSTREAM-EUR-1128"
+          },
+          {
+            "account": "7100",
+            "side": "debit",
+            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1128"
+          },
+          {
+            "account": "3900",
+            "side": "credit",
+            "fact": "usd-eq:PO-PAYSTREAM-EUR-1128"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-PAYSTREAM-EUR-1128",
+        "memo": "Settlement of PO-PAYSTREAM-EUR-1128",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-PAYSTREAM-EUR-1128"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-PAYSTREAM-EUR-1128"
+          },
+          {
+            "account": "3900",
+            "side": "debit",
+            "fact": "eur-sold:PO-PAYSTREAM-EUR-1128"
+          }
+        ]
+      },
+      {
+        "ref": "convert:PO-PAYSTREAM-EUR-1129",
+        "memo": "EUR→USD conversion of PO-PAYSTREAM-EUR-1129",
+        "lines": [
+          {
+            "account": "1010",
+            "side": "debit",
+            "fact": "fx-received:PO-PAYSTREAM-EUR-1129"
+          },
+          {
+            "account": "7100",
+            "side": "debit",
+            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1129"
+          },
+          {
+            "account": "3900",
+            "side": "credit",
+            "fact": "usd-eq:PO-PAYSTREAM-EUR-1129"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-PAYSTREAM-EUR-1129",
+        "memo": "Settlement of PO-PAYSTREAM-EUR-1129",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-PAYSTREAM-EUR-1129"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-PAYSTREAM-EUR-1129"
+          },
+          {
+            "account": "4100",
+            "side": "debit",
+            "fact": "refunds:PO-PAYSTREAM-EUR-1129"
+          },
+          {
+            "account": "3900",
+            "side": "debit",
+            "fact": "eur-sold:PO-PAYSTREAM-EUR-1129"
+          }
+        ]
+      },
+      {
+        "ref": "convert:PO-PAYSTREAM-EUR-1130",
+        "memo": "EUR→USD conversion of PO-PAYSTREAM-EUR-1130",
+        "lines": [
+          {
+            "account": "1010",
+            "side": "debit",
+            "fact": "fx-received:PO-PAYSTREAM-EUR-1130"
+          },
+          {
+            "account": "7100",
+            "side": "debit",
+            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1130"
+          },
+          {
+            "account": "3900",
+            "side": "credit",
+            "fact": "usd-eq:PO-PAYSTREAM-EUR-1130"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-PAYSTREAM-EUR-1130",
+        "memo": "Settlement of PO-PAYSTREAM-EUR-1130",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-PAYSTREAM-EUR-1130"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-PAYSTREAM-EUR-1130"
+          },
+          {
+            "account": "4100",
+            "side": "debit",
+            "fact": "refunds:PO-PAYSTREAM-EUR-1130"
+          },
+          {
+            "account": "3900",
+            "side": "debit",
+            "fact": "eur-sold:PO-PAYSTREAM-EUR-1130"
+          }
+        ]
+      },
+      {
+        "ref": "convert:PO-PAYSTREAM-EUR-1201",
+        "memo": "EUR→USD conversion of PO-PAYSTREAM-EUR-1201",
+        "lines": [
+          {
+            "account": "1010",
+            "side": "debit",
+            "fact": "fx-received:PO-PAYSTREAM-EUR-1201"
+          },
+          {
+            "account": "7100",
+            "side": "debit",
+            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1201"
+          },
+          {
+            "account": "3900",
+            "side": "credit",
+            "fact": "usd-eq:PO-PAYSTREAM-EUR-1201"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-PAYSTREAM-EUR-1201",
+        "memo": "Settlement of PO-PAYSTREAM-EUR-1201",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-PAYSTREAM-EUR-1201"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-PAYSTREAM-EUR-1201"
+          },
+          {
+            "account": "3900",
+            "side": "debit",
+            "fact": "eur-sold:PO-PAYSTREAM-EUR-1201"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-WALLETPAY-GBP-1128",
+        "memo": "Settlement of PO-WALLETPAY-GBP-1128",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-WALLETPAY-GBP-1128"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-WALLETPAY-GBP-1128"
+          },
+          {
+            "account": "1020",
+            "side": "debit",
+            "fact": "received:PO-WALLETPAY-GBP-1128"
+          },
+          {
+            "account": "6150",
+            "side": "debit",
+            "fact": "bank-short:PO-WALLETPAY-GBP-1128"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-WALLETPAY-GBP-1129",
+        "memo": "Settlement of PO-WALLETPAY-GBP-1129",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-WALLETPAY-GBP-1129"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-WALLETPAY-GBP-1129"
+          },
+          {
+            "account": "4100",
+            "side": "debit",
+            "fact": "refunds:PO-WALLETPAY-GBP-1129"
+          },
+          {
+            "account": "1020",
+            "side": "debit",
+            "fact": "received:PO-WALLETPAY-GBP-1129"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-WALLETPAY-GBP-1130",
+        "memo": "Settlement of PO-WALLETPAY-GBP-1130",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-WALLETPAY-GBP-1130"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-WALLETPAY-GBP-1130"
+          },
+          {
+            "account": "1020",
+            "side": "debit",
+            "fact": "received:PO-WALLETPAY-GBP-1130"
+          }
+        ]
+      },
+      {
+        "ref": "settle:PO-WALLETPAY-GBP-1201",
+        "memo": "Settlement of PO-WALLETPAY-GBP-1201",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "charges:PO-WALLETPAY-GBP-1201"
+          },
+          {
+            "account": "6100",
+            "side": "debit",
+            "fact": "fees:PO-WALLETPAY-GBP-1201"
+          },
+          {
+            "account": "1020",
+            "side": "debit",
+            "fact": "received:PO-WALLETPAY-GBP-1201"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-02",
+        "memo": "Chargeback still open: funds held, not a loss yet",
+        "lines": [
+          {
+            "account": "1170",
+            "side": "debit",
+            "fact": "dispute:DP-0002"
+          },
+          {
+            "account": "6200",
+            "side": "credit",
+            "fact": "dispute:DP-0002"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-03",
+        "memo": "Second refund debit is not a refund: claim back from processor",
+        "lines": [
+          {
+            "account": "1180",
+            "side": "debit",
+            "fact": "dup-total:NW-10015"
+          },
+          {
+            "account": "4100",
+            "side": "credit",
+            "fact": "dup-total:NW-10015"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-04",
+        "memo": "Refund owed to customer but never sent",
+        "lines": [
+          {
+            "account": "4100",
+            "side": "debit",
+            "fact": "refund-unpaid:NW-10079"
+          },
+          {
+            "account": "2100",
+            "side": "credit",
+            "fact": "refund-unpaid:NW-10079"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-05",
+        "memo": "Order paid but not in any payout: claim from processor",
+        "lines": [
+          {
+            "account": "1180",
+            "side": "debit",
+            "fact": "missing:NW-10042"
+          },
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "missing:NW-10042"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-06",
+        "memo": "Captured less than order total: claim difference from processor",
+        "lines": [
+          {
+            "account": "1180",
+            "side": "debit",
+            "fact": "mismatch:NW-10002"
+          },
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "mismatch:NW-10002"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-07",
+        "memo": "Payout line for an unknown order: hold in suspense",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "debit",
+            "fact": "line-gross:L-0046"
+          },
+          {
+            "account": "2200",
+            "side": "credit",
+            "fact": "line-gross:L-0046"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-08",
+        "memo": "Fee above contract: claim back from processor",
+        "lines": [
+          {
+            "account": "1180",
+            "side": "debit",
+            "fact": "fee-over:L-0101"
+          },
+          {
+            "account": "6100",
+            "side": "credit",
+            "fact": "fee-over:L-0101"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-09",
+        "memo": "Fee above contract: claim back from processor",
+        "lines": [
+          {
+            "account": "1180",
+            "side": "debit",
+            "fact": "fee-over:L-0102"
+          },
+          {
+            "account": "6100",
+            "side": "credit",
+            "fact": "fee-over:L-0102"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-11",
+        "memo": "Order paid but not in any payout: claim from processor",
+        "lines": [
+          {
+            "account": "1180",
+            "side": "debit",
+            "fact": "missing:NW-10076"
+          },
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "missing:NW-10076"
+          }
+        ]
+      }
+    ]
+  },
+  "result": {
+    "balanced": true,
+    "every_cent_explained": true,
+    "clearing": {
+      "USD": 0,
+      "EUR": 0,
+      "GBP": 0
+    },
+    "trial_balance": {
+      "1180|EUR": 25755,
+      "2100|EUR": -1922,
+      "3900|EUR": 351987,
+      "4000|EUR": -439949,
+      "4100|EUR": 57316,
+      "6100|EUR": 6813,
+      "1020|GBP": 465418,
+      "1180|GBP": 369,
+      "4000|GBP": -485764,
+      "4100|GBP": 1739,
+      "6100|GBP": 17138,
+      "6150|GBP": 1100,
+      "1010|USD": 1038436,
+      "1160|USD": 180394,
+      "1170|USD": 26023,
+      "1180|USD": 7977,
+      "2200|USD": -2821,
+      "3900|USD": -380246,
+      "4000|USD": -952670,
+      "4100|USD": 42489,
+      "6100|USD": 29244,
+      "6200|USD": 8006,
+      "7100|USD": 3168
+    }
+  },
+  "root": "3a0afc7cfea1210c5d2979cb3b5eff14e5fb552549186e6c18baadc4ec817840"
+}
