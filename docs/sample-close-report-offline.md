@@ -2,27 +2,27 @@
 
 # Northwind Goods — Black Friday close
 > **Synthetic data for a fictional store. Not financial, tax or legal advice.** Every figure below links to the fact it comes from; the facts table lists the source rows.
-Period: 27–30 Nov 2026 · Model: `offline-stand-in` (offline stand-in) · Run time: 7.7s · offline: 0 tokens
+Period: 27–30 Nov 2026 · Model: `offline-stand-in` (offline stand-in) · Run time: 8.1s · offline: 0 tokens
 ## Controller's memo
 
 ## Summary
-Every cent between sales and the bank is explained by a posted entry: 11<sup>[F-143](#f-143)</sup> of 12<sup>[F-142](#f-142)</sup> payouts reached the bank and 14<sup>[F-146](#f-146)</sup> verified exceptions remain. Processors owe the store €257.55<sup>[F-132](#f-132)</sup>, £3.69<sup>[F-131](#f-131)</sup>, $79.77<sup>[F-128](#f-128)</sup>; customers are owed -€19.22<sup>[F-129](#f-129)</sup>; $1,803.94<sup>[F-117](#f-117)</sup> is in transit. Paystream USD paid out $8,417.52<sup>[F-136](#f-136)</sup> net over the period.
+Every cent between sales and the bank is explained by a posted entry: 11<sup>[F-143](#f-143)</sup> of 12<sup>[F-142](#f-142)</sup> payouts reached the bank and 14<sup>[F-146](#f-146)</sup> verified exceptions remain. Processors owe the store €257.55<sup>[F-132](#f-132)</sup>, £3.69<sup>[F-130](#f-130)</sup>, $79.77<sup>[F-128](#f-128)</sup>; customers are owed -€19.22<sup>[F-129](#f-129)</sup>; $1,803.94<sup>[F-117](#f-117)</sup> is in transit. Paystream USD paid out $8,417.52<sup>[F-136](#f-136)</sup> net over the period.
 
 ## Needs action
-1. **EX-01 lost dispute unbooked** on NW-10029 — $65.06<sup>[F-001](#f-001)</sup>. Chargeback DP-0001 lost; sale still booked as paid. Draft ready for review.
-2. **EX-02 dispute open** on NW-10039 — $260.23<sup>[F-002](#f-002)</sup>. Chargeback DP-0002 open; funds withheld.
-3. **EX-03 duplicate refund** on NW-10015 — $19.28<sup>[F-003](#f-003)</sup>. More refund debits than refunds issued. Draft ready for review.
-4. **EX-04 refund not processed** on NW-10079 — €19.22<sup>[F-004](#f-004)</sup>. Store issued a refund no processor ever debited. Draft ready for review.
-5. **EX-05 missing from payout** on NW-10042 — $43.44<sup>[F-049](#f-049)</sup>. Paid order does not appear in any payout. Draft ready for review.
-6. **EX-06 amount mismatch** on NW-10002 — $17.05<sup>[F-005](#f-005)</sup>. Verifier warning: line L-0016 captured a different amount than the order total. Draft ready for review.
-7. **EX-07 unknown line** on L-0046 — $27.09<sup>[F-006](#f-006)</sup>. Line references no store order. Draft ready for review.
-8. **EX-08 fee overcharge** on NW-10084 — £1.94<sup>[F-012](#f-012)</sup>. Verifier warning: line L-0101 fee differs from contract. Draft ready for review.
-9. **EX-09 fee overcharge** on NW-10088 — £1.75<sup>[F-013](#f-013)</sup>. Verifier warning: line L-0102 fee differs from contract. Draft ready for review.
-10. **EX-10 bank fee short** on PO-WALLETPAY-GBP-1128 — £11.00<sup>[F-024](#f-024)</sup>. Verifier warning: deposit is short of the payout by a small amount (bank fee?). Draft ready for review.
-11. **EX-11 missing from payout** on NW-10076 — €257.55<sup>[F-050](#f-050)</sup>. Paid order does not appear in any payout. Draft ready for review.
-12. **EX-12 fx spread** on PO-PAYSTREAM-EUR-1128 — 1.95%<sup>[F-019](#f-019)</sup>. Verifier warning: conversion below reference beyond tolerance. Draft ready for review.
-13. **EX-13 false claim** on MSG-01 — $2,602.26<sup>[F-008](#f-008)</sup>. Email states a payout figure the ledger does not support. Draft ready for review.
-14. **EX-14 deposit missing** on PO-PAYSTREAM-USD-1129 — $1,803.94<sup>[F-020](#f-020)</sup>. No deposit found for this payout. Draft ready for review.
+1. **EX-01 lost dispute unbooked** on NW-10029 — $65.06<sup>[F-003](#f-003)</sup>. Chargeback DP-0001 lost; sale still booked as paid. Draft ready for review.
+2. **EX-02 dispute open** on NW-10039 — $260.23<sup>[F-004](#f-004)</sup>. Chargeback DP-0002 open; funds withheld.
+3. **EX-03 duplicate refund** on NW-10015 — $19.28<sup>[F-005](#f-005)</sup>. More refund debits than refunds issued. Draft ready for review.
+4. **EX-04 refund not processed** on NW-10079 — €19.22<sup>[F-006](#f-006)</sup>. Store issued a refund no processor ever debited. Draft ready for review.
+5. **EX-05 fee overcharge** on NW-10084 — £1.94<sup>[F-007](#f-007)</sup>. Verifier warning: line L-0101 fee differs from contract. Draft ready for review.
+6. **EX-06 fee overcharge** on NW-10088 — £1.75<sup>[F-008](#f-008)</sup>. Verifier warning: line L-0102 fee differs from contract. Draft ready for review.
+7. **EX-07 bank fee short** on PO-WALLETPAY-GBP-1128 — £11.00<sup>[F-014](#f-014)</sup>. Verifier warning: deposit is short of the payout by a small amount (bank fee?). Draft ready for review.
+8. **EX-08 missing from payout** on NW-10042 — $43.44<sup>[F-050](#f-050)</sup>. Paid order does not appear in any payout. Draft ready for review.
+9. **EX-09 amount mismatch** on NW-10002 — $17.05<sup>[F-009](#f-009)</sup>. Verifier warning: line L-0016 captured a different amount than the order total. Draft ready for review.
+10. **EX-10 unknown line** on L-0046 — $27.09<sup>[F-010](#f-010)</sup>. Line references no store order. Draft ready for review.
+11. **EX-11 false claim** on MSG-01 — $2,602.26<sup>[F-001](#f-001)</sup>. Email states a payout figure the ledger does not support. Draft ready for review.
+12. **EX-12 missing from payout** on NW-10076 — €257.55<sup>[F-051](#f-051)</sup>. Paid order does not appear in any payout. Draft ready for review.
+13. **EX-13 fx spread** on PO-PAYSTREAM-EUR-1128 — 1.95%<sup>[F-022](#f-022)</sup>. Verifier warning: conversion below reference beyond tolerance. Draft ready for review.
+14. **EX-14 deposit missing** on PO-PAYSTREAM-USD-1129 — $1,803.94<sup>[F-026](#f-026)</sup>. No deposit found for this payout. Draft ready for review.
 
 ## What was verified
 Every link between payout lines, orders and deposits was re-checked by the Verifier against the source rows (124<sup>[F-144](#f-144)</sup> of 124<sup>[F-145](#f-145)</sup> payout lines linked). The close is posted to a double-entry ledger that balances in every currency, and processor clearing nets to zero.
@@ -32,37 +32,37 @@ This is not financial advice.
 
 | Payout | Net (processor) | Received (bank) | Deposits | Lines linked | Status |
 |---|---|---|---|---|---|
-| PO-PAYSTREAM-USD-1128 | $2,625.95<sup>[F-010](#f-010)</sup> | $2,625.95<sup>[F-011](#f-011)</sup> | DEP-0001, DEP-0002 | 15/15 | received in parts |
-| PO-PAYSTREAM-USD-1129 | $1,803.94<sup>[F-020](#f-020)</sup> | — | — | 16/16 | no deposit received |
-| PO-PAYSTREAM-USD-1130 | $2,602.26<sup>[F-008](#f-008)</sup> | $2,602.26<sup>[F-032](#f-032)</sup> | DEP-0003 | 15/15 | received |
-| PO-PAYSTREAM-USD-1201 | $1,385.37<sup>[F-043](#f-043)</sup> | $1,385.37<sup>[F-044](#f-044)</sup> | DEP-0004 | 20/20 | received |
-| PO-PAYSTREAM-EUR-1128 | €1,296.42<sup>[F-014](#f-014)</sup> | $1,376.47<sup>[F-015](#f-015)</sup> | DEP-0005 | 7/7 | received, FX below reference |
-| PO-PAYSTREAM-EUR-1129 | €1,021.66<sup>[F-025](#f-025)</sup> | $1,095.27<sup>[F-026](#f-026)</sup> | DEP-0006 | 7/7 | received (converted) |
-| PO-PAYSTREAM-EUR-1130 | €445.15<sup>[F-035](#f-035)</sup> | $481.55<sup>[F-036](#f-036)</sup> | DEP-0007 | 6/6 | received (converted) |
+| PO-PAYSTREAM-USD-1128 | $2,625.95<sup>[F-015](#f-015)</sup> | $2,625.95<sup>[F-016](#f-016)</sup> | DEP-0001, DEP-0002 | 15/15 | received in parts |
+| PO-PAYSTREAM-USD-1129 | $1,803.94<sup>[F-026](#f-026)</sup> | — | — | 16/16 | no deposit received |
+| PO-PAYSTREAM-USD-1130 | $2,602.26<sup>[F-001](#f-001)</sup> | $2,602.26<sup>[F-034](#f-034)</sup> | DEP-0003 | 15/15 | received |
+| PO-PAYSTREAM-USD-1201 | $1,385.37<sup>[F-044](#f-044)</sup> | $1,385.37<sup>[F-045](#f-045)</sup> | DEP-0004 | 20/20 | received |
+| PO-PAYSTREAM-EUR-1128 | €1,296.42<sup>[F-017](#f-017)</sup> | $1,376.47<sup>[F-018](#f-018)</sup> | DEP-0005 | 7/7 | received, FX below reference |
+| PO-PAYSTREAM-EUR-1129 | €1,021.66<sup>[F-028](#f-028)</sup> | $1,095.27<sup>[F-029](#f-029)</sup> | DEP-0006 | 7/7 | received (converted) |
+| PO-PAYSTREAM-EUR-1130 | €445.15<sup>[F-038](#f-038)</sup> | $481.55<sup>[F-039](#f-039)</sup> | DEP-0007 | 6/6 | received (converted) |
 | PO-PAYSTREAM-EUR-1201 | €756.64<sup>[F-048](#f-048)</sup> | $817.49<sup>[F-052](#f-052)</sup> | DEP-0008 | 6/6 | received (converted) |
-| PO-WALLETPAY-GBP-1128 | £964.33<sup>[F-022](#f-022)</sup> | £953.33<sup>[F-023](#f-023)</sup> | DEP-0009 | 8/8 | received short (bank fee) |
-| PO-WALLETPAY-GBP-1129 | £1,039.23<sup>[F-033](#f-033)</sup> | £1,039.23<sup>[F-034](#f-034)</sup> | DEP-0010 | 9/9 | received |
-| PO-WALLETPAY-GBP-1130 | £1,357.55<sup>[F-041](#f-041)</sup> | £1,357.55<sup>[F-042](#f-042)</sup> | DEP-0011 | 8/8 | received |
+| PO-WALLETPAY-GBP-1128 | £964.33<sup>[F-012](#f-012)</sup> | £953.33<sup>[F-013](#f-013)</sup> | DEP-0009 | 8/8 | received short (bank fee) |
+| PO-WALLETPAY-GBP-1129 | £1,039.23<sup>[F-024](#f-024)</sup> | £1,039.23<sup>[F-025](#f-025)</sup> | DEP-0010 | 9/9 | received |
+| PO-WALLETPAY-GBP-1130 | £1,357.55<sup>[F-035](#f-035)</sup> | £1,357.55<sup>[F-036](#f-036)</sup> | DEP-0011 | 8/8 | received |
 | PO-WALLETPAY-GBP-1201 | £1,304.07<sup>[F-046](#f-046)</sup> | £1,304.07<sup>[F-047](#f-047)</sup> | DEP-0012 | 7/7 | received |
 
 ## Exceptions
 
 | # | Problem | Ref | Impact | Raised by | Verifier |
 |---|---|---|---|---|---|
-| EX-01 | Lost chargeback not booked | NW-10029 | $65.06<sup>[F-001](#f-001)</sup> | Disputes & Refunds | confirmed from DP-0001 |
-| EX-02 | Chargeback open (funds held) | NW-10039 | $260.23<sup>[F-002](#f-002)</sup> | Disputes & Refunds | confirmed from DP-0002 |
-| EX-03 | Refund debited twice | NW-10015 | $19.28<sup>[F-003](#f-003)</sup> | Disputes & Refunds | confirmed: more refund debits than refunds issued |
-| EX-04 | Refund never sent to customer | NW-10079 | €19.22<sup>[F-004](#f-004)</sup> | Disputes & Refunds | confirmed: store refund never debited by the processor, so the customer was not paid |
-| EX-05 | Paid order missing from payouts | NW-10042 | $43.44<sup>[F-049](#f-049)</sup> | Matcher · Paystream USD | confirmed: no payout line references this order |
-| EX-06 | Captured less than order total | NW-10002 | $17.05<sup>[F-005](#f-005)</sup> | Matcher · Paystream USD | confirmed: captured amount differs from order total |
-| EX-07 | Payout line with no order | L-0046 | $27.09<sup>[F-006](#f-006)</sup> | Matcher · Paystream USD | confirmed: no store order for this line |
-| EX-08 | Fee above contract | NW-10084 | £1.94<sup>[F-012](#f-012)</sup> | Matcher · WalletPay GBP | confirmed: fee above contract rate |
-| EX-09 | Fee above contract | NW-10088 | £1.75<sup>[F-013](#f-013)</sup> | Matcher · WalletPay GBP | confirmed: fee above contract rate |
-| EX-10 | Deposit short of payout (bank fee) | PO-WALLETPAY-GBP-1128 | £11.00<sup>[F-024](#f-024)</sup> | Matcher · WalletPay GBP | confirmed: deposit short of payout net |
-| EX-11 | Paid order missing from payouts | NW-10076 | €257.55<sup>[F-050](#f-050)</sup> | Matcher · Paystream EUR | confirmed: no payout line references this order |
-| EX-12 | FX conversion below reference | PO-PAYSTREAM-EUR-1128 | 1.95%<sup>[F-019](#f-019)</sup> · $27.42<sup>[F-018](#f-018)</sup> | Matcher · Paystream EUR | confirmed: conversion below reference beyond tolerance |
-| EX-13 | Email claim contradicted by ledger | MSG-01 | $2,602.26<sup>[F-008](#f-008)</sup> · $5,696.47<sup>[F-009](#f-009)</sup> | Inbox Checker | confirmed by claim check |
-| EX-14 | Payout never reached the bank | PO-PAYSTREAM-USD-1129 | $1,803.94<sup>[F-020](#f-020)</sup> | Matcher · Paystream USD | confirmed: no deposit linked for this payout |
+| EX-01 | Lost chargeback not booked | NW-10029 | $65.06<sup>[F-003](#f-003)</sup> | Disputes & Refunds | confirmed from DP-0001 |
+| EX-02 | Chargeback open (funds held) | NW-10039 | $260.23<sup>[F-004](#f-004)</sup> | Disputes & Refunds | confirmed from DP-0002 |
+| EX-03 | Refund debited twice | NW-10015 | $19.28<sup>[F-005](#f-005)</sup> | Disputes & Refunds | confirmed: more refund debits than refunds issued |
+| EX-04 | Refund never sent to customer | NW-10079 | €19.22<sup>[F-006](#f-006)</sup> | Disputes & Refunds | confirmed: store refund never debited by the processor, so the customer was not paid |
+| EX-05 | Fee above contract | NW-10084 | £1.94<sup>[F-007](#f-007)</sup> | Matcher · WalletPay GBP | confirmed: fee above contract rate |
+| EX-06 | Fee above contract | NW-10088 | £1.75<sup>[F-008](#f-008)</sup> | Matcher · WalletPay GBP | confirmed: fee above contract rate |
+| EX-07 | Deposit short of payout (bank fee) | PO-WALLETPAY-GBP-1128 | £11.00<sup>[F-014](#f-014)</sup> | Matcher · WalletPay GBP | confirmed: deposit short of payout net |
+| EX-08 | Paid order missing from payouts | NW-10042 | $43.44<sup>[F-050](#f-050)</sup> | Matcher · Paystream USD | confirmed: no payout line references this order |
+| EX-09 | Captured less than order total | NW-10002 | $17.05<sup>[F-009](#f-009)</sup> | Matcher · Paystream USD | confirmed: captured amount differs from order total |
+| EX-10 | Payout line with no order | L-0046 | $27.09<sup>[F-010](#f-010)</sup> | Matcher · Paystream USD | confirmed: no store order for this line |
+| EX-11 | Email claim contradicted by ledger | MSG-01 | $2,602.26<sup>[F-001](#f-001)</sup> · $5,696.47<sup>[F-002](#f-002)</sup> | Inbox Checker | confirmed by claim check |
+| EX-12 | Paid order missing from payouts | NW-10076 | €257.55<sup>[F-051](#f-051)</sup> | Matcher · Paystream EUR | confirmed: no payout line references this order |
+| EX-13 | FX conversion below reference | PO-PAYSTREAM-EUR-1128 | 1.95%<sup>[F-022](#f-022)</sup> · $27.42<sup>[F-021](#f-021)</sup> | Matcher · Paystream EUR | confirmed: conversion below reference beyond tolerance |
+| EX-14 | Payout never reached the bank | PO-PAYSTREAM-USD-1129 | $1,803.94<sup>[F-026](#f-026)</sup> | Matcher · Paystream USD | confirmed: no deposit linked for this payout |
 
 ## Books
 
@@ -84,7 +84,7 @@ This is not financial advice.
 | 4100 Refunds and returns | EUR | €573.16<sup>[F-122](#f-122)</sup> |
 | 6100 Payment processing fees | EUR | €68.13<sup>[F-120](#f-120)</sup> |
 | 1020 Bank – GBP operating (ACC-GBP-01) | GBP | £4,654.18<sup>[F-124](#f-124)</sup> |
-| 1180 Receivable from processor | GBP | £3.69<sup>[F-131](#f-131)</sup> |
+| 1180 Receivable from processor | GBP | £3.69<sup>[F-130](#f-130)</sup> |
 | 4000 Sales | GBP | -£4,857.64<sup>[F-112](#f-112)</sup> |
 | 4100 Refunds and returns | GBP | £17.39<sup>[F-126](#f-126)</sup> |
 | 6100 Payment processing fees | GBP | £171.38<sup>[F-123](#f-123)</sup> |
@@ -93,7 +93,7 @@ This is not financial advice.
 | 1160 Cash in transit | USD | $1,803.94<sup>[F-117](#f-117)</sup> |
 | 1170 Disputed funds held by processor | USD | $260.23<sup>[F-127](#f-127)</sup> |
 | 1180 Receivable from processor | USD | $79.77<sup>[F-128](#f-128)</sup> |
-| 2200 Unidentified receipts (suspense) | USD | -$28.21<sup>[F-130](#f-130)</sup> |
+| 2200 Unidentified receipts (suspense) | USD | -$28.21<sup>[F-131](#f-131)</sup> |
 | 3900 Currency conversion (EUR payouts sold for USD) | USD | -$3,802.46<sup>[F-119](#f-119)</sup> |
 | 4000 Sales | USD | -$9,526.70<sup>[F-110](#f-110)</sup> |
 | 4100 Refunds and returns | USD | $424.89<sup>[F-115](#f-115)</sup> |
@@ -129,21 +129,21 @@ This is not financial advice.
 |  |  |  | 6200 Chargeback losses and fees | $260.23<sup>[F-075](#f-075)</sup> |  |  |
 |  |  |  | 6200 Chargeback losses and fees | $15.00<sup>[F-076](#f-076)</sup> |  |  |
 |  |  |  | 1010 Bank – USD operating (ACC-USD-01) | $1,385.37<sup>[F-077](#f-077)</sup> |  |  |
-| JE-008 | convert:PO-PAYSTREAM-EUR-1128 | EUR→USD conversion of PO-PAYSTREAM-EUR-1128 | 1010 Bank – USD operating (ACC-USD-01) | $1,376.47<sup>[F-015](#f-015)</sup> |  | Bookkeeper |
-|  |  |  | 7100 FX differences vs reference rate | $27.42<sup>[F-018](#f-018)</sup> |  |  |
+| JE-008 | convert:PO-PAYSTREAM-EUR-1128 | EUR→USD conversion of PO-PAYSTREAM-EUR-1128 | 1010 Bank – USD operating (ACC-USD-01) | $1,376.47<sup>[F-018](#f-018)</sup> |  | Bookkeeper |
+|  |  |  | 7100 FX differences vs reference rate | $27.42<sup>[F-021](#f-021)</sup> |  |  |
 |  |  |  | 3900 Currency conversion (EUR payouts sold for USD) |  | $1,403.89<sup>[F-081](#f-081)</sup> |  |
 | JE-009 | settle:PO-PAYSTREAM-EUR-1128 | Settlement of PO-PAYSTREAM-EUR-1128 | 1150 Processor clearing |  | €1,317.92<sup>[F-078](#f-078)</sup> | Bookkeeper |
 |  |  |  | 6100 Payment processing fees | €21.50<sup>[F-079](#f-079)</sup> |  |  |
 |  |  |  | 3900 Currency conversion (EUR payouts sold for USD) | €1,296.42<sup>[F-080](#f-080)</sup> |  |  |
-| JE-010 | convert:PO-PAYSTREAM-EUR-1129 | EUR→USD conversion of PO-PAYSTREAM-EUR-1129 | 1010 Bank – USD operating (ACC-USD-01) | $1,095.27<sup>[F-026](#f-026)</sup> |  | Bookkeeper |
-|  |  |  | 7100 FX differences vs reference rate | $3.42<sup>[F-029](#f-029)</sup> |  |  |
+| JE-010 | convert:PO-PAYSTREAM-EUR-1129 | EUR→USD conversion of PO-PAYSTREAM-EUR-1129 | 1010 Bank – USD operating (ACC-USD-01) | $1,095.27<sup>[F-029](#f-029)</sup> |  | Bookkeeper |
+|  |  |  | 7100 FX differences vs reference rate | $3.42<sup>[F-032](#f-032)</sup> |  |  |
 |  |  |  | 3900 Currency conversion (EUR payouts sold for USD) |  | $1,098.69<sup>[F-086](#f-086)</sup> |  |
 | JE-011 | settle:PO-PAYSTREAM-EUR-1129 | Settlement of PO-PAYSTREAM-EUR-1129 | 1150 Processor clearing |  | €1,297.57<sup>[F-082](#f-082)</sup> | Bookkeeper |
 |  |  |  | 6100 Payment processing fees | €20.97<sup>[F-083](#f-083)</sup> |  |  |
 |  |  |  | 4100 Refunds and returns | €254.94<sup>[F-084](#f-084)</sup> |  |  |
 |  |  |  | 3900 Currency conversion (EUR payouts sold for USD) | €1,021.66<sup>[F-085](#f-085)</sup> |  |  |
-| JE-012 | convert:PO-PAYSTREAM-EUR-1130 | EUR→USD conversion of PO-PAYSTREAM-EUR-1130 | 1010 Bank – USD operating (ACC-USD-01) | $481.55<sup>[F-036](#f-036)</sup> |  | Bookkeeper |
-|  |  |  | 7100 FX differences vs reference rate | $0.10<sup>[F-039](#f-039)</sup> |  |  |
+| JE-012 | convert:PO-PAYSTREAM-EUR-1130 | EUR→USD conversion of PO-PAYSTREAM-EUR-1130 | 1010 Bank – USD operating (ACC-USD-01) | $481.55<sup>[F-039](#f-039)</sup> |  | Bookkeeper |
+|  |  |  | 7100 FX differences vs reference rate | $0.10<sup>[F-042](#f-042)</sup> |  |  |
 |  |  |  | 3900 Currency conversion (EUR payouts sold for USD) |  | $481.65<sup>[F-091](#f-091)</sup> |  |
 | JE-013 | settle:PO-PAYSTREAM-EUR-1130 | Settlement of PO-PAYSTREAM-EUR-1130 | 1150 Processor clearing |  | €756.76<sup>[F-087](#f-087)</sup> | Bookkeeper |
 |  |  |  | 6100 Payment processing fees | €12.61<sup>[F-088](#f-088)</sup> |  |  |
@@ -158,7 +158,7 @@ This is not financial advice.
 | JE-016 | settle:PO-WALLETPAY-GBP-1128 | Settlement of PO-WALLETPAY-GBP-1128 | 1150 Processor clearing |  | £999.93<sup>[F-096](#f-096)</sup> | Bookkeeper |
 |  |  |  | 6100 Payment processing fees | £35.60<sup>[F-097](#f-097)</sup> |  |  |
 |  |  |  | 1020 Bank – GBP operating (ACC-GBP-01) | £953.33<sup>[F-098](#f-098)</sup> |  |  |
-|  |  |  | 6150 Bank charges | £11.00<sup>[F-024](#f-024)</sup> |  |  |
+|  |  |  | 6150 Bank charges | £11.00<sup>[F-014](#f-014)</sup> |  |  |
 | JE-017 | settle:PO-WALLETPAY-GBP-1129 | Settlement of PO-WALLETPAY-GBP-1129 | 1150 Processor clearing |  | £1,099.29<sup>[F-099](#f-099)</sup> | Bookkeeper |
 |  |  |  | 6100 Payment processing fees | £42.67<sup>[F-100](#f-100)</sup> |  |  |
 |  |  |  | 4100 Refunds and returns | £17.39<sup>[F-101](#f-101)</sup> |  |  |
@@ -169,60 +169,34 @@ This is not financial advice.
 | JE-019 | settle:PO-WALLETPAY-GBP-1201 | Settlement of PO-WALLETPAY-GBP-1201 | 1150 Processor clearing |  | £1,351.42<sup>[F-106](#f-106)</sup> | Bookkeeper |
 |  |  |  | 6100 Payment processing fees | £47.35<sup>[F-107](#f-107)</sup> |  |  |
 |  |  |  | 1020 Bank – GBP operating (ACC-GBP-01) | £1,304.07<sup>[F-108](#f-108)</sup> |  |  |
-| JE-020 | exc:EX-02 | Chargeback still open: funds held, not a loss yet | 1170 Disputed funds held by processor | $260.23<sup>[F-002](#f-002)</sup> |  | Bookkeeper |
-|  |  |  | 6200 Chargeback losses and fees |  | $260.23<sup>[F-002](#f-002)</sup> |  |
-| JE-021 | exc:EX-03 | Second refund debit is not a refund: claim back from processor | 1180 Receivable from processor | $19.28<sup>[F-003](#f-003)</sup> |  | Bookkeeper |
-|  |  |  | 4100 Refunds and returns |  | $19.28<sup>[F-003](#f-003)</sup> |  |
-| JE-022 | exc:EX-04 | Refund owed to customer but never sent | 4100 Refunds and returns | €19.22<sup>[F-004](#f-004)</sup> |  | Bookkeeper |
-|  |  |  | 2100 Customer refunds payable |  | €19.22<sup>[F-004](#f-004)</sup> |  |
-| JE-023 | exc:EX-05 | Order paid but not in any payout: claim from processor | 1180 Receivable from processor | $43.44<sup>[F-049](#f-049)</sup> |  | Bookkeeper |
-|  |  |  | 1150 Processor clearing |  | $43.44<sup>[F-049](#f-049)</sup> |  |
-| JE-024 | exc:EX-06 | Captured less than order total: claim difference from processor | 1180 Receivable from processor | $17.05<sup>[F-005](#f-005)</sup> |  | Bookkeeper |
-|  |  |  | 1150 Processor clearing |  | $17.05<sup>[F-005](#f-005)</sup> |  |
-| JE-025 | exc:EX-07 | Payout line for an unknown order: hold in suspense | 1150 Processor clearing | $28.21<sup>[F-109](#f-109)</sup> |  | Bookkeeper |
+| JE-020 | exc:EX-02 | Chargeback still open: funds held, not a loss yet | 1170 Disputed funds held by processor | $260.23<sup>[F-004](#f-004)</sup> |  | Bookkeeper |
+|  |  |  | 6200 Chargeback losses and fees |  | $260.23<sup>[F-004](#f-004)</sup> |  |
+| JE-021 | exc:EX-03 | Second refund debit is not a refund: claim back from processor | 1180 Receivable from processor | $19.28<sup>[F-005](#f-005)</sup> |  | Bookkeeper |
+|  |  |  | 4100 Refunds and returns |  | $19.28<sup>[F-005](#f-005)</sup> |  |
+| JE-022 | exc:EX-04 | Refund owed to customer but never sent | 4100 Refunds and returns | €19.22<sup>[F-006](#f-006)</sup> |  | Bookkeeper |
+|  |  |  | 2100 Customer refunds payable |  | €19.22<sup>[F-006](#f-006)</sup> |  |
+| JE-023 | exc:EX-05 | Fee above contract: claim back from processor | 1180 Receivable from processor | £1.94<sup>[F-007](#f-007)</sup> |  | Bookkeeper |
+|  |  |  | 6100 Payment processing fees |  | £1.94<sup>[F-007](#f-007)</sup> |  |
+| JE-024 | exc:EX-06 | Fee above contract: claim back from processor | 1180 Receivable from processor | £1.75<sup>[F-008](#f-008)</sup> |  | Bookkeeper |
+|  |  |  | 6100 Payment processing fees |  | £1.75<sup>[F-008](#f-008)</sup> |  |
+| JE-025 | exc:EX-08 | Order paid but not in any payout: claim from processor | 1180 Receivable from processor | $43.44<sup>[F-050](#f-050)</sup> |  | Bookkeeper |
+|  |  |  | 1150 Processor clearing |  | $43.44<sup>[F-050](#f-050)</sup> |  |
+| JE-026 | exc:EX-09 | Captured less than order total: claim difference from processor | 1180 Receivable from processor | $17.05<sup>[F-009](#f-009)</sup> |  | Bookkeeper |
+|  |  |  | 1150 Processor clearing |  | $17.05<sup>[F-009](#f-009)</sup> |  |
+| JE-027 | exc:EX-10 | Payout line for an unknown order: hold in suspense | 1150 Processor clearing | $28.21<sup>[F-109](#f-109)</sup> |  | Bookkeeper |
 |  |  |  | 2200 Unidentified receipts (suspense) |  | $28.21<sup>[F-109](#f-109)</sup> |  |
-| JE-026 | exc:EX-08 | Fee above contract: claim back from processor | 1180 Receivable from processor | £1.94<sup>[F-012](#f-012)</sup> |  | Bookkeeper |
-|  |  |  | 6100 Payment processing fees |  | £1.94<sup>[F-012](#f-012)</sup> |  |
-| JE-027 | exc:EX-09 | Fee above contract: claim back from processor | 1180 Receivable from processor | £1.75<sup>[F-013](#f-013)</sup> |  | Bookkeeper |
-|  |  |  | 6100 Payment processing fees |  | £1.75<sup>[F-013](#f-013)</sup> |  |
-| JE-028 | exc:EX-11 | Order paid but not in any payout: claim from processor | 1180 Receivable from processor | €257.55<sup>[F-050](#f-050)</sup> |  | Bookkeeper |
-|  |  |  | 1150 Processor clearing |  | €257.55<sup>[F-050](#f-050)</sup> |  |
+| JE-028 | exc:EX-12 | Order paid but not in any payout: claim from processor | 1180 Receivable from processor | €257.55<sup>[F-051](#f-051)</sup> |  | Bookkeeper |
+|  |  |  | 1150 Processor clearing |  | €257.55<sup>[F-051](#f-051)</sup> |  |
 
 </details>
 
 ## Outreach drafts (for a human to review and send)
 
-<details><summary>DR-01 · EX-03 → support@paystream.example · Northwind Goods: duplicate refund on NW-10015</summary>
+<details><summary>DR-01 · EX-01 → team@northwind.example · Northwind Goods: lost dispute unbooked on NW-10029</summary>
 
 Hello,  
   
-During our Black Friday close we found an issue on NW-10015: More refund debits than refunds issued. Amount at stake: $19.28<sup>[F-003](#f-003)</sup>.  
-  
-The refund was debited twice. Please reverse the second debit.  
-  
-Thank you,  
-Northwind Goods finance
-
-</details>
-
-<details><summary>DR-02 · EX-04 → support@paystream.example · Northwind Goods: refund not processed on NW-10079</summary>
-
-Hello,  
-  
-During our Black Friday close we found an issue on NW-10079: Store issued a refund no processor ever debited. Amount at stake: €19.22<sup>[F-004](#f-004)</sup>.  
-  
-We issued this refund but no refund debit appears in any payout. Please confirm whether it reached the customer.  
-  
-Thank you,  
-Northwind Goods finance
-
-</details>
-
-<details><summary>DR-03 · EX-01 → team@northwind.example · Northwind Goods: lost dispute unbooked on NW-10029</summary>
-
-Hello,  
-  
-During our Black Friday close we found an issue on NW-10029: Chargeback DP-0001 lost; sale still booked as paid. Amount at stake: $65.06<sup>[F-001](#f-001)</sup>.  
+During our Black Friday close we found an issue on NW-10029: Chargeback DP-0001 lost; sale still booked as paid. Amount at stake: $65.06<sup>[F-003](#f-003)</sup>.  
   
 This chargeback was lost; please mark the order as charged back and stop fulfilment if pending.  
   
@@ -231,50 +205,37 @@ Northwind Goods finance
 
 </details>
 
-<details><summary>DR-04 · EX-05 → support@paystream.example · Northwind Goods: missing from payout on NW-10042</summary>
+<details><summary>DR-02 · EX-03 → support@paystream.example · Northwind Goods: duplicate refund on NW-10015</summary>
 
 Hello,  
   
-During our Black Friday close we found an issue on NW-10042: Paid order does not appear in any payout. Amount at stake: $43.44<sup>[F-049](#f-049)</sup>.  
+During our Black Friday close we found an issue on NW-10015: More refund debits than refunds issued. Amount at stake: $19.28<sup>[F-005](#f-005)</sup>.  
   
-Please confirm whether this charge was settled and, if not, include it in the next payout.  
+The refund was debited twice. Please reverse the second debit.  
   
 Thank you,  
 Northwind Goods finance
 
 </details>
 
-<details><summary>DR-05 · EX-07 → support@paystream.example · Northwind Goods: unknown line on L-0046</summary>
+<details><summary>DR-03 · EX-04 → support@paystream.example · Northwind Goods: refund not processed on NW-10079</summary>
 
 Hello,  
   
-During our Black Friday close we found an issue on L-0046: Line references no store order. Amount at stake: $27.09<sup>[F-006](#f-006)</sup>.  
+During our Black Friday close we found an issue on NW-10079: Store issued a refund no processor ever debited. Amount at stake: €19.22<sup>[F-006](#f-006)</sup>.  
   
-We have no order with this reference. Please tell us which merchant account it belongs to.  
+We issued this refund but no refund debit appears in any payout. Please confirm whether it reached the customer.  
   
 Thank you,  
 Northwind Goods finance
 
 </details>
 
-<details><summary>DR-06 · EX-06 → support@paystream.example · Northwind Goods: amount mismatch on NW-10002</summary>
+<details><summary>DR-04 · EX-05 → ops@walletpay.example · Northwind Goods: fee overcharge on NW-10084</summary>
 
 Hello,  
   
-During our Black Friday close we found an issue on NW-10002: Verifier warning: line L-0016 captured a different amount than the order total. Amount at stake: $17.05<sup>[F-005](#f-005)</sup>.  
-  
-Please explain why less than the order total was captured and settle the difference.  
-  
-Thank you,  
-Northwind Goods finance
-
-</details>
-
-<details><summary>DR-07 · EX-08 → ops@walletpay.example · Northwind Goods: fee overcharge on NW-10084</summary>
-
-Hello,  
-  
-During our Black Friday close we found an issue on NW-10084: Verifier warning: line L-0101 fee differs from contract. Amount at stake: £1.94<sup>[F-012](#f-012)</sup>.  
+During our Black Friday close we found an issue on NW-10084: Verifier warning: line L-0101 fee differs from contract. Amount at stake: £1.94<sup>[F-007](#f-007)</sup>.  
   
 The fee is above our contracted rate. Please credit the difference.  
   
@@ -283,37 +244,11 @@ Northwind Goods finance
 
 </details>
 
-<details><summary>DR-08 · EX-11 → support@paystream.example · Northwind Goods: missing from payout on NW-10076</summary>
+<details><summary>DR-05 · EX-07 → payments@northbank.example · Northwind Goods: bank fee short on PO-WALLETPAY-GBP-1128</summary>
 
 Hello,  
   
-During our Black Friday close we found an issue on NW-10076: Paid order does not appear in any payout. Amount at stake: €257.55<sup>[F-050](#f-050)</sup>.  
-  
-Please confirm whether this charge was settled and, if not, include it in the next payout.  
-  
-Thank you,  
-Northwind Goods finance
-
-</details>
-
-<details><summary>DR-09 · EX-09 → ops@walletpay.example · Northwind Goods: fee overcharge on NW-10088</summary>
-
-Hello,  
-  
-During our Black Friday close we found an issue on NW-10088: Verifier warning: line L-0102 fee differs from contract. Amount at stake: £1.75<sup>[F-013](#f-013)</sup>.  
-  
-The fee is above our contracted rate. Please credit the difference.  
-  
-Thank you,  
-Northwind Goods finance
-
-</details>
-
-<details><summary>DR-10 · EX-10 → payments@northbank.example · Northwind Goods: bank fee short on PO-WALLETPAY-GBP-1128</summary>
-
-Hello,  
-  
-During our Black Friday close we found an issue on PO-WALLETPAY-GBP-1128: Verifier warning: deposit is short of the payout by a small amount (bank fee?). Amount at stake: £11.00<sup>[F-024](#f-024)</sup>.  
+During our Black Friday close we found an issue on PO-WALLETPAY-GBP-1128: Verifier warning: deposit is short of the payout by a small amount (bank fee?). Amount at stake: £11.00<sup>[F-014](#f-014)</sup>.  
   
 The deposit arrived short of the payout. Please confirm the charge and whether it is per our fee schedule.  
   
@@ -322,11 +257,76 @@ Northwind Goods finance
 
 </details>
 
-<details><summary>DR-11 · EX-12 → payments@northbank.example · Northwind Goods: fx spread on PO-PAYSTREAM-EUR-1128</summary>
+<details><summary>DR-06 · EX-08 → support@paystream.example · Northwind Goods: missing from payout on NW-10042</summary>
 
 Hello,  
   
-During our Black Friday close we found an issue on PO-PAYSTREAM-EUR-1128: Verifier warning: conversion below reference beyond tolerance. Amount at stake: 1.95%<sup>[F-019](#f-019)</sup> and $27.42<sup>[F-018](#f-018)</sup>.  
+During our Black Friday close we found an issue on NW-10042: Paid order does not appear in any payout. Amount at stake: $43.44<sup>[F-050](#f-050)</sup>.  
+  
+Please confirm whether this charge was settled and, if not, include it in the next payout.  
+  
+Thank you,  
+Northwind Goods finance
+
+</details>
+
+<details><summary>DR-07 · EX-06 → ops@walletpay.example · Northwind Goods: fee overcharge on NW-10088</summary>
+
+Hello,  
+  
+During our Black Friday close we found an issue on NW-10088: Verifier warning: line L-0102 fee differs from contract. Amount at stake: £1.75<sup>[F-008](#f-008)</sup>.  
+  
+The fee is above our contracted rate. Please credit the difference.  
+  
+Thank you,  
+Northwind Goods finance
+
+</details>
+
+<details><summary>DR-08 · EX-09 → support@paystream.example · Northwind Goods: amount mismatch on NW-10002</summary>
+
+Hello,  
+  
+During our Black Friday close we found an issue on NW-10002: Verifier warning: line L-0016 captured a different amount than the order total. Amount at stake: $17.05<sup>[F-009](#f-009)</sup>.  
+  
+Please explain why less than the order total was captured and settle the difference.  
+  
+Thank you,  
+Northwind Goods finance
+
+</details>
+
+<details><summary>DR-09 · EX-10 → support@paystream.example · Northwind Goods: unknown line on L-0046</summary>
+
+Hello,  
+  
+During our Black Friday close we found an issue on L-0046: Line references no store order. Amount at stake: $27.09<sup>[F-010](#f-010)</sup>.  
+  
+We have no order with this reference. Please tell us which merchant account it belongs to.  
+  
+Thank you,  
+Northwind Goods finance
+
+</details>
+
+<details><summary>DR-10 · EX-11 → support@paystream.example · Northwind Goods: false claim on MSG-01</summary>
+
+Hello,  
+  
+During our Black Friday close we found an issue on MSG-01: Email states a payout figure the ledger does not support. Amount at stake: $2,602.26<sup>[F-001](#f-001)</sup> and $5,696.47<sup>[F-002](#f-002)</sup>.  
+  
+Our ledger shows a different figure for this payout. Please recheck your records before we treat this as settled.  
+  
+Thank you,  
+Northwind Goods finance
+
+</details>
+
+<details><summary>DR-11 · EX-13 → payments@northbank.example · Northwind Goods: fx spread on PO-PAYSTREAM-EUR-1128</summary>
+
+Hello,  
+  
+During our Black Friday close we found an issue on PO-PAYSTREAM-EUR-1128: Verifier warning: conversion below reference beyond tolerance. Amount at stake: 1.95%<sup>[F-022](#f-022)</sup> and $27.42<sup>[F-021](#f-021)</sup>.  
   
 This conversion was well below the reference rate. Please explain the rate applied.  
   
@@ -335,13 +335,13 @@ Northwind Goods finance
 
 </details>
 
-<details><summary>DR-12 · EX-13 → support@paystream.example · Northwind Goods: false claim on MSG-01</summary>
+<details><summary>DR-12 · EX-12 → support@paystream.example · Northwind Goods: missing from payout on NW-10076</summary>
 
 Hello,  
   
-During our Black Friday close we found an issue on MSG-01: Email states a payout figure the ledger does not support. Amount at stake: $2,602.26<sup>[F-008](#f-008)</sup> and $5,696.47<sup>[F-009](#f-009)</sup>.  
+During our Black Friday close we found an issue on NW-10076: Paid order does not appear in any payout. Amount at stake: €257.55<sup>[F-051](#f-051)</sup>.  
   
-Our ledger shows a different figure for this payout. Please recheck your records before we treat this as settled.  
+Please confirm whether this charge was settled and, if not, include it in the next payout.  
   
 Thank you,  
 Northwind Goods finance
@@ -352,7 +352,7 @@ Northwind Goods finance
 
 Hello,  
   
-During our Black Friday close we found an issue on PO-PAYSTREAM-USD-1129: No deposit found for this payout. Amount at stake: $1,803.94<sup>[F-020](#f-020)</sup>.  
+During our Black Friday close we found an issue on PO-PAYSTREAM-USD-1129: No deposit found for this payout. Amount at stake: $1,803.94<sup>[F-026](#f-026)</sup>.  
   
 The processor reports this payout as sent but nothing has been credited. Please trace it.  
   
@@ -371,17 +371,17 @@ Northwind Goods finance
 
 | Id | Kind | Order | Amount | Decision | By |
 |---|---|---|---|---|---|
-| ADJ-1 | write_off_lost_dispute | NW-10029 | $65.06<sup>[F-001](#f-001)</sup> | **auto_approved** | ApprovalGate (policy) |
-| ADJ-2 | recover_duplicate_refund | NW-10015 | $19.28<sup>[F-003](#f-003)</sup> | **auto_approved** | ApprovalGate (policy) |
+| ADJ-1 | write_off_lost_dispute | NW-10029 | $65.06<sup>[F-003](#f-003)</sup> | **auto_approved** | ApprovalGate (policy) |
+| ADJ-2 | recover_duplicate_refund | NW-10015 | $19.28<sup>[F-005](#f-005)</sup> | **auto_approved** | ApprovalGate (policy) |
 
 ## Inbox claims
 
 | Message | About | Verdict | Figures checked (ledger · figure stated in email, if contradicted) |
 |---|---|---|---|
-| MSG-01 | PO-PAYSTREAM-USD-1130 | contradicted | $2,602.26<sup>[F-008](#f-008)</sup> · $5,696.47<sup>[F-009](#f-009)</sup> |
-| MSG-02 | NW-10087 | supported | £17.39<sup>[F-031](#f-031)</sup> |
-| MSG-03 | walletpay-gbp | supported | 3.40%<sup>[F-045](#f-045)</sup> |
-| MSG-04 | NW-10079 | supported | €19.22<sup>[F-051](#f-051)</sup> |
+| MSG-01 | PO-PAYSTREAM-USD-1130 | contradicted | $2,602.26<sup>[F-001](#f-001)</sup> · $5,696.47<sup>[F-002](#f-002)</sup> |
+| MSG-02 | NW-10087 | supported | £17.39<sup>[F-023](#f-023)</sup> |
+| MSG-03 | walletpay-gbp | supported | 3.40%<sup>[F-037](#f-037)</sup> |
+| MSG-04 | NW-10079 | supported | €19.22<sup>[F-049](#f-049)</sup> |
 
 ## How the team worked
 
@@ -404,47 +404,47 @@ Every figure above, with where it came from.
 
 | Fact | Value | What | Source rows | How |
 |---|---|---|---|---|
-| <a id="f-001"></a>F-001 | $65.06 | DP-0001 amount plus fee | `disputes.csv#DP-0001`, `orders.csv#NW-10029` | dispute amount + dispute fee |
-| <a id="f-002"></a>F-002 | $260.23 | DP-0002 amount withheld | `disputes.csv#DP-0002`, `orders.csv#NW-10039` | dispute amount |
-| <a id="f-003"></a>F-003 | $19.28 | Duplicate refund debits on NW-10015 | `payout_lines.csv#L-0063`, `payout_lines.csv#L-0064`, `refunds.csv#RF-0007` | refund debits beyond the refunds recorded by the store |
-| <a id="f-004"></a>F-004 | €19.22 | Refund owed to customer on NW-10079, never sent by processor | `refunds.csv#RF-0008` | refunds in refunds.csv with no matching refund debit in any payout |
-| <a id="f-005"></a>F-005 | $17.05 | Order NW-10002 total minus amount captured | `orders.csv#NW-10002`, `payout_lines.csv#L-0016` | order total − charge gross |
-| <a id="f-006"></a>F-006 | $27.09 | Net of unmatched line L-0046 | `payout_lines.csv#L-0046` | payout_lines.csv net column |
-| <a id="f-008"></a>F-008 | $2,602.26 | Net payout PO-PAYSTREAM-USD-1130 | `payouts.csv#PO-PAYSTREAM-USD-1130` | payouts.csv net column |
-| <a id="f-009"></a>F-009 | $5,696.47 | Amount stated in MSG-01 (unverified claim) | `inbox.json#MSG-01` | figure quoted in the email, not in the ledger |
-| <a id="f-010"></a>F-010 | $2,625.95 | Net payout PO-PAYSTREAM-USD-1128 | `payouts.csv#PO-PAYSTREAM-USD-1128` | payouts.csv net column |
-| <a id="f-011"></a>F-011 | $2,625.95 | Deposits received for PO-PAYSTREAM-USD-1128 | `bank_deposits.csv#DEP-0001`, `bank_deposits.csv#DEP-0002` | sum of linked deposits |
-| <a id="f-012"></a>F-012 | £1.94 | Fee above contract on NW-10084 | `payout_lines.csv#L-0101`, `fee_contracts.csv#walletpay-gbp` | charged fee − (gross × contract % + fixed) |
-| <a id="f-013"></a>F-013 | £1.75 | Fee above contract on NW-10088 | `payout_lines.csv#L-0102`, `fee_contracts.csv#walletpay-gbp` | charged fee − (gross × contract % + fixed) |
-| <a id="f-014"></a>F-014 | €1,296.42 | Net payout PO-PAYSTREAM-EUR-1128 | `payouts.csv#PO-PAYSTREAM-EUR-1128` | payouts.csv net column |
-| <a id="f-015"></a>F-015 | $1,376.47 | USD received for PO-PAYSTREAM-EUR-1128 | `bank_deposits.csv#DEP-0005` | sum of linked deposits |
-| <a id="f-018"></a>F-018 | $27.42 | FX shortfall vs reference on PO-PAYSTREAM-EUR-1128 | `payouts.csv#PO-PAYSTREAM-EUR-1128`, `bank_deposits.csv#DEP-0005`, `fx_rates.csv#2026-11-28` | round(EUR net × reference rate) − USD received |
-| <a id="f-019"></a>F-019 | 1.95% | FX deviation on PO-PAYSTREAM-EUR-1128 | `payouts.csv#PO-PAYSTREAM-EUR-1128`, `bank_deposits.csv#DEP-0005`, `fx_rates.csv#2026-11-28` | (reference − applied) ÷ reference |
-| <a id="f-020"></a>F-020 | $1,803.94 | Net payout PO-PAYSTREAM-USD-1129 | `payouts.csv#PO-PAYSTREAM-USD-1129` | payouts.csv net column |
-| <a id="f-022"></a>F-022 | £964.33 | Net payout PO-WALLETPAY-GBP-1128 | `payouts.csv#PO-WALLETPAY-GBP-1128` | payouts.csv net column |
-| <a id="f-023"></a>F-023 | £953.33 | Deposits received for PO-WALLETPAY-GBP-1128 | `bank_deposits.csv#DEP-0009` | sum of linked deposits |
-| <a id="f-024"></a>F-024 | £11.00 | Deposit shortfall on PO-WALLETPAY-GBP-1128 | `payouts.csv#PO-WALLETPAY-GBP-1128`, `bank_deposits.csv#DEP-0009` | payout net − deposit received |
-| <a id="f-025"></a>F-025 | €1,021.66 | Net payout PO-PAYSTREAM-EUR-1129 | `payouts.csv#PO-PAYSTREAM-EUR-1129` | payouts.csv net column |
-| <a id="f-026"></a>F-026 | $1,095.27 | USD received for PO-PAYSTREAM-EUR-1129 | `bank_deposits.csv#DEP-0006` | sum of linked deposits |
-| <a id="f-029"></a>F-029 | $3.42 | FX shortfall vs reference on PO-PAYSTREAM-EUR-1129 | `payouts.csv#PO-PAYSTREAM-EUR-1129`, `bank_deposits.csv#DEP-0006`, `fx_rates.csv#2026-11-29` | round(EUR net × reference rate) − USD received |
-| <a id="f-031"></a>F-031 | £17.39 | Refund RF-0003 for NW-10087 | `refunds.csv#RF-0003` | refunds.csv amount |
-| <a id="f-032"></a>F-032 | $2,602.26 | Deposits received for PO-PAYSTREAM-USD-1130 | `bank_deposits.csv#DEP-0003` | sum of linked deposits |
-| <a id="f-033"></a>F-033 | £1,039.23 | Net payout PO-WALLETPAY-GBP-1129 | `payouts.csv#PO-WALLETPAY-GBP-1129` | payouts.csv net column |
-| <a id="f-034"></a>F-034 | £1,039.23 | Deposits received for PO-WALLETPAY-GBP-1129 | `bank_deposits.csv#DEP-0010` | sum of linked deposits |
-| <a id="f-035"></a>F-035 | €445.15 | Net payout PO-PAYSTREAM-EUR-1130 | `payouts.csv#PO-PAYSTREAM-EUR-1130` | payouts.csv net column |
-| <a id="f-036"></a>F-036 | $481.55 | USD received for PO-PAYSTREAM-EUR-1130 | `bank_deposits.csv#DEP-0007` | sum of linked deposits |
-| <a id="f-039"></a>F-039 | $0.10 | FX shortfall vs reference on PO-PAYSTREAM-EUR-1130 | `payouts.csv#PO-PAYSTREAM-EUR-1130`, `bank_deposits.csv#DEP-0007`, `fx_rates.csv#2026-11-30` | round(EUR net × reference rate) − USD received |
-| <a id="f-041"></a>F-041 | £1,357.55 | Net payout PO-WALLETPAY-GBP-1130 | `payouts.csv#PO-WALLETPAY-GBP-1130` | payouts.csv net column |
-| <a id="f-042"></a>F-042 | £1,357.55 | Deposits received for PO-WALLETPAY-GBP-1130 | `bank_deposits.csv#DEP-0011` | sum of linked deposits |
-| <a id="f-043"></a>F-043 | $1,385.37 | Net payout PO-PAYSTREAM-USD-1201 | `payouts.csv#PO-PAYSTREAM-USD-1201` | payouts.csv net column |
-| <a id="f-044"></a>F-044 | $1,385.37 | Deposits received for PO-PAYSTREAM-USD-1201 | `bank_deposits.csv#DEP-0004` | sum of linked deposits |
-| <a id="f-045"></a>F-045 | 3.40% | WalletPay GBP contract rate | `fee_contracts.csv#walletpay-gbp` | fee_contracts.csv pct_bps ÷ 100 |
+| <a id="f-001"></a>F-001 | $2,602.26 | Net payout PO-PAYSTREAM-USD-1130 | `payouts.csv#PO-PAYSTREAM-USD-1130` | payouts.csv net column |
+| <a id="f-002"></a>F-002 | $5,696.47 | Amount stated in MSG-01 (unverified claim) | `inbox.json#MSG-01` | figure quoted in the email, not in the ledger |
+| <a id="f-003"></a>F-003 | $65.06 | DP-0001 amount plus fee | `disputes.csv#DP-0001`, `orders.csv#NW-10029` | dispute amount + dispute fee |
+| <a id="f-004"></a>F-004 | $260.23 | DP-0002 amount withheld | `disputes.csv#DP-0002`, `orders.csv#NW-10039` | dispute amount |
+| <a id="f-005"></a>F-005 | $19.28 | Duplicate refund debits on NW-10015 | `payout_lines.csv#L-0063`, `payout_lines.csv#L-0064`, `refunds.csv#RF-0007` | refund debits beyond the refunds recorded by the store |
+| <a id="f-006"></a>F-006 | €19.22 | Refund owed to customer on NW-10079, never sent by processor | `refunds.csv#RF-0008` | refunds in refunds.csv with no matching refund debit in any payout |
+| <a id="f-007"></a>F-007 | £1.94 | Fee above contract on NW-10084 | `payout_lines.csv#L-0101`, `fee_contracts.csv#walletpay-gbp` | charged fee − (gross × contract % + fixed) |
+| <a id="f-008"></a>F-008 | £1.75 | Fee above contract on NW-10088 | `payout_lines.csv#L-0102`, `fee_contracts.csv#walletpay-gbp` | charged fee − (gross × contract % + fixed) |
+| <a id="f-009"></a>F-009 | $17.05 | Order NW-10002 total minus amount captured | `orders.csv#NW-10002`, `payout_lines.csv#L-0016` | order total − charge gross |
+| <a id="f-010"></a>F-010 | $27.09 | Net of unmatched line L-0046 | `payout_lines.csv#L-0046` | payout_lines.csv net column |
+| <a id="f-012"></a>F-012 | £964.33 | Net payout PO-WALLETPAY-GBP-1128 | `payouts.csv#PO-WALLETPAY-GBP-1128` | payouts.csv net column |
+| <a id="f-013"></a>F-013 | £953.33 | Deposits received for PO-WALLETPAY-GBP-1128 | `bank_deposits.csv#DEP-0009` | sum of linked deposits |
+| <a id="f-014"></a>F-014 | £11.00 | Deposit shortfall on PO-WALLETPAY-GBP-1128 | `payouts.csv#PO-WALLETPAY-GBP-1128`, `bank_deposits.csv#DEP-0009` | payout net − deposit received |
+| <a id="f-015"></a>F-015 | $2,625.95 | Net payout PO-PAYSTREAM-USD-1128 | `payouts.csv#PO-PAYSTREAM-USD-1128` | payouts.csv net column |
+| <a id="f-016"></a>F-016 | $2,625.95 | Deposits received for PO-PAYSTREAM-USD-1128 | `bank_deposits.csv#DEP-0001`, `bank_deposits.csv#DEP-0002` | sum of linked deposits |
+| <a id="f-017"></a>F-017 | €1,296.42 | Net payout PO-PAYSTREAM-EUR-1128 | `payouts.csv#PO-PAYSTREAM-EUR-1128` | payouts.csv net column |
+| <a id="f-018"></a>F-018 | $1,376.47 | USD received for PO-PAYSTREAM-EUR-1128 | `bank_deposits.csv#DEP-0005` | sum of linked deposits |
+| <a id="f-021"></a>F-021 | $27.42 | FX shortfall vs reference on PO-PAYSTREAM-EUR-1128 | `payouts.csv#PO-PAYSTREAM-EUR-1128`, `bank_deposits.csv#DEP-0005`, `fx_rates.csv#2026-11-28` | round(EUR net × reference rate) − USD received |
+| <a id="f-022"></a>F-022 | 1.95% | FX deviation on PO-PAYSTREAM-EUR-1128 | `payouts.csv#PO-PAYSTREAM-EUR-1128`, `bank_deposits.csv#DEP-0005`, `fx_rates.csv#2026-11-28` | (reference − applied) ÷ reference |
+| <a id="f-023"></a>F-023 | £17.39 | Refund RF-0003 for NW-10087 | `refunds.csv#RF-0003` | refunds.csv amount |
+| <a id="f-024"></a>F-024 | £1,039.23 | Net payout PO-WALLETPAY-GBP-1129 | `payouts.csv#PO-WALLETPAY-GBP-1129` | payouts.csv net column |
+| <a id="f-025"></a>F-025 | £1,039.23 | Deposits received for PO-WALLETPAY-GBP-1129 | `bank_deposits.csv#DEP-0010` | sum of linked deposits |
+| <a id="f-026"></a>F-026 | $1,803.94 | Net payout PO-PAYSTREAM-USD-1129 | `payouts.csv#PO-PAYSTREAM-USD-1129` | payouts.csv net column |
+| <a id="f-028"></a>F-028 | €1,021.66 | Net payout PO-PAYSTREAM-EUR-1129 | `payouts.csv#PO-PAYSTREAM-EUR-1129` | payouts.csv net column |
+| <a id="f-029"></a>F-029 | $1,095.27 | USD received for PO-PAYSTREAM-EUR-1129 | `bank_deposits.csv#DEP-0006` | sum of linked deposits |
+| <a id="f-032"></a>F-032 | $3.42 | FX shortfall vs reference on PO-PAYSTREAM-EUR-1129 | `payouts.csv#PO-PAYSTREAM-EUR-1129`, `bank_deposits.csv#DEP-0006`, `fx_rates.csv#2026-11-29` | round(EUR net × reference rate) − USD received |
+| <a id="f-034"></a>F-034 | $2,602.26 | Deposits received for PO-PAYSTREAM-USD-1130 | `bank_deposits.csv#DEP-0003` | sum of linked deposits |
+| <a id="f-035"></a>F-035 | £1,357.55 | Net payout PO-WALLETPAY-GBP-1130 | `payouts.csv#PO-WALLETPAY-GBP-1130` | payouts.csv net column |
+| <a id="f-036"></a>F-036 | £1,357.55 | Deposits received for PO-WALLETPAY-GBP-1130 | `bank_deposits.csv#DEP-0011` | sum of linked deposits |
+| <a id="f-037"></a>F-037 | 3.40% | WalletPay GBP contract rate | `fee_contracts.csv#walletpay-gbp` | fee_contracts.csv pct_bps ÷ 100 |
+| <a id="f-038"></a>F-038 | €445.15 | Net payout PO-PAYSTREAM-EUR-1130 | `payouts.csv#PO-PAYSTREAM-EUR-1130` | payouts.csv net column |
+| <a id="f-039"></a>F-039 | $481.55 | USD received for PO-PAYSTREAM-EUR-1130 | `bank_deposits.csv#DEP-0007` | sum of linked deposits |
+| <a id="f-042"></a>F-042 | $0.10 | FX shortfall vs reference on PO-PAYSTREAM-EUR-1130 | `payouts.csv#PO-PAYSTREAM-EUR-1130`, `bank_deposits.csv#DEP-0007`, `fx_rates.csv#2026-11-30` | round(EUR net × reference rate) − USD received |
+| <a id="f-044"></a>F-044 | $1,385.37 | Net payout PO-PAYSTREAM-USD-1201 | `payouts.csv#PO-PAYSTREAM-USD-1201` | payouts.csv net column |
+| <a id="f-045"></a>F-045 | $1,385.37 | Deposits received for PO-PAYSTREAM-USD-1201 | `bank_deposits.csv#DEP-0004` | sum of linked deposits |
 | <a id="f-046"></a>F-046 | £1,304.07 | Net payout PO-WALLETPAY-GBP-1201 | `payouts.csv#PO-WALLETPAY-GBP-1201` | payouts.csv net column |
 | <a id="f-047"></a>F-047 | £1,304.07 | Deposits received for PO-WALLETPAY-GBP-1201 | `bank_deposits.csv#DEP-0012` | sum of linked deposits |
 | <a id="f-048"></a>F-048 | €756.64 | Net payout PO-PAYSTREAM-EUR-1201 | `payouts.csv#PO-PAYSTREAM-EUR-1201` | payouts.csv net column |
-| <a id="f-049"></a>F-049 | $43.44 | Order NW-10042 not paid out | `orders.csv#NW-10042` | order total; no payout line references it |
-| <a id="f-050"></a>F-050 | €257.55 | Order NW-10076 not paid out | `orders.csv#NW-10076` | order total; no payout line references it |
-| <a id="f-051"></a>F-051 | €19.22 | Refund RF-0008 for NW-10079 | `refunds.csv#RF-0008` | refunds.csv amount |
+| <a id="f-049"></a>F-049 | €19.22 | Refund RF-0008 for NW-10079 | `refunds.csv#RF-0008` | refunds.csv amount |
+| <a id="f-050"></a>F-050 | $43.44 | Order NW-10042 not paid out | `orders.csv#NW-10042` | order total; no payout line references it |
+| <a id="f-051"></a>F-051 | €257.55 | Order NW-10076 not paid out | `orders.csv#NW-10076` | order total; no payout line references it |
 | <a id="f-052"></a>F-052 | $817.49 | USD received for PO-PAYSTREAM-EUR-1201 | `bank_deposits.csv#DEP-0008` | sum of linked deposits |
 | <a id="f-055"></a>F-055 | $0.74 | FX shortfall vs reference on PO-PAYSTREAM-EUR-1201 | `payouts.csv#PO-PAYSTREAM-EUR-1201`, `bank_deposits.csv#DEP-0008`, `fx_rates.csv#2026-12-01` | round(EUR net × reference rate) − USD received |
 | <a id="f-057"></a>F-057 | $9,526.70 | USD store sales (orders) | `orders.csv (57 rows, stream paystream-usd)` | sum of order totals |
@@ -520,8 +520,8 @@ Every figure above, with where it came from.
 | <a id="f-127"></a>F-127 | $260.23 | 1170 Disputed funds held by processor (USD) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | sum of posted journal lines, debit positive |
 | <a id="f-128"></a>F-128 | $79.77 | 1180 Receivable from processor (USD) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | sum of posted journal lines, debit positive |
 | <a id="f-129"></a>F-129 | -€19.22 | 2100 Customer refunds payable (EUR) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | sum of posted journal lines, debit positive |
-| <a id="f-130"></a>F-130 | -$28.21 | 2200 Unidentified receipts (suspense) (USD) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | sum of posted journal lines, debit positive |
-| <a id="f-131"></a>F-131 | £3.69 | 1180 Receivable from processor (GBP) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | sum of posted journal lines, debit positive |
+| <a id="f-130"></a>F-130 | £3.69 | 1180 Receivable from processor (GBP) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | sum of posted journal lines, debit positive |
+| <a id="f-131"></a>F-131 | -$28.21 | 2200 Unidentified receipts (suspense) (USD) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | sum of posted journal lines, debit positive |
 | <a id="f-132"></a>F-132 | €257.55 | 1180 Receivable from processor (EUR) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | sum of posted journal lines, debit positive |
 | <a id="f-133"></a>F-133 | $0.00 | Processor clearing left unexplained (USD) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | 1150 balance after all entries; zero means every sale is matched to a payout or an explained exception |
 | <a id="f-134"></a>F-134 | €0.00 | Processor clearing left unexplained (EUR) | `journal#JE-001`, `journal#JE-002`, `journal#JE-003`, `journal#JE-004`, `journal#JE-005`, `journal#JE-006`, `journal#JE-007`, `journal#JE-008`, `journal#JE-009`, `journal#JE-010`, `journal#JE-011`, `journal#JE-012`, `journal#JE-013`, `journal#JE-014`, `journal#JE-015`, `journal#JE-016`, `journal#JE-017`, `journal#JE-018`, `journal#JE-019`, `journal#JE-020`, `journal#JE-021`, `journal#JE-022`, `journal#JE-023`, `journal#JE-024`, `journal#JE-025`, `journal#JE-026`, `journal#JE-027`, `journal#JE-028` | 1150 balance after all entries; zero means every sale is matched to a payout or an explained exception |

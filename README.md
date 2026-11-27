@@ -28,7 +28,7 @@ npm start -- --model gpt-5.4-mini
 npm start -- --approve      # you answer the approval gate (y/N) in the terminal
 ```
 
-Open **`out/close-report.md`**. To see one without running anything: [`docs/sample-close-report-offline.md`](docs/sample-close-report-offline.md). Other outputs:
+Open **`out/close-report.html`** in a browser: the close as a single page, with every figure footnoted to its source rows (a Markdown version sits beside it). To see one without running anything, open [`docs/index.html`](docs/index.html) or read [`docs/sample-close-report-offline.md`](docs/sample-close-report-offline.md). Other outputs:
 - `out/eval.json`: score against the answer key
 - `out/facts.json`: every figure with its source rows
 - `out/audit.jsonl`: every event on the bus
@@ -202,6 +202,7 @@ src/
   facts.ts         fact registry + unsourced-number detector
   ledger.ts        typed, read-only view of the data with source pointers
   report.ts        close pack, memo checks, Markdown report
+  html.ts          the close as a web page (footnoted figures, swimlane timeline, light/dark)
   contacts.ts      fictional counterparties for outreach drafts
   runner.ts        resilient wrapper around Mozaik's inference runner
   mock-model.ts    offline stand-in (not an LLM)

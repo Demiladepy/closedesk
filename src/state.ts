@@ -48,7 +48,10 @@ export class CloseState extends RuntimeState {
 	journal: import("./books.js").JournalEntry[] = []
 	drafts: Draft[] = []
 	reviews: Review[] = []
-	reviewRequests = 0 // memo drafts sent to the Reviewer
+	reviewRequests = 0
+	/** One span per agent loop, for the timeline (ms since start). */
+	spans: { agent: string; loopId: string; start: number; end?: number; calls: number }[] = []
+	startedAt = Date.now() // memo drafts sent to the Reviewer
 	chaser = { queued: new Set<string>(), running: 0 }
 	phase: "reconcile" | "post" | "report" | "review" | "done" = "reconcile"
 	verdicts = new Map<string, { results: (Verdict & { item: string })[] }>() // by proposal id

@@ -16,6 +16,7 @@ import { buildTeam } from "./agents.js"
 import { ResilientRunner, providerRunner, usage } from "./runner.js"
 import { OfflineModel } from "./mock-model.js"
 import { renderReport } from "./report.js"
+import { renderHtml } from "./html.js"
 import { evaluate } from "./eval.js"
 import { explainFacts } from "./tools.js"
 
@@ -80,6 +81,10 @@ const observer = createHuman({
 					const who = s.nameOf(event.producerId)
 					const p: any = event.payload
 					if (event.type !== "inference.stream") audit.write(JSON.stringify({ t: event.occurredAt, type: event.type, producer: who, payload: event.type === "message_received.completed" || event.type === "inference.started" || event.type === "function_call.started" ? undefined : p }) + "\n")
+					const at = Date.now() - s.startedAt
+					if (event.type === "message_received.started") s.spans.push({ agent: who, loopId: p.loopId, start: at, calls: 0 })
+					if (event.type === "function_call.started") { const sp = s.spans.find((x) => x.loopId === p.loopId); if (sp) sp.calls++ }
+					if (event.type === "model.answer") { const sp = s.spans.find((x) => x.loopId === p.loopId); if (sp) sp.end = at }
 					if (quiet) return
 					const line = (color: string, text: string) => console.log(`${ts()} ${color}${who.padEnd(24)}${C.reset} ${text}`)
 					switch (event.type) {
@@ -130,6 +135,9 @@ if (result === "timeout") console.error(`\n${C.red}Timed out; writing what the t
 const tokens = offline ? "offline: 0 tokens" : `${usage.calls} model calls, ${usage.inputTokens.toLocaleString()} in / ${usage.outputTokens.toLocaleString()} out tokens${usage.failures ? `, ${usage.failures} failed` : ""}${usage.budgetHit ? " (call budget reached)" : ""}`
 const report = renderReport(s, { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens })
 writeFileSync(join(OUT, "close-report.md"), report)
+const meta = { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens }
+writeFileSync(join(OUT, "close-report.html"), renderHtml(s, meta, { standalone: true }))
+writeFileSync(join(OUT, "close-report.fragment.html"), renderHtml(s, meta, { standalone: false }))
 writeFileSync(join(OUT, "facts.json"), JSON.stringify(s.facts.all(), null, 2))
 writeFileSync(join(OUT, "exceptions.json"), JSON.stringify(s.exceptions, null, 2))
 const ev = evaluate(s)
@@ -139,5 +147,5 @@ audit.end()
 console.log(`\n${C.bold}Score against the answer key${C.reset} (data/ground_truth.json — agents never see it)`)
 for (const [k, v] of Object.entries(ev)) console.log(`  ${k.replace(/_/g, " ").padEnd(32)} ${Array.isArray(v) ? (v.length ? v.join(", ") : "none") : v}`)
 const rel = (f: string) => join(OUT, f).replace(process.cwd() + "/", "")
-console.log(`\nReport: ${rel("close-report.md")} · facts: ${rel("facts.json")} · audit trail: ${rel("audit.jsonl")} · ${tokens}`)
+console.log(`\nReport: ${rel("close-report.html")} (and .md) · facts: ${rel("facts.json")} · audit trail: ${rel("audit.jsonl")} · ${tokens}`)
 process.exit(0)
