@@ -6,7 +6,7 @@
 import { SemanticEvent, type Tool } from "@mozaik-ai/core"
 import { state, sendEvent } from "./state.js"
 import { fmt } from "./ledger.js"
-import { FACT_TOKEN } from "./facts.js"
+import { FACT_TOKEN, findUnsourcedNumbers } from "./facts.js"
 import { normalizeRef, type Proposal, type ProposalPayload } from "./verifier.js"
 import { ACCOUNTS, POSTING_RULES, closeProof, postingFacts, unposted } from "./books.js"
 import { CONTACTS } from "./contacts.js"
@@ -204,7 +204,63 @@ export function inboxTools(me: Me): Tool[] {
 
 // ---------- controller ----------
 export function controllerTools(getPack: () => unknown): Tool[] {
-	return [tool("get_close_pack", "Everything the team verified, with every figure as a fact id. The only source you may cite.", {}, [], getPack)]
+	return [
+		tool("get_close_pack", "Everything the team verified, with every figure as a fact id. The only source you may cite.", {}, [], getPack),
+		tool(
+			"submit_memo",
+			"Submit the close memo as structured fields. Plain sentences only: no Markdown, no headings, no emoji. Cite amounts only as {{F-xxx}}. One action per verified exception, most money at risk first.",
+			{
+				status: { type: "string", enum: ["closed", "open"], description: "closed only if books.every_cent_explained is true" },
+				headline: { type: "string", description: "One short sentence, e.g. 'Every cent is explained.'" },
+				summary: { type: "string", description: "2-4 sentences: what is owed to the store, owed to customers, in transit" },
+				actions: {
+					type: "array",
+					items: {
+						type: "object",
+						properties: {
+							exception_id: { type: "string" },
+							party: { type: "string", enum: ["processor", "bank", "customer", "store team", "sender"] },
+							action: { type: "string", description: "One or two sentences: what happened and what that party must do" },
+							approval_pending: { type: "boolean" },
+						},
+						required: ["exception_id", "party", "action", "approval_pending"],
+					},
+				},
+				verified: { type: "string", description: "1-2 sentences on how the figures were checked and the books proved" },
+			},
+			["status", "headline", "summary", "actions", "verified"],
+			(m) => submitMemo(m),
+		),
+	]
+}
+
+const MD = /(^|\s)(#{1,6}\s|---|\*\*|__)|[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u
+function submitMemo(m: any) {
+	const s = state()
+	const texts = [m.headline, m.summary, m.verified, ...(m.actions ?? []).map((a: any) => a.action)].map((t) => String(t ?? ""))
+	const problems: string[] = []
+	const raw = texts.flatMap((t) => findUnsourcedNumbers(t))
+	if (raw.length) problems.push(`figures not taken from facts: ${raw.join(", ")}`)
+	if (texts.some((t) => MD.test(t))) problems.push("plain sentences only: remove Markdown, headings, rules and emoji")
+	const unknown = texts.flatMap((t) => [...t.matchAll(FACT_TOKEN)].map((x) => x[1])).filter((id) => !s.facts.get(id))
+	if (unknown.length) problems.push(`unknown facts: ${unknown.join(", ")}`)
+	const ids = new Set((m.actions ?? []).map((a: any) => a.exception_id))
+	const missing = s.acceptedExceptions().filter((e) => !ids.has(e.id)).map((e) => e.id)
+	if (missing.length) problems.push(`add one action for each of: ${missing.join(", ")}`)
+	const bogus = [...ids].filter((id) => !s.acceptedExceptions().some((e) => e.id === id))
+	if (bogus.length) problems.push(`not verified exceptions: ${bogus.join(", ")}`)
+	const proof = closeProof(s)
+	if (m.status === "closed" && !proof.fullyExplained) problems.push("status must be 'open': the clearing proof does not close")
+	if (m.status === "open" && proof.fullyExplained) problems.push("status must be 'closed': the clearing proof closes")
+	if (problems.length) return { accepted: false, fix: problems }
+	s.memo = { status: m.status, headline: m.headline, summary: m.summary, actions: m.actions, verified: m.verified }
+	s.report = memoText(s.memo)
+	return { accepted: true, next: "Reply with one sentence; the memo is recorded." }
+}
+
+/** The structured memo as plain text (for the Markdown report and the Reviewer). */
+export function memoText(m: { headline: string; summary: string; actions: { exception_id: string; party: string; action: string; approval_pending: boolean }[]; verified: string }) {
+	return [`${m.headline}`, "", m.summary, "", ...m.actions.map((a, i) => `${i + 1}. ${a.exception_id} (${a.party}): ${a.action}${a.approval_pending ? " Human approval pending." : ""}`), "", m.verified, "", "This is not financial advice."].join("\n")
 }
 
 // ---------- bookkeeper ----------

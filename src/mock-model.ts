@@ -263,28 +263,29 @@ export class OfflineModel implements InferenceRunner {
 		return say("Review submitted.")
 	}
 
-	private controllerMemo(h: ReturnType<typeof history>, o: { typed: boolean; complete: boolean }): InferenceOutput {
+	private controllerMemo(h: ReturnType<typeof history>, _o: { typed: boolean; complete: boolean }): InferenceOutput {
+		const subs = h.all.filter((x) => x.name === "submit_memo")
+		if (subs.some((x) => x.out?.accepted)) return say("Memo submitted.")
 		const pack = h.last("get_close_pack")!.out
 		const c = pack.counts
 		const b = pack.books
+		const first = subs.length === 0
 		const money = (e: any) => (e.impact[0] ? 1 : 0)
 		let ex = [...pack.exceptions].sort((a: any, z: any) => money(z) - money(a))
-		// The stand-in's first draft skips the last exception and types one figure by hand,
-		// so the Number Gate and the Reviewer have something real to catch.
-		if (!o.complete) ex = ex.slice(0, -1)
-		const drafted = new Set(pack.outreach_drafted.map((d: any) => d.exception))
-		const action = ex.map((e: any, i: number) => `${i + 1}. **${e.id} ${e.kind.replace(/_/g, " ")}** on ${e.ref}${e.impact[0] ? ` — {{${e.impact[0].fact}}}` : ""}. ${e.note.replace(/^Verifier warning not raised by an agent: /, "")}.${drafted.has(e.id) ? " Draft ready for review." : ""}`).join("\n")
-		const typed = o.typed ? pack.streams[0].net_payouts.shows_as : `{{${pack.streams[0].net_payouts.fact}}}`
+		// The stand-in's first submission skips one exception and types one figure by hand,
+		// so submit_memo's checks have something real to reject.
+		if (first) ex = ex.slice(0, -1)
+		const PARTY: Record<string, string> = { deposit_missing: "bank", bank_fee_short: "bank", fx_spread: "bank", refund_not_processed: "customer", lost_dispute_unbooked: "store team", dispute_open: "store team", false_claim: "sender" }
+		const pending = new Set(pack.adjustments.filter((a: any) => a.decision === "pending_human").map((a: any) => a.orderId))
 		const list = (xs: any[]) => (xs.length ? xs.map((x) => `{{${x.fact}}}`).join(", ") : "nothing")
-		return say(`## Summary
-${b.every_cent_explained ? "Every cent between sales and the bank is explained by a posted entry" : "Not every cent is explained yet"}: {{${c.payouts_received.fact}}} of {{${c.payouts.fact}}} payouts reached the bank and {{${c.exceptions.fact}}} verified exceptions remain. Processors owe the store ${list(b.receivable_from_processors)}; customers are owed ${list(b.refunds_owed_to_customers)}; ${list(b.cash_in_transit)} is in transit. Paystream USD paid out ${typed} net over the period.
-
-## Needs action
-${action}
-
-## What was verified
-Every link between payout lines, orders and deposits was re-checked by the Verifier against the source rows ({{${c.lines_linked.fact}}} of {{${c.lines_total.fact}}} payout lines linked). The close is posted to a double-entry ledger that ${b.trial_balance_balanced ? "balances in every currency" : "does NOT balance yet"}, and processor clearing ${b.every_cent_explained ? "nets to zero" : `is left with ${list(b.clearing_left_unexplained)}`}.
-
-This is not financial advice.`)
+		const typed = first ? pack.streams[0].net_payouts.shows_as : `{{${pack.streams[0].net_payouts.fact}}}`
+		return call("submit_memo", {
+			status: b.every_cent_explained ? "closed" : "open",
+			headline: b.every_cent_explained ? "Every cent is explained." : "The weekend is not closed yet.",
+			summary: `Processors owe the store ${list(b.receivable_from_processors)}. Customers are owed ${list(b.refunds_owed_to_customers)}, and ${list(b.cash_in_transit)} is still in transit. Paystream USD paid out ${typed} net over the weekend.`,
+			actions: ex.map((e: any) => ({ exception_id: e.id, party: PARTY[e.kind] ?? "processor", action: `${e.note.replace(/^Verifier warning not raised by an agent: /, "")} on ${e.ref}${e.impact[0] ? `, worth {{${e.impact[0].fact}}}` : ""}. ${ASK[e.kind] ?? "Please follow up."}`, approval_pending: pending.has(e.ref) })),
+			verified: `The Verifier re-checked every link, exception and journal entry against the source rows, and {{${c.lines_linked.fact}}} of {{${c.lines_total.fact}}} payout lines are tied to orders. The ledger ${b.trial_balance_balanced ? "balances in every currency" : "does not balance yet"}.`,
+		})
 	}
+
 }

@@ -78,7 +78,7 @@ export function buildClosePack(s: CloseState) {
 				every_cent_explained: p.fullyExplained,
 				clearing_left_unexplained: p.clearing.map((c) => ({ ccy: c.ccy, ...s.facts.brief(s.facts.get(c.fact)!) })),
 				receivable_from_processors: p.tb.filter((t) => t.account === "1180").map((t) => s.facts.brief(s.facts.get(t.fact)!)),
-				refunds_owed_to_customers: p.tb.filter((t) => t.account === "2100").map((t) => s.facts.brief(s.facts.get(t.fact)!)),
+				refunds_owed_to_customers: s.acceptedExceptions().filter((e) => e.kind === "refund_not_processed").map((e) => s.facts.brief(s.facts.get(e.factIds[0])!)),
 				cash_in_transit: p.tb.filter((t) => t.account === "1160").map((t) => s.facts.brief(s.facts.get(t.fact)!)),
 				fx_differences: p.tb.filter((t) => t.account === "7100").map((t) => s.facts.brief(s.facts.get(t.fact)!)),
 			}
@@ -111,6 +111,7 @@ const KIND_TEXT: Record<string, string> = {
 export function memoChecks(s: CloseState): string[] {
 	const memo = s.report ?? ""
 	const issues: string[] = []
+	if (!s.memo) issues.push("the memo was not submitted with submit_memo")
 	const missing = s.acceptedExceptions().filter((e) => !memo.includes(e.ref) && !memo.includes(e.id))
 	if (missing.length) issues.push(`memo does not mention: ${missing.map((e) => `${e.id} (${e.kind} ${e.ref})`).join(", ")}`)
 	const proof = closeProof(s)

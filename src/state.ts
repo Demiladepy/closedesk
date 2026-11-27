@@ -11,6 +11,8 @@ export type ClaimRec = Verdict & { messageId: string; ref: string; verdict: stri
 export type Adjustment = { id: string; orderId: string; kind: string; factId: string; requestedBy: string; decision: "auto_approved" | "approved" | "pending_human" | "rejected"; decidedBy: string; reason: string }
 export type Draft = Verdict & { id: string; exceptionId: string; to: string; subject: string; body: string; by: string }
 export type Review = { round: number; verdict: "approve" | "revise"; issues: string[]; automatic: string[]; by: string }
+export type MemoAction = { exception_id: string; party: string; action: string; approval_pending: boolean }
+export type Memo = { status: "closed" | "open"; headline: string; summary: string; actions: MemoAction[]; verified: string }
 export type Warning = { kind: string; ref: string; detail: string; factIds: string[] }
 
 export const EXCEPTION_KINDS = [
@@ -49,6 +51,7 @@ export class CloseState extends RuntimeState {
 	drafts: Draft[] = []
 	reviews: Review[] = []
 	reviewRequests = 0
+	memo?: Memo
 	/** One span per agent loop, for the timeline (ms since start). */
 	spans: { agent: string; loopId: string; start: number; end?: number; calls: number }[] = []
 	startedAt = Date.now() // memo drafts sent to the Reviewer

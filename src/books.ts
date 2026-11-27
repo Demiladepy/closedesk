@@ -121,7 +121,7 @@ export function postingFacts(s: CloseState) {
 		.filter((e) => EXCEPTION_ENTRY[e.kind])
 		.map((e) => {
 			const f = s.facts.get(e.factIds[0])!
-			role(f, `exc_${e.kind}`)
+			if (e.kind !== "unknown_line") role(f, `exc_${e.kind}`)
 			if (e.kind === "unknown_line") {
 				// the suspense entry reclassifies the gross that settlement credited to clearing
 				const line = s.ledger.line(e.ref)!
@@ -159,6 +159,17 @@ export function checkEntry(s: CloseState, ref: string, lines: JournalLine[]): Ve
 	}
 	if (units.size > 1) return no(`one entry must be in one currency; this mixes ${[...units].join(" and ")}`)
 	if (dr !== cr) return no(`entry does not balance: debits and credits differ by ${Math.abs(dr - cr)} minor units`)
+	// Clearing control: an entry must move processor clearing by exactly what its ref requires,
+	// or the clearing proof cannot close. Balanced-but-wrong entries are rejected here.
+	const template = standardEntries(s).find((t) => t.ref === ref)
+	if (template) {
+		const clearing = (ls: JournalLine[]) => ls.filter((l) => l.account === "1150").reduce((a, l) => a + (l.side === "debit" ? 1 : -1) * (s.facts.get(l.fact)?.value ?? 0), 0)
+		const want = clearing(template.lines), got = clearing(lines)
+		if (want !== got) {
+			const need = template.lines.filter((l) => l.account === "1150").map((l) => `${l.side} 1150 with {{${l.fact}}}`).join(" and ") || "no movement on 1150"
+			return no(`clearing control: this entry moves processor clearing by ${got} minor units but ${ref} must move it by ${want} (${need})`)
+		}
+	}
 	return { status: "accepted", reason: "balanced and within posting rules", factIds: lines.map((l) => l.fact) }
 }
 

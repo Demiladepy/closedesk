@@ -162,7 +162,21 @@ export function renderHtml(s: CloseState, meta: { model: string; mode: string; d
 	].map(([k, v]) => `<tr><td>${k}</td><td class="num">${esc(v)}</td></tr>`).join("")
 
 	// memo last-but-one so its citations get numbers after the headline figures
-	const memo = s.report ? prose(s.report) : `<p class="muted">The Controller did not produce a memo.</p>`
+	const PARTY_LABEL: Record<string, string> = { processor: "Processor", bank: "Bank", customer: "Customer", "store team": "Store team", sender: "Sender" }
+	const memo = s.memo
+		? `<div class="memo-head"><span class="tag ${s.memo.status === "closed" ? "tag-ok" : "tag-warn"}">${s.memo.status === "closed" ? "Closed" : "Open"}</span><h3 class="memo-headline">${inline(s.memo.headline)}</h3></div>
+<p class="memo-summary">${inline(s.memo.summary)}</p>
+<ol class="actions">${s.memo.actions
+				.map((a) => {
+					const e = exceptions.find((x) => x.id === a.exception_id)
+					return `<li class="action"><div class="a-top"><span class="a-id">${esc(a.exception_id)}</span><span class="a-title">${esc(e ? KIND[e.kind]?.title ?? e.kind : "")}</span><span class="tag tag-muted">${esc(PARTY_LABEL[a.party] ?? a.party)}</span>${a.approval_pending ? '<span class="tag tag-warn">Approval pending</span>' : ""}</div><p>${inline(a.action)}</p></li>`
+				})
+				.join("")}</ol>
+<p class="memo-verified">${inline(s.memo.verified)}</p>
+<p class="memo-note">Written by the Controller agent, checked by the Reviewer agent. Not financial advice.</p>`
+		: s.report
+			? prose(s.report.replace(/^\s*-{3,}\s*$/gm, "").replace(/(^|\s)\*(?!\*)([^*\n]+)\*(?!\*)/g, "$1$2"))
+			: `<p class="muted">The Controller did not produce a memo.</p>`
 	const footnotes = [...notes.entries()]
 		.map(([id, n]) => {
 			const f = fact(id)!
@@ -349,6 +363,14 @@ details > .scroll { padding-bottom: 24px }
 .redacted { color: var(--bad) }
 .more { margin-top: 20px; border-bottom: 0 } .more > .mails { padding-bottom: 8px }
 .sources { border-color: var(--hair) } .sources summary { font: 600 14px var(--text); letter-spacing: -0.01em; color: var(--fg) } .sources[open] .notes { padding-bottom: 12px }
+.memo-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px } .memo-headline { margin: 0 !important; font: 700 28px/1.2 var(--display) !important; letter-spacing: -0.02em }
+.memo-summary { font-size: 19px; color: var(--muted); margin: 0 0 28px !important }
+.actions { list-style: none; padding: 0 !important; margin: 0 0 28px !important; border-top: 1px solid var(--hair) }
+.action { padding: 16px 0; border-bottom: 1px solid var(--hair); margin: 0 !important }
+.action p { margin: 6px 0 0 !important; font-size: 16px }
+.a-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+.a-id { font: 600 13px var(--mono); color: var(--muted) } .a-title { font: 600 17px var(--display) }
+.memo-verified { font-size: 16px; color: var(--muted) } .memo-note { font: 500 13px var(--display); color: var(--muted) }
 .fine { padding-block: 40px 64px; background: var(--band); border-top: 1px solid var(--hair); color: var(--muted); font-size: 12px; line-height: 1.5; letter-spacing: -0.01em }
 .disclaimer { margin: 0 0 20px; font-weight: 600 }
 .notes { margin: 0; padding-left: 2.2em; display: grid; gap: 6px }

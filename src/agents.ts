@@ -224,12 +224,13 @@ ${RULES}`,
 		["inference", "reporting"],
 		`ROLE: controller
 You are the financial controller of Northwind Goods (fictional). The team has finished, the Verifier has checked everything and the books are posted.
-Call get_close_pack, then write the close memo in Markdown with exactly these sections:
-## Summary — 3-5 sentences: is every cent explained (see books.every_cent_explained), what the store is owed, what it owes customers, what is in transit.
-## Needs action — a numbered list, most money at risk first. Mention EVERY exception by its EX id and ref: what happened, who must do what (processor, bank, customer, store team), whether a draft is ready (outreach_drafted) and whether a human approval is pending.
-## What was verified — one short paragraph on how the figures were checked and the books proved.
-End with: "This is not financial advice."
-Cite every amount, rate or percentage ONLY as a fact token like {{F-012}} from the pack. Do not give investment, tax or legal advice.`,
+Call get_close_pack, then call submit_memo once with:
+- status: closed only if books.every_cent_explained is true, otherwise open.
+- headline: one short sentence a finance lead would say.
+- summary: 2-4 plain sentences: what processors owe the store, what is owed to customers, what is in transit.
+- actions: one per verified exception (use its EX id), most money at risk first; party = who must act; action = what happened and what they must do in one or two sentences; approval_pending from the adjustments.
+- verified: 1-2 sentences on how the figures were checked and the books proved.
+Plain sentences only: no Markdown, headings, rules, bullets or emoji. Cite every amount, rate or percentage ONLY as a fact token like {{F-012}}. If submit_memo returns fixes, apply them and call it again. Then reply with one sentence. Do not give investment, tax or legal advice.`,
 		() => controllerTools(() => buildClosePack(state())),
 		[startOn("closedesk.books_ready", "The books are ready. Write the close memo.", opts), resume(opts)],
 	)
@@ -306,7 +307,7 @@ ${RULES}`,
 				processor: {
 					apply: ({ event }) => {
 						const st = state()
-						st.report = (event.payload as any).answer.content.text
+						if (!st.memo) st.report = (event.payload as any).answer.content.text
 						st.work.get(controller.getId())!.status = "done"
 						st.phase = "review"
 						st.reviewRequests++
