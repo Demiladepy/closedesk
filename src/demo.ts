@@ -28,7 +28,7 @@ const TITLES: Record<string, string> = {
 	false_claim: "Email claim contradicted by the ledger",
 }
 
-export function renderDemo(s: CloseState, meta: { model: string; mode: string; proof?: { root: string; ok: boolean } }) {
+export function renderDemo(s: CloseState, meta: { model: string; mode: string; proof?: { root: string; ok: boolean; checks?: { name: string; ok: boolean; detail: string }[] } }) {
 	const L = s.ledger
 	const proof = closeProof(s)
 	const agents = [...new Set(s.spans.map((x) => x.agent))]
@@ -57,6 +57,7 @@ export function renderDemo(s: CloseState, meta: { model: string; mode: string; p
 			verified: meta.proof?.ok ?? false,
 			model: meta.mode === "live" ? meta.model : "offline stand-in model",
 		},
+		replayChecks: (meta.proof?.checks ?? []).filter((c) => c.name.startsWith("Every") || c.name.startsWith("Recomputed")),
 	}
 	const json = JSON.stringify(data).replace(/</g, "\\u003c")
 
@@ -124,12 +125,19 @@ h1 { font: 700 clamp(34px, 5vw, 56px)/1.08 var(--display); letter-spacing: -0.02
 .verdict { font: 700 clamp(34px, 5vw, 56px)/1.08 var(--display) } .verdict.ok { color: var(--ok) } .verdict.bad { color: var(--warn) }
 .actions-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px }
 .root { font: 13px var(--mono); color: var(--muted); overflow-wrap: anywhere; margin-top: 18px }
+.v-score { display: flex; align-items: baseline; gap: 16px; margin: 8px 0 20px } .v-score b { font: 700 64px/1 var(--display); font-variant-numeric: tabular-nums } .v-score span { font: 600 18px var(--display); color: var(--muted) }
+.v-score.ok b, .v-score.ok span { color: var(--ok) } .v-score.bad b, .v-score.bad span { color: var(--bad) }
+.vlist { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--hair) }
+.vlist li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--hair); font: 600 15px var(--display) }
+.vlist .ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--muted); font-size: 14px }
+.vlist li.run .ic { background: var(--live); color: #fff } .vlist li.ok .ic { background: var(--ok); color: #fff } .vlist li.bad { background: var(--bad-bg) } .vlist li.bad .ic { background: var(--bad); color: #fff }
+.vlist .d { font: 500 13px var(--display); color: var(--muted); text-align: right; overflow-wrap: anywhere }
 @media (max-width: 900px) { .split, .run { grid-template-columns: 1fr } .grid, .counters { grid-template-columns: repeat(2, minmax(0, 1fr)) } .feed { height: 420px } }
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in"><a class="brand" href="#signin"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".0"/><circle cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="5"/><rect x="23" y="25.5" width="18" height="4" rx="2" fill="currentColor"/><rect x="23" y="34.5" width="18" height="4" rx="2" fill="currentColor"/></svg>CloseDesk</a><a class="link" href="./">Full report →</a></div></header>
-<div class="wrap"><nav class="steps" aria-label="Demo steps"><span class="step" data-s="signin">1 · Sign in</span><span class="step" data-s="sources">2 · Your weekend</span><span class="step" data-s="run">3 · Run the close</span><span class="step" data-s="result">4 · Result</span></nav></div>
+<div class="wrap"><nav class="steps" aria-label="Demo steps"><span class="step" data-s="signin">1 · Sign in</span><span class="step" data-s="sources">2 · Your weekend</span><span class="step" data-s="run">3 · Run the close</span><span class="step" data-s="result">4 · Result</span><span class="step" data-s="verify">5 · Verify it yourself</span></nav></div>
 <main class="wrap">
 <section class="view" id="v-signin">
 <div class="split"><div>
@@ -170,13 +178,22 @@ h1 { font: 700 clamp(34px, 5vw, 56px)/1.08 var(--display); letter-spacing: -0.02
 <div class="src"><b>${data.result.drafts}</b><span>Emails drafted</span><small>to processors, the bank, customers</small></div>
 <div class="src"><b>${data.result.verified ? "✓" : "✗"}</b><span>Proof of Close</span><small>re-checked with no model</small></div>
 </div>
-<div class="actions-row"><a class="btn" href="./">Open the full report →</a><a class="ghost" href="./#proof">See the proof</a><button class="ghost" id="again">Replay again</button></div>
+<div class="actions-row"><a class="btn" href="./">Open the full report →</a><a class="btn" href="#verify" style="background:var(--ok);color:#fff">Verify it yourself →</a><button class="ghost" id="again">Replay again</button></div>
 ${data.result.root ? `<p class="root">Proof root ${esc(data.result.root)}</p>` : ""}
+</section>
+<section class="view" id="v-verify" hidden>
+<h1>Don't trust the agents. Check them.</h1>
+<p class="lede">Every close ships with a sealed manifest: fingerprints of the source files and every decision the team made, under one root hash. Your browser re-checks it now. Then change a single cent and watch it get caught.</p>
+<div class="actions-row" style="margin:0 0 24px"><button class="btn" id="vf-go">Verify the close</button><button class="ghost" id="vf-tamper">Change one cent, then verify</button></div>
+<div class="bar" aria-hidden="true" style="height:10px"><i id="v-progress"></i></div>
+<div class="v-score"><b id="v-pct">0%</b><span id="v-status">Press Verify the close.</span></div>
+<ol class="vlist" id="v-list"></ol>
+<p class="note">Fingerprints and the root hash are recomputed in your browser with SHA-256. The replay of every decision through a fresh Verifier runs with <code>npm run verify</code>; its result from this run is shown in the last rows.</p>
 </section>
 </main>
 <script>
 const D = ${json};
-const order = ["signin", "sources", "run", "result"];
+const order = ["signin", "sources", "run", "result", "verify"];
 function show(name) {
   if (!order.includes(name)) name = "signin";
   for (const v of order) document.getElementById("v-" + v).hidden = v !== name;
@@ -242,6 +259,50 @@ function tick() {
 function start() { if (timer || i >= D.replay.length) return; if (i === 0) reset(); last = performance.now(); timer = setInterval(tick, 50) }
 function finish() { clearInterval(timer); timer = null; while (i < D.replay.length) apply(D.replay[i++]); clock = end; paint() }
 reset();
+
+// ---------- Proof of Close, re-checked in the browser ----------
+const canon = (v) => Array.isArray(v) ? "[" + v.map(canon).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}" : JSON.stringify(v);
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const sha = async (data) => hex(await crypto.subtle.digest("SHA-256", typeof data === "string" ? new TextEncoder().encode(data) : data));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let busy = false;
+async function verifyClose(tamper) {
+  if (busy) return; busy = true;
+  const list = document.getElementById("v-list"), pct = document.getElementById("v-pct"), st = document.getElementById("v-status"), box = pct.parentElement, bar = document.getElementById("v-progress");
+  list.innerHTML = ""; box.className = "v-score"; let caught = null;
+  const rows = [];
+  const row = (name) => { const li = document.createElement("li"); li.innerHTML = '<span class="ic">•</span><span>' + esc(name) + '</span><span class="d"></span>'; list.appendChild(li); rows.push(li); return li };
+  const set = (li, cls, icon, detail) => { li.className = cls; li.querySelector(".ic").textContent = icon; li.querySelector(".d").textContent = detail || "" };
+  try {
+    const m = await (await fetch("./close-manifest.json", { cache: "no-store" })).json();
+    const total = 1 + m.sources.length + D.replayChecks.length; let done = 0;
+    const step = () => { done++; const p = Math.round((100 * done) / total); pct.textContent = p + "%"; bar.style.width = p + "%" };
+    st.textContent = tamper ? "One cent has been changed in a bank deposit. Checking…" : "Checking…";
+    for (const f of m.sources) {
+      const li = row("Fingerprint of " + f.file); set(li, "run", "…"); await sleep(220);
+      let buf = await (await fetch("./data/" + f.file, { cache: "no-store" })).arrayBuffer();
+      if (tamper && f.file === "bank_deposits.csv") {
+        const t = new TextDecoder().decode(buf).split("\\n"); const cells = t[1].split(","); cells[3] = String(Number(cells[3]) + 1); t[1] = cells.join(",");
+        buf = new TextEncoder().encode(t.join("\\n")).buffer;
+      }
+      const h = await sha(buf);
+      if (h === f.sha256) set(li, "ok", "✓", "matches"); else { set(li, "bad", "✗", "changed since the close"); caught = caught || f.file }
+      step();
+    }
+    const { root, ...body } = m; const li = row("Root hash over sources, decisions and books"); set(li, "run", "…"); await sleep(300);
+    const r = await sha(canon(body)); if (r === root) set(li, "ok", "✓", root.slice(0, 12) + "…"); else { set(li, "bad", "✗", "does not match"); caught = caught || "the manifest" }
+    step();
+    for (const c of D.replayChecks) { const li = row(c.name); set(li, "run", "…"); await sleep(260); set(li, c.ok ? "ok" : "bad", c.ok ? "✓" : "✗", c.detail); if (!c.ok) caught = caught || c.name; step() }
+    if (caught) { box.className = "v-score bad"; st.textContent = "Caught. " + (tamper ? "One cent changed in bank_deposits.csv no longer matches the close." : "Something changed since the close: " + caught) }
+    else { box.className = "v-score ok"; st.textContent = "Verified. Every source and every decision checks out." }
+  } catch (e) {
+    st.textContent = "Open this page from the live site to verify (the browser needs to fetch the manifest and data files).";
+  }
+  busy = false;
+}
+document.getElementById("vf-go").addEventListener("click", () => verifyClose(false));
+document.getElementById("vf-tamper").addEventListener("click", () => verifyClose(true));
+
 show(location.hash.slice(1) || "signin");
 </script>
 </body>

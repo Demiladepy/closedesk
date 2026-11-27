@@ -46,13 +46,15 @@ export function fxFacts(s: CloseState, p: Payout, depositIds: string[]) {
 	const implied = received / p.net
 	const devPct = ((fx.rate - implied) / fx.rate) * 100
 	const src = [p.src, ...deps.map((d) => d.src), fx.src]
+	// key by payout AND the exact deposits: a rejected pairing must never leave figures a later pairing reuses
+	const k = `${p.payout_id}:${depositIds.join("+")}`
 	return {
 		devPct,
-		received: s.facts.add(`fx-received:${p.payout_id}`, { label: `USD received for ${p.payout_id}`, value: received, unit: "USD", sources: deps.map((d) => d.src), derivation: "sum of linked deposits" }),
+		received: s.facts.add(`fx-received:${k}`, { label: `USD received for ${p.payout_id}`, value: received, unit: "USD", sources: deps.map((d) => d.src), derivation: "sum of linked deposits" }),
 		rate: s.facts.add(`fx-ref:${p.payout_id}`, { label: `Reference EUR/USD on ${p.payout_date}`, value: fx.rate, unit: "rate", sources: [fx.src], derivation: "fx_rates.csv" }),
-		implied: s.facts.add(`fx-implied:${p.payout_id}`, { label: `Rate the bank applied to ${p.payout_id}`, value: implied, unit: "rate", sources: src, derivation: "USD received ÷ EUR net" }),
-		shortfall: s.facts.add(`fx-shortfall:${p.payout_id}`, { label: `FX shortfall vs reference on ${p.payout_id}`, value: expected - received, unit: "USD", sources: src, derivation: "round(EUR net × reference rate) − USD received" }),
-		deviation: s.facts.add(`fx-dev:${p.payout_id}`, { label: `FX deviation on ${p.payout_id}`, value: devPct, unit: "pct", sources: src, derivation: "(reference − applied) ÷ reference" }),
+		implied: s.facts.add(`fx-implied:${k}`, { label: `Rate the bank applied to ${p.payout_id}`, value: implied, unit: "rate", sources: src, derivation: "USD received ÷ EUR net" }),
+		shortfall: s.facts.add(`fx-shortfall:${k}`, { label: `FX shortfall vs reference on ${p.payout_id}`, value: expected - received, unit: "USD", sources: src, derivation: "round(EUR net × reference rate) − USD received" }),
+		deviation: s.facts.add(`fx-dev:${k}`, { label: `FX deviation on ${p.payout_id}`, value: devPct, unit: "pct", sources: src, derivation: "(reference − applied) ÷ reference" }),
 	}
 }
 
@@ -146,7 +148,7 @@ function checkDepositLink(s: CloseState, payoutId: string, depositIds: string[])
 	if (deps.some((d) => d.currency !== deps[0].currency)) return no("deposits are in different currencies")
 	if (deps[0].currency === p.currency) {
 		const sum = deps.reduce((a, d) => a + d.amount, 0)
-		const got = s.facts.add(`dep-sum:${payoutId}`, { label: `Deposits received for ${payoutId}`, value: sum, unit: p.currency, sources: deps.map((d) => d.src), derivation: "sum of linked deposits" })
+		const got = s.facts.add(`dep-sum:${payoutId}:${depositIds.join("+")}`, { label: `Deposits received for ${payoutId}`, value: sum, unit: p.currency, sources: deps.map((d) => d.src), derivation: "sum of linked deposits" })
 		const short = p.net - sum
 		if (short > 0 && short <= BANK_FEE_TOLERANCE_MINOR && deps.length === 1) {
 			const f = bankFeeFact(s, p, deps.map((d) => d.src), short)

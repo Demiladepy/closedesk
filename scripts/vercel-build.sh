@@ -4,7 +4,7 @@
 # that run instead. The key is only read from the environment by the Anthropic SDK; nothing
 # here prints it or writes it into the site. Any failure falls back to the pre-built sample.
 set -u
-rm -rf site && mkdir -p site && cp -r docs/. site/
+rm -rf site && mkdir -p site && cp -r docs/. site/ && mkdir -p site/data && cp data/*.csv data/inbox.json site/data/
 
 msg="${VERCEL_GIT_COMMIT_MESSAGE:-}"
 if [ -z "${ANTHROPIC_API_KEY:-}" ]; then

@@ -562,15 +562,15 @@
         ]
       },
       {
-        "payout": "PO-WALLETPAY-GBP-1128",
-        "deposits": [
-          "DEP-0009"
-        ]
-      },
-      {
         "payout": "PO-PAYSTREAM-EUR-1129",
         "deposits": [
           "DEP-0006"
+        ]
+      },
+      {
+        "payout": "PO-WALLETPAY-GBP-1128",
+        "deposits": [
+          "DEP-0009"
         ]
       },
       {
@@ -580,21 +580,9 @@
         ]
       },
       {
-        "payout": "PO-WALLETPAY-GBP-1129",
-        "deposits": [
-          "DEP-0010"
-        ]
-      },
-      {
         "payout": "PO-PAYSTREAM-EUR-1130",
         "deposits": [
           "DEP-0007"
-        ]
-      },
-      {
-        "payout": "PO-WALLETPAY-GBP-1130",
-        "deposits": [
-          "DEP-0011"
         ]
       },
       {
@@ -604,20 +592,32 @@
         ]
       },
       {
+        "payout": "PO-WALLETPAY-GBP-1129",
+        "deposits": [
+          "DEP-0010"
+        ]
+      },
+      {
+        "payout": "PO-WALLETPAY-GBP-1130",
+        "deposits": [
+          "DEP-0011"
+        ]
+      },
+      {
         "payout": "PO-WALLETPAY-GBP-1201",
         "deposits": [
           "DEP-0012"
         ]
       },
       {
+        "payout": "PO-PAYSTREAM-USD-1129",
+        "deposits": []
+      },
+      {
         "payout": "PO-PAYSTREAM-EUR-1201",
         "deposits": [
           "DEP-0008"
         ]
-      },
-      {
-        "payout": "PO-PAYSTREAM-USD-1129",
-        "deposits": []
       }
     ],
     "claims": [
@@ -661,14 +661,6 @@
       },
       {
         "kind": "missing_from_payout",
-        "ref": "NW-10076"
-      },
-      {
-        "kind": "fx_spread",
-        "ref": "PO-PAYSTREAM-EUR-1128"
-      },
-      {
-        "kind": "missing_from_payout",
         "ref": "NW-10042"
       },
       {
@@ -678,6 +670,14 @@
       {
         "kind": "unknown_line",
         "ref": "L-0046"
+      },
+      {
+        "kind": "missing_from_payout",
+        "ref": "NW-10076"
+      },
+      {
+        "kind": "fx_spread",
+        "ref": "PO-PAYSTREAM-EUR-1128"
       },
       {
         "kind": "fee_overcharge",
@@ -870,12 +870,12 @@
           {
             "account": "1010",
             "side": "debit",
-            "fact": "fx-received:PO-PAYSTREAM-EUR-1128"
+            "fact": "fx-received:PO-PAYSTREAM-EUR-1128:DEP-0005"
           },
           {
             "account": "7100",
             "side": "debit",
-            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1128"
+            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1128:DEP-0005"
           },
           {
             "account": "3900",
@@ -912,12 +912,12 @@
           {
             "account": "1010",
             "side": "debit",
-            "fact": "fx-received:PO-PAYSTREAM-EUR-1129"
+            "fact": "fx-received:PO-PAYSTREAM-EUR-1129:DEP-0006"
           },
           {
             "account": "7100",
             "side": "debit",
-            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1129"
+            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1129:DEP-0006"
           },
           {
             "account": "3900",
@@ -959,12 +959,12 @@
           {
             "account": "1010",
             "side": "debit",
-            "fact": "fx-received:PO-PAYSTREAM-EUR-1130"
+            "fact": "fx-received:PO-PAYSTREAM-EUR-1130:DEP-0007"
           },
           {
             "account": "7100",
             "side": "debit",
-            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1130"
+            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1130:DEP-0007"
           },
           {
             "account": "3900",
@@ -1006,12 +1006,12 @@
           {
             "account": "1010",
             "side": "debit",
-            "fact": "fx-received:PO-PAYSTREAM-EUR-1201"
+            "fact": "fx-received:PO-PAYSTREAM-EUR-1201:DEP-0008"
           },
           {
             "account": "7100",
             "side": "debit",
-            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1201"
+            "fact": "fx-shortfall:PO-PAYSTREAM-EUR-1201:DEP-0008"
           },
           {
             "account": "3900",
@@ -1190,22 +1190,6 @@
           {
             "account": "1180",
             "side": "debit",
-            "fact": "missing:NW-10076"
-          },
-          {
-            "account": "1150",
-            "side": "credit",
-            "fact": "missing:NW-10076"
-          }
-        ]
-      },
-      {
-        "ref": "exc:EX-07",
-        "memo": "Order paid but not in any payout: claim from processor",
-        "lines": [
-          {
-            "account": "1180",
-            "side": "debit",
             "fact": "missing:NW-10042"
           },
           {
@@ -1216,7 +1200,7 @@
         ]
       },
       {
-        "ref": "exc:EX-08",
+        "ref": "exc:EX-06",
         "memo": "Captured less than order total: claim difference from processor",
         "lines": [
           {
@@ -1232,7 +1216,7 @@
         ]
       },
       {
-        "ref": "exc:EX-09",
+        "ref": "exc:EX-07",
         "memo": "Payout line for an unknown order: hold in suspense",
         "lines": [
           {
@@ -1244,6 +1228,22 @@
             "account": "2200",
             "side": "credit",
             "fact": "line-gross:L-0046"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-08",
+        "memo": "Order paid but not in any payout: claim from processor",
+        "lines": [
+          {
+            "account": "1180",
+            "side": "debit",
+            "fact": "missing:NW-10076"
+          },
+          {
+            "account": "1150",
+            "side": "credit",
+            "fact": "missing:NW-10076"
           }
         ]
       },
@@ -1302,7 +1302,7 @@
       "4100|GBP": 1739,
       "6100|GBP": 17138,
       "6150|GBP": 1100,
-      "1010|USD": 1176973,
+      "1010|USD": 1038436,
       "1160|USD": 180394,
       "1170|USD": 26023,
       "1180|USD": 7977,
@@ -1312,8 +1312,8 @@
       "4100|USD": 42489,
       "6100|USD": 29244,
       "6200|USD": 8006,
-      "7100|USD": -135369
+      "7100|USD": 3168
     }
   },
-  "root": "c8f56925d7388a095f542335ad8433020518a4ad506110710544f9c6f81f7490"
+  "root": "2d27860028ae27cf2d0588ed63519ced1b8aa05af9f9a4e7b6d6e6dc5ffdf66b"
 }

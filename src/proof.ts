@@ -118,7 +118,9 @@ export function verifyManifest(m: Manifest, dataDir: string): { ok: boolean; che
 		proposal: { kind: "journal", ref: j.ref, memo: j.memo, lines: j.lines.map((l: any) => ({ ...l, fact: s.facts.idOf(l.fact) ?? l.fact })) },
 	}))
 	const got = resultOf(s)
-	add("Recomputed books equal the recorded books", canon(got) === canon(m.result), got.every_cent_explained ? "clearing nets to zero in every currency" : `clearing: ${JSON.stringify(got.clearing)}`)
+	const same = canon(got) === canon(m.result)
+	const diffs = Object.keys({ ...got.trial_balance, ...m.result.trial_balance }).filter((k) => got.trial_balance[k] !== m.result.trial_balance[k]).map((k) => `${k}: recorded ${m.result.trial_balance[k] ?? 0}, recomputed ${got.trial_balance[k] ?? 0}`)
+	add("Recomputed books equal the recorded books", same, same ? (got.every_cent_explained ? "clearing nets to zero in every currency" : `clearing: ${JSON.stringify(got.clearing)}`) : diffs.join("; ") || "result differs")
 	delete process.env.CLOSEDESK_DATA
 	return { ok: checks.every((c) => c.ok), checks }
 }

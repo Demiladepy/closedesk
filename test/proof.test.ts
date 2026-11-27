@@ -59,3 +59,17 @@ test("a forged decision with a re-computed root is still caught by the replay", 
 	assert.equal(r.checks[0].ok, true)
 	assert.equal(r.ok, false, "replay must reject a line linked to the wrong order")
 })
+
+test("a rejected deposit pairing never leaves figures that a later correct pairing reuses", () => {
+	const s = fresh()
+	const eur = Object.keys(truth.deposit_links).find((p) => p.includes("EUR") && truth.deposit_links[p].length === 1)!
+	const wrong = s.ledger.deposits.find((d) => d.account === "ACC-USD-01" && !truth.deposit_links[eur].includes(d.deposit_id) && /TRANSFER FROM SAVINGS/.test(d.memo))!
+	assert.equal(run(s, { kind: "deposit_link", payout_id: eur, deposit_ids: [wrong.deposit_id] })[0].status, "rejected")
+	// now close properly and check the proof still verifies
+	linkAll(s)
+	for (const c of truth.claims) run(s, { kind: "claim", message_id: c.message_id, ref: c.ref, verdict: c.verdict })
+	for (const e of truth.exceptions) run(s, { kind: "exception", exception_kind: e.kind, ref: e.ref, note: "planted" })
+	for (const e of standardEntries(s)) run(s, { kind: "journal", ...e }, "bookkeeper")
+	const r = verifyManifest(buildManifest(s), data)
+	assert.ok(r.ok, JSON.stringify(r.checks.filter((c) => !c.ok)))
+})

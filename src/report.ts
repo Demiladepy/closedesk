@@ -26,7 +26,7 @@ export function payoutRows(s: CloseState) {
 			status = s.hasException("fx_spread", p.payout_id) ? "received, FX below reference" : "received (converted)"
 		} else {
 			const deps = d.depositIds.map((id) => L.deposit(id)!)
-			received = s.facts.add(`dep-sum:${p.payout_id}`, { label: `Deposits received for ${p.payout_id}`, value: deps.reduce((a, x) => a + x.amount, 0), unit: p.currency, sources: deps.map((x) => x.src), derivation: "sum of linked deposits" })
+			received = s.facts.add(`dep-sum:${p.payout_id}:${d.depositIds.join("+")}`, { label: `Deposits received for ${p.payout_id}`, value: deps.reduce((a, x) => a + x.amount, 0), unit: p.currency, sources: deps.map((x) => x.src), derivation: "sum of linked deposits" })
 			status = received.value < p.net ? "received short (bank fee)" : d.depositIds.length > 1 ? "received in parts" : "received"
 		}
 		const lines = L.linesOf(p.payout_id)
