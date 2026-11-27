@@ -20,6 +20,7 @@ if npx tsx src/main.ts --quiet --out site/live --max-calls 400 --timeout 1500; t
   cp site/live/close-report.html site/index.html
   cp site/live/eval.json site/eval.json
   cp site/live/close-manifest.json site/close-manifest.json
+  cp site/live/demo.html site/demo.html
   rm -f site/live/close-report.fragment.html
   echo "Live run published."
   cat site/eval.json

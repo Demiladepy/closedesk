@@ -10,6 +10,8 @@
 
 [![ci](https://github.com/Demiladepy/closedesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Demiladepy/closedesk/actions/workflows/ci.yml)
 
+**Try it:** [live report](https://closedesk-brown.vercel.app) · [interactive demo](https://closedesk-brown.vercel.app/demo) (sign in → your weekend → watch the agents run → result) · [proof manifest](https://closedesk-brown.vercel.app/close-manifest.json)
+
 ### For judges: 60 seconds
 
 ```bash

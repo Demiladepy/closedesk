@@ -53,6 +53,8 @@ export class CloseState extends RuntimeState {
 	reviewRequests = 0
 	memo?: Memo
 	proofRoot?: string
+	/** Compact event log for the interactive demo replay (ms since start). */
+	replay: { t: number; agent: string; type: string; text: string; ok?: boolean }[] = []
 	/** One span per agent loop, for the timeline (ms since start). */
 	spans: { agent: string; loopId: string; start: number; end?: number; calls: number }[] = []
 	startedAt = Date.now() // memo drafts sent to the Reviewer

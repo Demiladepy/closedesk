@@ -191,6 +191,7 @@ export function renderHtml(s: CloseState, meta: { model: string; mode: string; d
 <p class="eyebrow">Northwind Goods · Black Friday close · 27–30 November 2026</p>
 <h1>${headline}</h1>
 <p class="lede">${sub}</p>
+<p class="hero-cta"><a class="cta" href="demo.html">Try the demo</a><a class="cta-2" href="#proof">See the proof</a></p>
 <p class="meta">Prepared by ten agents on Mozaik · ${esc(meta.mode === "live" ? meta.model : "offline stand-in model")} · ${(meta.durationMs / 1000).toFixed(1)} seconds</p>
 </div></section>
 
@@ -389,6 +390,9 @@ details > .scroll { padding-bottom: 24px }
 .c-name { font: 600 16px var(--display) } .c-detail { font: 500 14px var(--display); color: #a1a1a6; text-align: right }
 .cmd { display: flex; gap: 14px; align-items: center; margin: 0 } .cmd code { background: #1d1d1f; padding: 8px 14px; border-radius: 10px; color: #f5f5f7 } .cmd span { color: #30d158; font: 600 15px var(--display) }
 @media (max-width: 760px) { .checks li { grid-template-columns: 24px minmax(0, 1fr) } .c-detail { grid-column: 2; text-align: left } }
+.hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 30px 0 0 }
+.cta { font: 600 17px var(--display); background: var(--link); color: #fff; padding: 12px 24px; border-radius: 980px } .cta:hover { text-decoration: none; opacity: .9 }
+.cta-2 { font: 600 17px var(--display); padding: 12px 8px } .cta-2::after { content: " ›" }
 .fine { padding-block: 40px 64px; background: var(--band); border-top: 1px solid var(--hair); color: var(--muted); font-size: 12px; line-height: 1.5; letter-spacing: -0.01em }
 .disclaimer { margin: 0 0 20px; font-weight: 600 }
 .notes { margin: 0; padding-left: 2.2em; display: grid; gap: 6px }

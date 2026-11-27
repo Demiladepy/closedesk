@@ -17,6 +17,7 @@ import { ResilientRunner, providerRunner, usage } from "./runner.js"
 import { OfflineModel } from "./mock-model.js"
 import { renderReport } from "./report.js"
 import { renderHtml } from "./html.js"
+import { renderDemo } from "./demo.js"
 import { buildManifest, verifyManifest } from "./proof.js"
 import { evaluate } from "./eval.js"
 import { explainFacts } from "./tools.js"
@@ -85,6 +86,35 @@ const observer = createHuman({
 					const at = Date.now() - s.startedAt
 					if (event.type === "message_received.started") s.spans.push({ agent: who, loopId: p.loopId, start: at, calls: 0 })
 					if (event.type === "function_call.started") { const sp = s.spans.find((x) => x.loopId === p.loopId); if (sp) sp.calls++ }
+					const rp = (type: string, text: string, ok?: boolean) => s.replay.push({ t: at, agent: who, type, text, ok })
+					switch (event.type) {
+						case "message_received.started": rp("start", "started"); break
+						case "function_call.started": rp("tool", p.call.name); break
+						case "closedesk.verdict": {
+							const res = p.results as any[]
+							const target = s.nameOf(p.agentId)
+							const links = res.filter((r) => r.item.includes("→L") || /^L-\d+→/.test(r.item))
+							if (links.length) rp("verdict", `${links.filter((r) => r.status === "accepted").length} payout lines confirmed for ${target}`, true)
+							for (const r of res) {
+								if (/^L-\d+→/.test(r.item) && r.status === "accepted") continue
+								if (r.status === "rejected") { rp("reject", `${r.item}: ${explainFacts(r.reason).replace(/\{\{(F-\d+)\}\} /g, "")}`, false); continue }
+								const [kind, ref] = r.item.split(":")
+								const exc = s.acceptedExceptions().find((e) => e.kind === kind && e.ref === ref)
+								if (exc) { const f = s.facts.get(exc.factIds[0]); rp("problem", `${exc.id}|${kind}|${ref}|${f ? s.facts.display(f) : ""}|${exc.raisedBy}`, true); continue }
+								if (r.item.startsWith("journal ")) { rp("entry", r.item.slice(8), true); continue }
+								if (r.item.startsWith("draft ")) { rp("draft", r.item.slice(6), true); continue }
+								if (r.item.includes("→[")) { rp("deposit", r.item, true); continue }
+								if (/^MSG-/.test(r.item)) { rp("claim", r.item, true); continue }
+							}
+							break
+						}
+						case "closedesk.gate": rp("gate", `${p.gate}: ${p.detail}`, false); break
+						case "closedesk.rework": rp("rework", s.nameOf(p.agentId)); break
+						case "closedesk.ready_to_post": rp("phase", "Reconciliation verified. Posting the books."); break
+						case "closedesk.books_ready": rp("phase", "Books posted. Writing the memo."); break
+						case "closedesk.memo_draft": rp("phase", "Memo drafted. Reviewer checking it."); break
+						case "model.answer": rp("done", String(p.answer?.content?.text ?? "").slice(0, 140)); break
+					}
 					if (event.type === "model.answer") { const sp = s.spans.find((x) => x.loopId === p.loopId); if (sp) sp.end = at }
 					if (quiet) return
 					const line = (color: string, text: string) => console.log(`${ts()} ${color}${who.padEnd(24)}${C.reset} ${text}`)
@@ -143,6 +173,7 @@ writeFileSync(join(OUT, "close-manifest.json"), JSON.stringify(manifest, null, 2
 const proofCheck = verifyManifest(manifest, s.ledger.dir)
 const meta = { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens, ev, proof: { root: manifest.root, ...proofCheck } }
 writeFileSync(join(OUT, "close-report.html"), renderHtml(s, meta, { standalone: true }))
+writeFileSync(join(OUT, "demo.html"), renderDemo(s, meta))
 writeFileSync(join(OUT, "close-report.fragment.html"), renderHtml(s, meta, { standalone: false }))
 writeFileSync(join(OUT, "facts.json"), JSON.stringify(s.facts.all(), null, 2))
 writeFileSync(join(OUT, "exceptions.json"), JSON.stringify(s.exceptions, null, 2))
