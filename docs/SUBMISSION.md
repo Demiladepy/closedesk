@@ -8,7 +8,7 @@
 
 **Live deployment URL:** (your Vercel URL)
 
-**Demo or video URL:** upload `docs/demo/closedesk-report-walkthrough.mp4` to YouTube as *Unlisted* and paste the link.
+**Demo or video URL:** upload `docs/demo/closedesk-demo.mp4` (89 s, 1080p, piano bed, no voiceover) to YouTube as *Unlisted* and paste the link.
 
 **Screenshots (4):** `docs/screenshots/1-verdict.png`, `2-agents-in-parallel.png`, `3-problems-by-who-acts.png`, `4-books-proof.png`
 

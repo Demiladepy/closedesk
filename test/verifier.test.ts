@@ -125,3 +125,10 @@ test("number gate: ids, dates and fact tokens pass; typed figures do not", () =>
 	assert.deepEqual(findUnsourcedNumbers("Paid $1,234.56 and €12 at 1.0812, a 2.2% spread, about 4200 total"), ["$1,234.56", "€12", "1.0812", "2.2%", "4200"])
 })
 
+
+test("number gate: bare digits from real ids pass, amounts still do not", () => {
+	fresh() // loads the ledger and its id digits
+	const order = truth.exceptions.find((e: any) => e.ref.startsWith("NW-")).ref.slice(3)
+	assert.deepEqual(findUnsourcedNumbers(`payout 1129 and order ${order} were checked`), [])
+	assert.deepEqual(findUnsourcedNumbers("short by 4237 and $12.50"), ["4237", "$12.50"])
+})

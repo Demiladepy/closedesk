@@ -61,6 +61,12 @@ export const FACT_TOKEN = /\{\{\s*(F-\d{3,})\s*\}\}/g
  * Ids such as NW-10023, PO-PAYSTREAM-USD-1129, L-0042, MSG-01, DEP-0003, dates
  * and small counts (< 100) are allowed; amounts, percentages and rates are not.
  */
+/** Digit runs that are parts of real record ids (order 10037, payout date code 1129, line 0042, ...). */
+let idDigits = new Set<string>()
+export function setIdDigits(ids: Iterable<string>) {
+	idDigits = new Set([...ids].flatMap((id) => id.match(/\d+/g) ?? []).flatMap((d) => [d, String(Number(d))]))
+}
+
 export function findUnsourcedNumbers(text: string): string[] {
 	const stripped = text
 		.replace(FACT_TOKEN, " ")
@@ -69,6 +75,11 @@ export function findUnsourcedNumbers(text: string): string[] {
 		.replace(/\b(?:Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}\b/gi, " ")
 	const hits: string[] = []
 	const re = /[$€£]\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*\.\d+%?|\d+(?:\.\d+)?\s?%|\b\d{1,3}(?:,\d{3})+\b|\b\d{3,}\b|\b(?:USD|EUR|GBP)\s?\d[\d,.]*/g
-	for (const m of stripped.matchAll(re)) hits.push(m[0].trim())
+	for (const m of stripped.matchAll(re)) {
+		const h = m[0].trim()
+		// a bare number that is part of a real id (e.g. "payout 1129", "order 10037") is a reference, not a figure
+		if (/^\d+$/.test(h) && idDigits.has(h)) continue
+		hits.push(h)
+	}
 	return hits
 }

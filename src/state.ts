@@ -1,6 +1,6 @@
 import { RuntimeState, defineRuntime } from "@mozaik-ai/core"
 import { Ledger } from "./ledger.js"
-import { FactRegistry } from "./facts.js"
+import { FactRegistry, setIdDigits } from "./facts.js"
 
 export type Verdict = { status: "accepted" | "rejected"; reason: string; factIds: string[] }
 
@@ -32,7 +32,11 @@ export const EXCEPTION_KINDS = [
 
 /** Everything the team shares. Agents read it through tools; only the Verifier marks things accepted. */
 export class CloseState extends RuntimeState {
-	ledger = new Ledger()
+	ledger = (() => {
+		const l = new Ledger()
+		setIdDigits([...l.orders.map((o) => o.order_id), ...l.payouts.map((p) => p.payout_id), ...l.lines.map((x) => x.line_id), ...l.deposits.map((d) => d.deposit_id), ...l.refunds.map((r) => r.refund_id), ...l.disputes.map((d) => d.dispute_id), ...l.inbox.map((m) => m.message_id)])
+		return l
+	})()
 	facts = new FactRegistry()
 	lineLinks = new Map<string, LineLink>() // accepted links only, by line id
 	depositLinks = new Map<string, DepositLink>() // accepted decisions, by payout id

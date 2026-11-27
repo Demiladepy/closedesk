@@ -51,6 +51,238 @@
   "decisions": {
     "line_links": [
       {
+        "line": "L-0067",
+        "order": "NW-10058"
+      },
+      {
+        "line": "L-0068",
+        "order": "NW-10062"
+      },
+      {
+        "line": "L-0069",
+        "order": "NW-10066"
+      },
+      {
+        "line": "L-0070",
+        "order": "NW-10070"
+      },
+      {
+        "line": "L-0071",
+        "order": "NW-10074"
+      },
+      {
+        "line": "L-0072",
+        "order": "NW-10078"
+      },
+      {
+        "line": "L-0073",
+        "order": "NW-10082"
+      },
+      {
+        "line": "L-0074",
+        "order": "NW-10059"
+      },
+      {
+        "line": "L-0075",
+        "order": "NW-10063"
+      },
+      {
+        "line": "L-0076",
+        "order": "NW-10067"
+      },
+      {
+        "line": "L-0077",
+        "order": "NW-10071"
+      },
+      {
+        "line": "L-0078",
+        "order": "NW-10075"
+      },
+      {
+        "line": "L-0079",
+        "order": "NW-10079"
+      },
+      {
+        "line": "L-0080",
+        "order": "NW-10066"
+      },
+      {
+        "line": "L-0081",
+        "order": "NW-10060"
+      },
+      {
+        "line": "L-0082",
+        "order": "NW-10064"
+      },
+      {
+        "line": "L-0083",
+        "order": "NW-10068"
+      },
+      {
+        "line": "L-0084",
+        "order": "NW-10072"
+      },
+      {
+        "line": "L-0085",
+        "order": "NW-10080"
+      },
+      {
+        "line": "L-0086",
+        "order": "NW-10067"
+      },
+      {
+        "line": "L-0087",
+        "order": "NW-10061"
+      },
+      {
+        "line": "L-0088",
+        "order": "NW-10065"
+      },
+      {
+        "line": "L-0089",
+        "order": "NW-10069"
+      },
+      {
+        "line": "L-0090",
+        "order": "NW-10073"
+      },
+      {
+        "line": "L-0091",
+        "order": "NW-10077"
+      },
+      {
+        "line": "L-0092",
+        "order": "NW-10081"
+      },
+      {
+        "line": "L-0093",
+        "order": "NW-10083"
+      },
+      {
+        "line": "L-0094",
+        "order": "NW-10087"
+      },
+      {
+        "line": "L-0095",
+        "order": "NW-10091"
+      },
+      {
+        "line": "L-0096",
+        "order": "NW-10095"
+      },
+      {
+        "line": "L-0097",
+        "order": "NW-10099"
+      },
+      {
+        "line": "L-0098",
+        "order": "NW-10103"
+      },
+      {
+        "line": "L-0099",
+        "order": "NW-10107"
+      },
+      {
+        "line": "L-0100",
+        "order": "NW-10111"
+      },
+      {
+        "line": "L-0101",
+        "order": "NW-10084"
+      },
+      {
+        "line": "L-0102",
+        "order": "NW-10088"
+      },
+      {
+        "line": "L-0103",
+        "order": "NW-10092"
+      },
+      {
+        "line": "L-0104",
+        "order": "NW-10096"
+      },
+      {
+        "line": "L-0105",
+        "order": "NW-10100"
+      },
+      {
+        "line": "L-0106",
+        "order": "NW-10104"
+      },
+      {
+        "line": "L-0107",
+        "order": "NW-10108"
+      },
+      {
+        "line": "L-0108",
+        "order": "NW-10112"
+      },
+      {
+        "line": "L-0109",
+        "order": "NW-10087"
+      },
+      {
+        "line": "L-0110",
+        "order": "NW-10085"
+      },
+      {
+        "line": "L-0111",
+        "order": "NW-10089"
+      },
+      {
+        "line": "L-0112",
+        "order": "NW-10093"
+      },
+      {
+        "line": "L-0113",
+        "order": "NW-10097"
+      },
+      {
+        "line": "L-0114",
+        "order": "NW-10101"
+      },
+      {
+        "line": "L-0115",
+        "order": "NW-10105"
+      },
+      {
+        "line": "L-0116",
+        "order": "NW-10109"
+      },
+      {
+        "line": "L-0117",
+        "order": "NW-10113"
+      },
+      {
+        "line": "L-0118",
+        "order": "NW-10086"
+      },
+      {
+        "line": "L-0119",
+        "order": "NW-10090"
+      },
+      {
+        "line": "L-0120",
+        "order": "NW-10094"
+      },
+      {
+        "line": "L-0121",
+        "order": "NW-10098"
+      },
+      {
+        "line": "L-0122",
+        "order": "NW-10102"
+      },
+      {
+        "line": "L-0123",
+        "order": "NW-10106"
+      },
+      {
+        "line": "L-0124",
+        "order": "NW-10110"
+      },
+      {
         "line": "L-0001",
         "order": "NW-10001"
       },
@@ -313,258 +545,13 @@
       {
         "line": "L-0066",
         "order": "NW-10039"
-      },
-      {
-        "line": "L-0067",
-        "order": "NW-10058"
-      },
-      {
-        "line": "L-0068",
-        "order": "NW-10062"
-      },
-      {
-        "line": "L-0069",
-        "order": "NW-10066"
-      },
-      {
-        "line": "L-0070",
-        "order": "NW-10070"
-      },
-      {
-        "line": "L-0071",
-        "order": "NW-10074"
-      },
-      {
-        "line": "L-0072",
-        "order": "NW-10078"
-      },
-      {
-        "line": "L-0073",
-        "order": "NW-10082"
-      },
-      {
-        "line": "L-0074",
-        "order": "NW-10059"
-      },
-      {
-        "line": "L-0075",
-        "order": "NW-10063"
-      },
-      {
-        "line": "L-0076",
-        "order": "NW-10067"
-      },
-      {
-        "line": "L-0077",
-        "order": "NW-10071"
-      },
-      {
-        "line": "L-0078",
-        "order": "NW-10075"
-      },
-      {
-        "line": "L-0079",
-        "order": "NW-10079"
-      },
-      {
-        "line": "L-0080",
-        "order": "NW-10066"
-      },
-      {
-        "line": "L-0081",
-        "order": "NW-10060"
-      },
-      {
-        "line": "L-0082",
-        "order": "NW-10064"
-      },
-      {
-        "line": "L-0083",
-        "order": "NW-10068"
-      },
-      {
-        "line": "L-0084",
-        "order": "NW-10072"
-      },
-      {
-        "line": "L-0085",
-        "order": "NW-10080"
-      },
-      {
-        "line": "L-0086",
-        "order": "NW-10067"
-      },
-      {
-        "line": "L-0087",
-        "order": "NW-10061"
-      },
-      {
-        "line": "L-0088",
-        "order": "NW-10065"
-      },
-      {
-        "line": "L-0089",
-        "order": "NW-10069"
-      },
-      {
-        "line": "L-0090",
-        "order": "NW-10073"
-      },
-      {
-        "line": "L-0091",
-        "order": "NW-10077"
-      },
-      {
-        "line": "L-0092",
-        "order": "NW-10081"
-      },
-      {
-        "line": "L-0093",
-        "order": "NW-10083"
-      },
-      {
-        "line": "L-0094",
-        "order": "NW-10087"
-      },
-      {
-        "line": "L-0095",
-        "order": "NW-10091"
-      },
-      {
-        "line": "L-0096",
-        "order": "NW-10095"
-      },
-      {
-        "line": "L-0097",
-        "order": "NW-10099"
-      },
-      {
-        "line": "L-0098",
-        "order": "NW-10103"
-      },
-      {
-        "line": "L-0099",
-        "order": "NW-10107"
-      },
-      {
-        "line": "L-0100",
-        "order": "NW-10111"
-      },
-      {
-        "line": "L-0101",
-        "order": "NW-10084"
-      },
-      {
-        "line": "L-0102",
-        "order": "NW-10088"
-      },
-      {
-        "line": "L-0103",
-        "order": "NW-10092"
-      },
-      {
-        "line": "L-0104",
-        "order": "NW-10096"
-      },
-      {
-        "line": "L-0105",
-        "order": "NW-10100"
-      },
-      {
-        "line": "L-0106",
-        "order": "NW-10104"
-      },
-      {
-        "line": "L-0107",
-        "order": "NW-10108"
-      },
-      {
-        "line": "L-0108",
-        "order": "NW-10112"
-      },
-      {
-        "line": "L-0109",
-        "order": "NW-10087"
-      },
-      {
-        "line": "L-0110",
-        "order": "NW-10085"
-      },
-      {
-        "line": "L-0111",
-        "order": "NW-10089"
-      },
-      {
-        "line": "L-0112",
-        "order": "NW-10093"
-      },
-      {
-        "line": "L-0113",
-        "order": "NW-10097"
-      },
-      {
-        "line": "L-0114",
-        "order": "NW-10101"
-      },
-      {
-        "line": "L-0115",
-        "order": "NW-10105"
-      },
-      {
-        "line": "L-0116",
-        "order": "NW-10109"
-      },
-      {
-        "line": "L-0117",
-        "order": "NW-10113"
-      },
-      {
-        "line": "L-0118",
-        "order": "NW-10086"
-      },
-      {
-        "line": "L-0119",
-        "order": "NW-10090"
-      },
-      {
-        "line": "L-0120",
-        "order": "NW-10094"
-      },
-      {
-        "line": "L-0121",
-        "order": "NW-10098"
-      },
-      {
-        "line": "L-0122",
-        "order": "NW-10102"
-      },
-      {
-        "line": "L-0123",
-        "order": "NW-10106"
-      },
-      {
-        "line": "L-0124",
-        "order": "NW-10110"
       }
     ],
     "deposit_links": [
       {
-        "payout": "PO-PAYSTREAM-USD-1128",
-        "deposits": [
-          "DEP-0001",
-          "DEP-0002"
-        ]
-      },
-      {
         "payout": "PO-PAYSTREAM-EUR-1128",
         "deposits": [
           "DEP-0005"
-        ]
-      },
-      {
-        "payout": "PO-PAYSTREAM-EUR-1129",
-        "deposits": [
-          "DEP-0006"
         ]
       },
       {
@@ -574,21 +561,10 @@
         ]
       },
       {
-        "payout": "PO-PAYSTREAM-USD-1130",
+        "payout": "PO-PAYSTREAM-USD-1128",
         "deposits": [
-          "DEP-0003"
-        ]
-      },
-      {
-        "payout": "PO-PAYSTREAM-EUR-1130",
-        "deposits": [
-          "DEP-0007"
-        ]
-      },
-      {
-        "payout": "PO-PAYSTREAM-USD-1201",
-        "deposits": [
-          "DEP-0004"
+          "DEP-0001",
+          "DEP-0002"
         ]
       },
       {
@@ -598,9 +574,27 @@
         ]
       },
       {
+        "payout": "PO-PAYSTREAM-EUR-1129",
+        "deposits": [
+          "DEP-0006"
+        ]
+      },
+      {
         "payout": "PO-WALLETPAY-GBP-1130",
         "deposits": [
           "DEP-0011"
+        ]
+      },
+      {
+        "payout": "PO-PAYSTREAM-EUR-1130",
+        "deposits": [
+          "DEP-0007"
+        ]
+      },
+      {
+        "payout": "PO-PAYSTREAM-USD-1130",
+        "deposits": [
+          "DEP-0003"
         ]
       },
       {
@@ -610,14 +604,20 @@
         ]
       },
       {
-        "payout": "PO-PAYSTREAM-USD-1129",
-        "deposits": []
+        "payout": "PO-PAYSTREAM-USD-1201",
+        "deposits": [
+          "DEP-0004"
+        ]
       },
       {
         "payout": "PO-PAYSTREAM-EUR-1201",
         "deposits": [
           "DEP-0008"
         ]
+      },
+      {
+        "payout": "PO-PAYSTREAM-USD-1129",
+        "deposits": []
       }
     ],
     "claims": [
@@ -660,26 +660,6 @@
         "ref": "NW-10079"
       },
       {
-        "kind": "missing_from_payout",
-        "ref": "NW-10042"
-      },
-      {
-        "kind": "amount_mismatch",
-        "ref": "NW-10002"
-      },
-      {
-        "kind": "unknown_line",
-        "ref": "L-0046"
-      },
-      {
-        "kind": "missing_from_payout",
-        "ref": "NW-10076"
-      },
-      {
-        "kind": "fx_spread",
-        "ref": "PO-PAYSTREAM-EUR-1128"
-      },
-      {
         "kind": "fee_overcharge",
         "ref": "NW-10084"
       },
@@ -692,8 +672,28 @@
         "ref": "PO-WALLETPAY-GBP-1128"
       },
       {
+        "kind": "missing_from_payout",
+        "ref": "NW-10076"
+      },
+      {
+        "kind": "fx_spread",
+        "ref": "PO-PAYSTREAM-EUR-1128"
+      },
+      {
         "kind": "false_claim",
         "ref": "MSG-01"
+      },
+      {
+        "kind": "missing_from_payout",
+        "ref": "NW-10042"
+      },
+      {
+        "kind": "amount_mismatch",
+        "ref": "NW-10002"
+      },
+      {
+        "kind": "unknown_line",
+        "ref": "L-0046"
       },
       {
         "kind": "deposit_missing",
@@ -1185,49 +1185,33 @@
       },
       {
         "ref": "exc:EX-05",
-        "memo": "Order paid but not in any payout: claim from processor",
+        "memo": "Fee above contract: claim back from processor",
         "lines": [
           {
             "account": "1180",
             "side": "debit",
-            "fact": "missing:NW-10042"
+            "fact": "fee-over:L-0101"
           },
           {
-            "account": "1150",
+            "account": "6100",
             "side": "credit",
-            "fact": "missing:NW-10042"
+            "fact": "fee-over:L-0101"
           }
         ]
       },
       {
         "ref": "exc:EX-06",
-        "memo": "Captured less than order total: claim difference from processor",
+        "memo": "Fee above contract: claim back from processor",
         "lines": [
           {
             "account": "1180",
             "side": "debit",
-            "fact": "mismatch:NW-10002"
+            "fact": "fee-over:L-0102"
           },
           {
-            "account": "1150",
+            "account": "6100",
             "side": "credit",
-            "fact": "mismatch:NW-10002"
-          }
-        ]
-      },
-      {
-        "ref": "exc:EX-07",
-        "memo": "Payout line for an unknown order: hold in suspense",
-        "lines": [
-          {
-            "account": "1150",
-            "side": "debit",
-            "fact": "line-gross:L-0046"
-          },
-          {
-            "account": "2200",
-            "side": "credit",
-            "fact": "line-gross:L-0046"
+            "fact": "fee-over:L-0102"
           }
         ]
       },
@@ -1248,34 +1232,50 @@
         ]
       },
       {
-        "ref": "exc:EX-10",
-        "memo": "Fee above contract: claim back from processor",
+        "ref": "exc:EX-11",
+        "memo": "Order paid but not in any payout: claim from processor",
         "lines": [
           {
             "account": "1180",
             "side": "debit",
-            "fact": "fee-over:L-0101"
+            "fact": "missing:NW-10042"
           },
           {
-            "account": "6100",
+            "account": "1150",
             "side": "credit",
-            "fact": "fee-over:L-0101"
+            "fact": "missing:NW-10042"
           }
         ]
       },
       {
-        "ref": "exc:EX-11",
-        "memo": "Fee above contract: claim back from processor",
+        "ref": "exc:EX-12",
+        "memo": "Captured less than order total: claim difference from processor",
         "lines": [
           {
             "account": "1180",
             "side": "debit",
-            "fact": "fee-over:L-0102"
+            "fact": "mismatch:NW-10002"
           },
           {
-            "account": "6100",
+            "account": "1150",
             "side": "credit",
-            "fact": "fee-over:L-0102"
+            "fact": "mismatch:NW-10002"
+          }
+        ]
+      },
+      {
+        "ref": "exc:EX-13",
+        "memo": "Payout line for an unknown order: hold in suspense",
+        "lines": [
+          {
+            "account": "1150",
+            "side": "debit",
+            "fact": "line-gross:L-0046"
+          },
+          {
+            "account": "2200",
+            "side": "credit",
+            "fact": "line-gross:L-0046"
           }
         ]
       }
@@ -1315,5 +1315,5 @@
       "7100|USD": 3168
     }
   },
-  "root": "2d27860028ae27cf2d0588ed63519ced1b8aa05af9f9a4e7b6d6e6dc5ffdf66b"
+  "root": "4706b978671ab4d97feb9f0941c3a0b7d964871be58bb8a36203eeb7a2e3e626"
 }
