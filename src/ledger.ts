@@ -57,7 +57,7 @@ export class Ledger {
 	readonly contracts: Contract[]
 	readonly inbox: InboxMessage[]
 
-	constructor(readonly dir = join(process.cwd(), "data")) {
+	constructor(readonly dir = process.env.CLOSEDESK_DATA ?? join(process.cwd(), "data")) {
 		this.orders = load(dir, "orders.csv", "order_id")
 		this.refunds = load(dir, "refunds.csv", "refund_id")
 		this.disputes = load(dir, "disputes.csv", "dispute_id")

@@ -37,13 +37,14 @@ if (!offline) {
 	}
 }
 
-const OUT = join(process.cwd(), "out")
+if (argv.includes("--data")) process.env.CLOSEDESK_DATA = opt("data", "data")
+const OUT = opt("out", join(process.cwd(), "out"))
 mkdirSync(OUT, { recursive: true })
 const audit = createWriteStream(join(OUT, "audit.jsonl"))
 
 initializeRuntime({
 	state: new CloseState(),
-	inferenceRunnerConfig: { runner: new ResilientRunner(offline ? new OfflineModel() : providerRunner(), Number(opt("concurrency", "3"))) },
+	inferenceRunnerConfig: { runner: new ResilientRunner(offline ? new OfflineModel() : providerRunner(), Number(opt("concurrency", "3")), Number(opt("max-calls", offline ? "100000" : "400"))) },
 })
 process.on("unhandledRejection", (e) => console.error("[unhandled]", e))
 // Mozaik's cloud client warns once per loop when MOZAIK_API_KEY is unset (telemetry is then off). Show it once.
@@ -113,6 +114,7 @@ const finished = new Promise<void>((resolve) => {
 	const { coordinator } = buildTeam({
 		model,
 		maxRounds: Number(opt("rounds", "3")),
+		reviewRounds: Number(opt("review-rounds", "2")),
 		gates: { approvalLimitMinor: Math.round(Number(opt("limit", "100")) * 100), approvalMode: flag("approve-all") ? "approve-all" : flag("approve") ? "interactive" : "pending" },
 		onDone: resolve,
 	})
@@ -125,7 +127,7 @@ const result = await Promise.race([finished, timeout])
 const s = state()
 if (result === "timeout") console.error(`\n${C.red}Timed out; writing what the team has so far.${C.reset}`)
 
-const tokens = offline ? "offline: 0 tokens" : `${usage.calls} model calls, ${usage.inputTokens.toLocaleString()} in / ${usage.outputTokens.toLocaleString()} out tokens${usage.failures ? `, ${usage.failures} failed` : ""}`
+const tokens = offline ? "offline: 0 tokens" : `${usage.calls} model calls, ${usage.inputTokens.toLocaleString()} in / ${usage.outputTokens.toLocaleString()} out tokens${usage.failures ? `, ${usage.failures} failed` : ""}${usage.budgetHit ? " (call budget reached)" : ""}`
 const report = renderReport(s, { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens })
 writeFileSync(join(OUT, "close-report.md"), report)
 writeFileSync(join(OUT, "facts.json"), JSON.stringify(s.facts.all(), null, 2))
@@ -136,5 +138,6 @@ audit.end()
 
 console.log(`\n${C.bold}Score against the answer key${C.reset} (data/ground_truth.json — agents never see it)`)
 for (const [k, v] of Object.entries(ev)) console.log(`  ${k.replace(/_/g, " ").padEnd(32)} ${Array.isArray(v) ? (v.length ? v.join(", ") : "none") : v}`)
-console.log(`\nReport: out/close-report.md · facts: out/facts.json · audit trail: out/audit.jsonl · ${tokens}`)
+const rel = (f: string) => join(OUT, f).replace(process.cwd() + "/", "")
+console.log(`\nReport: ${rel("close-report.md")} · facts: ${rel("facts.json")} · audit trail: ${rel("audit.jsonl")} · ${tokens}`)
 process.exit(0)

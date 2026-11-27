@@ -7,6 +7,7 @@ import { type CloseState } from "./state.js"
 import { FACT_TOKEN, type Fact } from "./facts.js"
 import { fmt } from "./ledger.js"
 import { fxFacts, payoutNetFact } from "./verifier.js"
+import { ACCOUNTS, closeProof } from "./books.js"
 
 const count = (s: CloseState, key: string, label: string, value: number, derivation: string, sources: string[] = []) =>
 	s.facts.add(`count:${key}`, { label, value, unit: "count", sources, derivation })
@@ -26,7 +27,7 @@ export function payoutRows(s: CloseState) {
 		} else {
 			const deps = d.depositIds.map((id) => L.deposit(id)!)
 			received = s.facts.add(`dep-sum:${p.payout_id}`, { label: `Deposits received for ${p.payout_id}`, value: deps.reduce((a, x) => a + x.amount, 0), unit: p.currency, sources: deps.map((x) => x.src), derivation: "sum of linked deposits" })
-			status = d.depositIds.length > 1 ? "received in parts" : "received"
+			status = received.value < p.net ? "received short (bank fee)" : d.depositIds.length > 1 ? "received in parts" : "received"
 		}
 		const lines = L.linesOf(p.payout_id)
 		const linked = lines.filter((l) => s.lineLinks.has(l.line_id)).length
@@ -69,6 +70,20 @@ export function buildClosePack(s: CloseState) {
 		},
 		exceptions,
 		adjustments: s.adjustments.map((a) => ({ ...a, amount: s.facts.brief(s.facts.get(a.factId)!) })),
+		books: (() => {
+			const p = closeProof(s)
+			return {
+				journal_entries_posted: s.journal.filter((j) => j.status === "accepted").length,
+				trial_balance_balanced: p.balanced,
+				every_cent_explained: p.fullyExplained,
+				clearing_left_unexplained: p.clearing.map((c) => ({ ccy: c.ccy, ...s.facts.brief(s.facts.get(c.fact)!) })),
+				receivable_from_processors: p.tb.filter((t) => t.account === "1180").map((t) => s.facts.brief(s.facts.get(t.fact)!)),
+				refunds_owed_to_customers: p.tb.filter((t) => t.account === "2100").map((t) => s.facts.brief(s.facts.get(t.fact)!)),
+				cash_in_transit: p.tb.filter((t) => t.account === "1160").map((t) => s.facts.brief(s.facts.get(t.fact)!)),
+				fx_differences: p.tb.filter((t) => t.account === "7100").map((t) => s.facts.brief(s.facts.get(t.fact)!)),
+			}
+		})(),
+		outreach_drafted: s.drafts.filter((d) => d.status === "accepted").map((d) => ({ draft: d.id, exception: d.exceptionId, to: d.to, subject: d.subject })),
 		inbox: [...s.claims.values()].map((c) => ({ message: c.messageId, verdict: c.verdict, about: c.ref, facts: c.factIds.map((id) => s.facts.brief(s.facts.get(id)!)) })),
 	}
 }
@@ -83,6 +98,26 @@ const KIND_TEXT: Record<string, string> = {
 	lost_dispute_unbooked: "Lost chargeback not booked",
 	dispute_open: "Chargeback open (funds held)",
 	false_claim: "Email claim contradicted by ledger",
+	amount_mismatch: "Captured less than order total",
+	refund_not_processed: "Refund never sent to customer",
+	bank_fee_short: "Deposit short of payout (bank fee)",
+}
+
+/**
+ * Code checks on the Controller's memo, run before the Reviewer sees it:
+ * every exception must be mentioned, the memo must not claim the books are fully
+ * reconciled unless the clearing proof says so, and it must carry the advice disclaimer.
+ */
+export function memoChecks(s: CloseState): string[] {
+	const memo = s.report ?? ""
+	const issues: string[] = []
+	const missing = s.acceptedExceptions().filter((e) => !memo.includes(e.ref) && !memo.includes(e.id))
+	if (missing.length) issues.push(`memo does not mention: ${missing.map((e) => `${e.id} (${e.kind} ${e.ref})`).join(", ")}`)
+	const proof = closeProof(s)
+	if (!proof.fullyExplained && /\b(fully|completely) reconciled\b|\ball (cash|payouts) (is |are )?(accounted|explained)/i.test(memo) && !/not (fully|completely) reconciled/i.test(memo))
+		issues.push("memo says the books are fully reconciled but the clearing proof is not zero")
+	if (!/not (financial|investment)[^.]*advice/i.test(memo)) issues.push("memo lacks the 'not financial advice' line")
+	return issues
 }
 
 export function renderReport(s: CloseState, meta: { model: string; mode: string; durationMs: number; tokens: string }): string {
@@ -107,6 +142,29 @@ export function renderReport(s: CloseState, meta: { model: string; mode: string;
 	out.push(`\n## Exceptions\n\n| # | Problem | Ref | Impact | Raised by | Verifier |\n|---|---|---|---|---|---|`)
 	for (const e of s.acceptedExceptions()) out.push(`| ${e.id} | ${KIND_TEXT[e.kind] ?? e.kind} | ${e.ref} | ${e.factIds.map(cite).join(" · ") || "—"} | ${e.raisedBy} | ${prose(e.reason)} |`)
 
+	const proof = closeProof(s)
+	const posted = s.journal.filter((j) => j.status === "accepted")
+	if (posted.length) {
+		out.push(`\n## Books\n\n**Clearing proof** — processor clearing must net to zero once every sale is matched to a payout or an explained exception:\n`)
+		for (const c of proof.clearing) out.push(`- ${c.ccy}: ${cite(c.fact)} left unexplained ${c.explained ? "✅" : "❌"}`)
+		out.push(`- Trial balance balanced in every currency: ${proof.balanced ? "✅" : "❌"}\n`)
+		out.push(`**Trial balance**\n\n| Account | Currency | Balance (debit +) |\n|---|---|---|`)
+		for (const t of proof.tb) out.push(`| ${t.account} ${t.name} | ${t.ccy} | ${cite(t.fact)} |`)
+		out.push(`\n<details><summary>Journal (${posted.length} entries)</summary>\n\n| Entry | Ref | Memo | Account | Debit | Credit | Posted by |\n|---|---|---|---|---|---|---|`)
+		for (const j of posted)
+			j.lines.forEach((l, i) => out.push(`| ${i ? "" : j.id} | ${i ? "" : j.ref} | ${i ? "" : j.memo} | ${l.account} ${ACCOUNTS[l.account].name} | ${l.side === "debit" ? cite(l.fact) : ""} | ${l.side === "credit" ? cite(l.fact) : ""} | ${i ? "" : j.by} |`))
+		out.push(`\n</details>`)
+	}
+	const drafts = s.drafts.filter((d) => d.status === "accepted")
+	if (drafts.length) {
+		out.push(`\n## Outreach drafts (for a human to review and send)\n`)
+		for (const d of drafts) out.push(`<details><summary>${d.id} · ${d.exceptionId} → ${d.to} · ${d.subject}</summary>\n\n${prose(d.body).replace(/\n/g, "  \n")}\n\n</details>\n`)
+	}
+	if (s.reviews.length) {
+		out.push(`\n## Memo review\n`)
+		for (const r of s.reviews) out.push(`- Round ${r.round}: **${r.verdict}** by ${r.by}${r.issues.length ? ` — ${r.issues.map(prose).join("; ")}` : ""}${r.automatic.length ? ` · automatic checks: ${r.automatic.join("; ")}` : ""}`)
+	}
+
 	if (s.adjustments.length) {
 		out.push(`\n## Adjustments (approval gate)\n\n| Id | Kind | Order | Amount | Decision | By |\n|---|---|---|---|---|---|`)
 		for (const a of s.adjustments) out.push(`| ${a.id} | ${a.kind} | ${a.orderId} | ${cite(a.factId)} | **${a.decision}** | ${a.decidedBy} |`)
@@ -119,6 +177,8 @@ export function renderReport(s: CloseState, meta: { model: string; mode: string;
 	out.push(`\n## How the team worked\n`)
 	for (const [id, w] of s.work) out.push(`- **${s.nameOf(id)}** — ${w.status}, ${w.rounds} round(s)`)
 	out.push(`- **Verifier** — ${s.verdicts.size} proposals checked, ${s.rejected.length} items rejected and sent back`)
+	out.push(`- **Chaser** — ${s.chaser.queued.size} exception(s) picked up as they were confirmed, ${s.drafts.filter((d) => d.status === "accepted").length} draft(s) accepted, ${s.drafts.filter((d) => d.status === "rejected").length} sent back`)
+	out.push(`- **Reviewer** — ${s.reviews.length} review(s): ${s.reviews.map((r) => r.verdict).join(" → ") || "none"}`)
 	out.push(`- **Number Gate** — ${s.gateLog.filter((g) => g.gate === "number-gate").length} answer(s) sent back for unsourced figures`)
 	out.push(`- **Approval Gate** — ${s.gateLog.filter((g) => g.gate === "approval-gate").length} adjustment(s) checked`)
 

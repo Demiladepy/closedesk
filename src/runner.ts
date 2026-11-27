@@ -9,7 +9,7 @@
  */
 import { defineRuntime, RuntimeState, ModelMessageItem, type InferenceInput, type InferenceOutput, type InferenceRunner, type SemanticEvent } from "@mozaik-ai/core"
 
-export const usage = { calls: 0, failures: 0, inputTokens: 0, outputTokens: 0 }
+export const usage = { calls: 0, failures: 0, inputTokens: 0, outputTokens: 0, budgetHit: false }
 
 class Semaphore {
 	private queue: (() => void)[] = []
@@ -27,10 +27,15 @@ class Semaphore {
 
 export class ResilientRunner implements InferenceRunner {
 	private sem: Semaphore
-	constructor(private inner: InferenceRunner, maxConcurrent = 3, private retries = 4) {
+	constructor(private inner: InferenceRunner, maxConcurrent = 3, private maxCalls = Infinity, private retries = 4) {
 		this.sem = new Semaphore(maxConcurrent)
 	}
 	async run(input: InferenceInput): Promise<InferenceOutput> {
+		if (usage.calls >= this.maxCalls) {
+			usage.failures++
+			usage.budgetHit = true
+			return { items: [ModelMessageItem.rehydrate({ text: `[inference failed: model-call budget of ${this.maxCalls} reached]` })], tokenUsage: undefined, rowResponse: null }
+		}
 		await this.sem.acquire()
 		try {
 			let lastErr: unknown

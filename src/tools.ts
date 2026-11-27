@@ -8,6 +8,9 @@ import { state, sendEvent } from "./state.js"
 import { fmt } from "./ledger.js"
 import { FACT_TOKEN } from "./facts.js"
 import { normalizeRef, type Proposal, type ProposalPayload } from "./verifier.js"
+import { ACCOUNTS, POSTING_RULES, closeProof, postingFacts, unposted } from "./books.js"
+import { CONTACTS } from "./contacts.js"
+import { memoChecks } from "./report.js"
 
 let seq = 0
 function tool(name: string, description: string, properties: Record<string, any>, required: string[], invoke: (args: any) => unknown): Tool {
@@ -50,7 +53,7 @@ const ccyOf = (stream: string) => state().ledger.contract(stream).currency
 const flagExceptions = (me: Me) =>
 	tool(
 		"flag_exceptions",
-		"Raise problems for the close. kind is one of: missing_from_payout (ref=order id), duplicate_refund (ref=order id), fee_overcharge (ref=order id), unknown_line (ref=line id), deposit_missing (ref=payout id), fx_spread (ref=payout id), lost_dispute_unbooked (ref=order id), dispute_open (ref=order id), false_claim (ref=message id). The note must be words only: no amounts. The Verifier re-checks each one against the source rows and returns the impact as fact ids.",
+		"Raise problems for the close. kind is one of: missing_from_payout (ref=order id), amount_mismatch (ref=order id), duplicate_refund (ref=order id), refund_not_processed (ref=order id), fee_overcharge (ref=order id), unknown_line (ref=line id), deposit_missing (ref=payout id), bank_fee_short (ref=payout id), fx_spread (ref=payout id), lost_dispute_unbooked (ref=order id), dispute_open (ref=order id), false_claim (ref=message id). The note must be words only: no amounts. The Verifier re-checks each one against the source rows and returns the impact as fact ids.",
 		{ exceptions: { type: "array", items: { type: "object", properties: { kind: { type: "string" }, ref: { type: "string" }, note: { type: "string" } }, required: ["kind", "ref", "note"] } } },
 		["exceptions"],
 		({ exceptions }) => exceptions.map((e: any) => propose(me, { kind: "exception", exception_kind: e.kind, ref: e.ref, note: e.note ?? "" })).flat(),
@@ -202,4 +205,86 @@ export function inboxTools(me: Me): Tool[] {
 // ---------- controller ----------
 export function controllerTools(getPack: () => unknown): Tool[] {
 	return [tool("get_close_pack", "Everything the team verified, with every figure as a fact id. The only source you may cite.", {}, [], getPack)]
+}
+
+// ---------- bookkeeper ----------
+export function bookkeeperTools(me: Me): Tool[] {
+	const s = () => state()
+	return [
+		tool("get_chart_of_accounts", "The chart of accounts and the posting rules (which role of figure may go to which account).", {}, [], () => ({ accounts: ACCOUNTS, posting_rules: POSTING_RULES })),
+		tool(
+			"get_posting_facts",
+			"Every postable figure as a fact id with its role, grouped by the entry it belongs to (sales per stream, settlement per payout, conversion per EUR payout, one entry per exception that needs one), plus the entry refs still to post.",
+			{},
+			[],
+			() => ({ ...postingFacts(s()), still_to_post: unposted(s()) }),
+		),
+		tool(
+			"post_journal",
+			"Post one balanced journal entry. ref must be one of still_to_post (e.g. sales:paystream-usd, settle:PO-..., convert:PO-..., exc:EX-03). Each line is an account, a side and a fact id; amounts come from the facts. Debits must equal credits, in one currency.",
+			{
+				ref: { type: "string" },
+				memo: { type: "string" },
+				lines: { type: "array", items: { type: "object", properties: { account: { type: "string" }, side: { type: "string", enum: ["debit", "credit"] }, fact: { type: "string" } }, required: ["account", "side", "fact"] } },
+			},
+			["ref", "memo", "lines"],
+			(args) => propose(me, { kind: "journal", ref: args.ref, memo: args.memo, lines: args.lines }),
+		),
+		tool("get_close_proof", "Trial balance per currency and the clearing proof: processor clearing must net to zero once every sale is matched to a payout or an explained exception.", {}, [], () => {
+			const p = closeProof(s())
+			return { balanced: p.balanced, fully_explained: p.fullyExplained, clearing: p.clearing.map((c) => ({ ccy: c.ccy, explained: c.explained, balance: explainFacts(`{{${c.fact}}}`) })), still_to_post: unposted(s()) }
+		}),
+	]
+}
+
+// ---------- chaser ----------
+export function chaserTools(me: Me): Tool[] {
+	return [
+		tool("get_exception", "One verified exception: what happened, its impact as fact ids, related source rows, and who can be contacted.", { exception_id: { type: "string" } }, ["exception_id"], ({ exception_id }) => {
+			const s = state()
+			const L = s.ledger
+			const e = s.acceptedExceptions().find((x) => x.id === exception_id)
+			if (!e) return { error: `no accepted exception ${exception_id}` }
+			const order = L.order(e.ref)
+			const payout = L.payout(e.ref) ?? (order ? L.payouts.find((p) => p.stream === order.stream) : undefined)
+			const customer = order ? `${order.customer.split(" ")[0].toLowerCase()}@mail.example` : undefined
+			return {
+				exception: { id: e.id, kind: e.kind, ref: e.ref, note: e.note, verifier: explainFacts(e.reason), impact: e.factIds.map((id) => s.facts.brief(s.facts.get(id)!)) },
+				context: { order: order ? { order_id: order.order_id, created_at: order.created_at, store_status: order.store_status, processor: payout?.processor } : undefined, payout: L.payout(e.ref) ? { payout_id: e.ref, processor: L.payout(e.ref)!.processor, payout_date: L.payout(e.ref)!.payout_date } : undefined, message: L.inbox.find((m) => m.message_id === e.ref) },
+				contacts: [...CONTACTS, ...(customer ? [{ address: customer, who: `the customer on ${order!.order_id}`, handles: "their own order and refund" }] : [])],
+				already_drafted: s.drafts.filter((d) => d.status === "accepted" && d.exceptionId === e.id).map((d) => d.to),
+			}
+		}),
+		tool(
+			"draft_message",
+			"Draft one email about an exception for a human to review and send (nothing is sent). Cite amounts only as {{F-xxx}}; include the exception's impact fact.",
+			{ exception_id: { type: "string" }, to: { type: "string" }, subject: { type: "string" }, body: { type: "string" } },
+			["exception_id", "to", "subject", "body"],
+			(args) => propose(me, { kind: "draft", exception_id: args.exception_id, to: args.to, subject: args.subject, body: args.body }),
+		),
+	]
+}
+
+// ---------- reviewer ----------
+export function reviewerTools(me: Me, getPack: () => unknown): Tool[] {
+	return [
+		tool("get_close_pack", "Everything the team verified, with every figure as a fact id.", {}, [], getPack),
+		tool("get_memo_draft", "The Controller's current memo draft, with fact values shown, and the automatic checks code already ran on it.", {}, [], () => {
+			const s = state()
+			return { memo: explainFacts(s.report ?? ""), automatic_checks: memoChecks(s) }
+		}),
+		tool(
+			"submit_review",
+			"Approve the memo, or ask for a revision with specific issues (words only, cite facts as {{F-xxx}}).",
+			{ verdict: { type: "string", enum: ["approve", "revise"] }, issues: { type: "array", items: { type: "string" } } },
+			["verdict", "issues"],
+			({ verdict, issues }) => {
+				const s = state()
+				const auto = memoChecks(s)
+				if (s.reviews.length >= s.reviewRequests) return { recorded: false, note: "a review for this draft is already recorded" }
+				s.reviews.push({ round: s.reviewRequests, verdict, issues: issues ?? [], automatic: auto, by: s.nameOf(me.id) })
+				return { recorded: true, note: auto.length && verdict === "approve" ? "automatic checks still fail, so the memo will be sent back anyway" : undefined }
+			},
+		),
+	]
 }

@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { type CloseState } from "./state.js"
 import { findUnsourcedNumbers } from "./facts.js"
+import { closeProof } from "./books.js"
 
 type Truth = {
 	exceptions: { kind: string; ref: string }[]
@@ -32,7 +33,8 @@ export function evaluate(s: CloseState) {
 	}
 	const claimsCorrect = t.claims.filter((c) => s.claims.get(c.message_id)?.verdict === c.verdict).length
 
-	const prose = [s.report ?? "", ...accepted.map((e) => e.note)].join("\n")
+	const prose = [s.report ?? "", ...accepted.map((e) => e.note), ...s.drafts.filter((d) => d.status === "accepted").map((d) => `${d.subject}\n${d.body}`)].join("\n")
+	const proof = closeProof(s)
 	return {
 		line_links_correct: `${lineCorrect}/${lineTotal}`,
 		deposit_links_correct: `${depCorrect}/${depTotal}`,
@@ -42,6 +44,11 @@ export function evaluate(s: CloseState) {
 		missed_exceptions: [...truthEx].filter((k) => !accepted.some((e) => key(e.kind, e.ref) === k)),
 		claims_correct: `${claimsCorrect}/${t.claims.length}`,
 		unsourced_numbers_in_output: findUnsourcedNumbers(prose),
+		journal_entries_by_agent: `${s.journal.filter((j) => j.status === "accepted" && !j.by.includes("safety net")).length}/${s.journal.filter((j) => j.status === "accepted").length}`,
+		books_balanced: proof.balanced,
+		every_cent_explained: proof.fullyExplained,
+		outreach_drafted: `${new Set(s.drafts.filter((d) => d.status === "accepted").map((d) => d.exceptionId)).size}/${s.chaser.queued.size}`,
+		memo_review: s.reviews.map((r) => r.verdict).join(" → ") || "none",
 		proposals_rejected_by_verifier: s.rejected.length,
 		number_gate_sendbacks: s.gateLog.filter((g) => g.gate === "number-gate").length,
 	}

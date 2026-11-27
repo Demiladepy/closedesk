@@ -9,6 +9,8 @@ export type DepositLink = Verdict & { payoutId: string; depositIds: string[]; by
 export type ExceptionRec = Verdict & { id: string; kind: string; ref: string; note: string; raisedBy: string }
 export type ClaimRec = Verdict & { messageId: string; ref: string; verdict: string; by: string }
 export type Adjustment = { id: string; orderId: string; kind: string; factId: string; requestedBy: string; decision: "auto_approved" | "approved" | "pending_human" | "rejected"; decidedBy: string; reason: string }
+export type Draft = Verdict & { id: string; exceptionId: string; to: string; subject: string; body: string; by: string }
+export type Review = { round: number; verdict: "approve" | "revise"; issues: string[]; automatic: string[]; by: string }
 export type Warning = { kind: string; ref: string; detail: string; factIds: string[] }
 
 export const EXCEPTION_KINDS = [
@@ -21,6 +23,9 @@ export const EXCEPTION_KINDS = [
 	"lost_dispute_unbooked",
 	"dispute_open",
 	"false_claim",
+	"amount_mismatch",
+	"refund_not_processed",
+	"bank_fee_short",
 ] as const
 
 /** Everything the team shares. Agents read it through tools; only the Verifier marks things accepted. */
@@ -39,6 +44,13 @@ export class CloseState extends RuntimeState {
 	assignment = new Map<string, string>() // agent id → stream id (matchers)
 	names = new Map<string, string>() // agent id → display name
 	report?: string
+	postingRoles = new Map<string, string>() // fact id → posting role (see books.ts)
+	journal: import("./books.js").JournalEntry[] = []
+	drafts: Draft[] = []
+	reviews: Review[] = []
+	reviewRequests = 0 // memo drafts sent to the Reviewer
+	chaser = { queued: new Set<string>(), running: 0 }
+	phase: "reconcile" | "post" | "report" | "review" | "done" = "reconcile"
 	verdicts = new Map<string, { results: (Verdict & { item: string })[] }>() // by proposal id
 
 	acceptedExceptions = () => this.exceptions.filter((e) => e.status === "accepted")

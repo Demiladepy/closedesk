@@ -10,6 +10,8 @@ import { createHuman, SemanticEvent, SituationSpecification, type SituationConte
 import { CloseState, EXCEPTION_KINDS, state, sendEvent, type Verdict } from "./state.js"
 import { findUnsourcedNumbers, type Fact } from "./facts.js"
 import { fmt, type Line, type Payout } from "./ledger.js"
+import { checkEntry, unposted, type JournalLine } from "./books.js"
+import { CONTACTS } from "./contacts.js"
 
 export const FX_TOLERANCE_PCT = 0.5
 
@@ -18,6 +20,8 @@ export type Proposal =
 	| { kind: "deposit_link"; payout_id: string; deposit_ids: string[] }
 	| { kind: "exception"; exception_kind: string; ref: string; note: string }
 	| { kind: "claim"; message_id: string; ref: string; verdict: string; note?: string }
+	| { kind: "journal"; ref: string; memo: string; lines: JournalLine[] }
+	| { kind: "draft"; exception_id: string; to: string; subject: string; body: string }
 
 export type ProposalPayload = { proposalId: string; agentId: string; proposal: Proposal }
 export type VerdictPayload = { proposalId: string; agentId: string; results: (Verdict & { item: string })[] }
@@ -52,6 +56,16 @@ export function fxFacts(s: CloseState, p: Payout, depositIds: string[]) {
 	}
 }
 
+export const BANK_FEE_TOLERANCE_MINOR = 5000 // deposits up to 50.00 short are linked and flagged, not rejected
+
+function amountMismatchFact(s: CloseState, orderId: string, line: Line): Fact {
+	const o = s.ledger.order(orderId)!
+	return s.facts.add(`mismatch:${orderId}`, { label: `Order ${orderId} total minus amount captured`, value: o.total - line.gross, unit: o.currency, sources: [o.src, line.src], derivation: "order total − charge gross" })
+}
+function bankFeeFact(s: CloseState, p: Payout, srcs: string[], short: number): Fact {
+	return s.facts.add(`bank-short:${p.payout_id}`, { label: `Deposit shortfall on ${p.payout_id}`, value: short, unit: p.currency, sources: [p.src, ...srcs], derivation: "payout net − deposit received" })
+}
+
 // ---------- individual checks ----------
 function checkLineLink(s: CloseState, agentId: string, lineId: string, orderId: string | null): Verdict {
 	const L = s.ledger
@@ -72,8 +86,14 @@ function checkLineLink(s: CloseState, agentId: string, lineId: string, orderId: 
 	const linkedLines = [...s.lineLinks.values()].filter((x) => x.orderId === orderId).map((x) => L.line(x.lineId)!)
 	switch (line.type) {
 		case "charge": {
-			if (line.gross !== order.total) return no(`charge gross ${fmt(line.gross, order.currency)} does not equal order total ${fmt(order.total, order.currency)}`)
 			if (linkedLines.some((l) => l.type === "charge")) return no(`order ${orderId} already has a charge line linked`)
+			if (line.gross !== order.total) {
+				// The reference names this order but the processor captured a different amount: link it, flag it.
+				if (normalizeRef(line.order_ref) !== orderId) return no(`charge gross ${fmt(line.gross, order.currency)} does not equal order total ${fmt(order.total, order.currency)}`)
+				const f = amountMismatchFact(s, orderId, line)
+				s.warnings.push({ kind: "amount_mismatch", ref: orderId, detail: `line ${lineId} captured a different amount than the order total`, factIds: [f.id] })
+				return ok(`linked; WARNING captured amount differs from order total by {{${f.id}}}`, [f.id])
+			}
 			const expected = L.contractFee(payout.stream, line.gross)
 			if (line.fee !== expected) {
 				const f = s.facts.add(`fee-over:${lineId}`, { label: `Fee above contract on ${orderId}`, value: line.fee - expected, unit: payout.currency, sources: [line.src, L.contract(payout.stream).src], derivation: "charged fee − (gross × contract % + fixed)" })
@@ -127,6 +147,12 @@ function checkDepositLink(s: CloseState, payoutId: string, depositIds: string[])
 	if (deps[0].currency === p.currency) {
 		const sum = deps.reduce((a, d) => a + d.amount, 0)
 		const got = s.facts.add(`dep-sum:${payoutId}`, { label: `Deposits received for ${payoutId}`, value: sum, unit: p.currency, sources: deps.map((d) => d.src), derivation: "sum of linked deposits" })
+		const short = p.net - sum
+		if (short > 0 && short <= BANK_FEE_TOLERANCE_MINOR && deps.length === 1) {
+			const f = bankFeeFact(s, p, deps.map((d) => d.src), short)
+			s.warnings.push({ kind: "bank_fee_short", ref: payoutId, detail: "deposit is short of the payout by a small amount (bank fee?)", factIds: [f.id] })
+			return ok(`linked; WARNING deposit is {{${f.id}}} short of payout net {{${net.id}}}`, [net.id, got.id, f.id])
+		}
 		if (sum !== p.net) return no(`deposits total {{${got.id}}} but payout net is {{${net.id}}}`, [got.id, net.id])
 		return ok(`deposits total equals payout net {{${net.id}}}`, [net.id, got.id])
 	}
@@ -207,6 +233,32 @@ export function checkException(s: CloseState, kind: string, ref: string, note: s
 			const f = s.facts.add(`dispute:${d.dispute_id}`, { label: `${d.dispute_id} amount${kind === "lost_dispute_unbooked" ? " plus fee" : " withheld"}`, value: d.amount + (kind === "lost_dispute_unbooked" ? d.fee : 0), unit: d.currency, sources: [d.src, o.src], derivation: kind === "lost_dispute_unbooked" ? "dispute amount + dispute fee" : "dispute amount" })
 			return ok(`confirmed from ${d.dispute_id}`, [f.id])
 		}
+		case "amount_mismatch": {
+			const o = L.order(ref)
+			const charge = linesFor(ref).find((l) => l.type === "charge")
+			if (!o || !charge) return no(`no charge line for ${ref}`)
+			if (charge.gross === o.total) return no(`charge on ${charge.line_id} equals the order total`)
+			return ok("confirmed: captured amount differs from order total", [amountMismatchFact(s, ref, charge).id])
+		}
+		case "refund_not_processed": {
+			const issued = L.refunds.filter((r) => r.order_id === ref)
+			const debits = linesFor(ref).filter((l) => l.type === "refund")
+			if (!issued.length) return no(`refunds.csv has no refund for ${ref}`)
+			if (debits.length >= issued.length) return no(`every refund for ${ref} appears in a payout (${debits.map((l) => l.line_id).join(", ")})`)
+			const unpaid = issued.slice(debits.length)
+			const f = s.facts.add(`refund-unpaid:${ref}`, { label: `Refund owed to customer on ${ref}, never sent by processor`, value: unpaid.reduce((a, r) => a + r.amount, 0), unit: issued[0].currency, sources: issued.map((r) => r.src), derivation: "refunds in refunds.csv with no matching refund debit in any payout" })
+			return ok("confirmed: store refund never debited by the processor, so the customer was not paid", [f.id])
+		}
+		case "bank_fee_short": {
+			const p = L.payout(ref)
+			const d = s.depositLinks.get(ref)
+			if (!p || !d?.depositIds.length) return no(`link ${ref} to its deposit first`)
+			const deps = d.depositIds.map((id) => L.deposit(id)!)
+			if (deps[0].currency !== p.currency) return no("converted payout: use fx_spread")
+			const short = p.net - deps.reduce((a, x) => a + x.amount, 0)
+			if (short <= 0) return no(`deposit is not short of the payout`)
+			return ok("confirmed: deposit short of payout net", [bankFeeFact(s, p, deps.map((x) => x.src), short).id])
+		}
 		case "false_claim": {
 			const c = s.claims.get(ref)
 			if (!c || c.status !== "accepted" || c.verdict !== "contradicted") return no(`assess ${ref} as contradicted with assess_claim first`)
@@ -237,8 +289,8 @@ function checkClaim(s: CloseState, messageId: string, ref: string, verdict: stri
 		matches = claimed.includes(p.net)
 	} else if (refund) {
 		actual = s.facts.add(`refund:${refund.refund_id}`, { label: `Refund ${refund.refund_id} for ${ref}`, value: refund.amount, unit: refund.currency, sources: [refund.src], derivation: "refunds.csv amount" })
-		const paidOut = L.lines.some((l) => l.type === "refund" && normalizeRef(l.order_ref) === ref)
-		matches = claimed.includes(refund.amount) && paidOut
+		// A refund claim is about what the customer is owed; whether it was paid out is reported alongside.
+		matches = L.refunds.some((r) => r.order_id === ref && claimed.includes(r.amount))
 	} else if (contract) {
 		const pct = s.facts.add(`contract-pct:${contract.stream}`, { label: `${contract.processor} ${contract.currency} contract rate`, value: contract.pct_bps / 100, unit: "pct", sources: [contract.src], derivation: "fee_contracts.csv pct_bps ÷ 100" })
 		actual = pct
@@ -253,6 +305,21 @@ function checkClaim(s: CloseState, messageId: string, ref: string, verdict: stri
 	const truth = matches ? "supported" : claimed.length || contract ? "contradicted" : "unverifiable"
 	if (verdict !== truth) return no(`ledger says ${truth}: source value {{${actual.id}}}`, ids)
 	return ok(`${verdict}: ledger value {{${actual.id}}}`, ids)
+}
+
+/** Outreach drafts: right counterparty type, no typed figures, cites the exception's own facts. */
+function checkDraft(s: CloseState, exceptionId: string, to: string, subject: string, body: string): Verdict {
+	const e = s.acceptedExceptions().find((x) => x.id === exceptionId)
+	if (!e) return no(`no accepted exception ${exceptionId}`)
+	if (!CONTACTS.some((c) => c.address === to) && !/^[a-z]+@mail\.example$/.test(to)) return no(`unknown recipient ${to}; use an address from get_exception`)
+	const raw = findUnsourcedNumbers(`${subject}\n${body}`)
+	if (raw.length) return no(`draft contains figures not taken from facts (${raw.join(", ")}); cite them as {{F-xxx}}`)
+	const cited = [...body.matchAll(/\{\{\s*(F-\d{3,})\s*\}\}/g)].map((m) => m[1])
+	const unknown = cited.filter((id) => !s.facts.get(id))
+	if (unknown.length) return no(`unknown facts cited: ${unknown.join(", ")}`)
+	if (e.factIds.length && !cited.some((id) => e.factIds.includes(id))) return no(`cite the exception's impact (${e.factIds.map((f) => `{{${f}}}`).join(", ")}) so the recipient sees the amount at stake`)
+	if (s.drafts.some((d) => d.status === "accepted" && d.exceptionId === exceptionId && d.to === to)) return no(`a draft to ${to} for ${exceptionId} already exists`)
+	return ok("draft accepted", cited)
 }
 
 // ---------- the participant ----------
@@ -289,6 +356,17 @@ export function verify(s: CloseState, payload: ProposalPayload): VerdictPayload 
 		const v = checkClaim(s, p.message_id, p.ref, p.verdict)
 		if (v.status === "accepted") s.claims.set(p.message_id, { ...v, messageId: p.message_id, ref: p.ref, verdict: p.verdict, by })
 		record(`${p.message_id}:${p.verdict}`, v)
+	} else if (p.kind === "journal") {
+		const known = unposted(s)
+		const v = !known.includes(p.ref) && !s.journal.some((j) => j.ref === p.ref && j.status === "accepted")
+			? no(`unknown entry ref ${p.ref}; use one of the refs get_posting_facts lists as still to post`)
+			: checkEntry(s, p.ref, p.lines)
+		s.journal.push({ ...v, id: `JE-${String(s.journal.length + 1).padStart(3, "0")}`, ref: p.ref, memo: p.memo ?? "", lines: p.lines ?? [], by })
+		record(`journal ${p.ref}`, v)
+	} else if (p.kind === "draft") {
+		const v = checkDraft(s, p.exception_id, p.to, p.subject ?? "", p.body ?? "")
+		s.drafts.push({ ...v, id: `DR-${String(s.drafts.length + 1).padStart(2, "0")}`, exceptionId: p.exception_id, to: p.to, subject: p.subject ?? "", body: p.body ?? "", by })
+		record(`draft ${p.exception_id}→${p.to}`, v)
 	}
 	const out = { proposalId: payload.proposalId, agentId, results }
 	s.verdicts.set(payload.proposalId, out)

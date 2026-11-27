@@ -8,6 +8,8 @@
  * Results from offline runs are NOT a measure of model quality.
  */
 import { randomUUID } from "node:crypto"
+import { state } from "./state.js"
+import { standardEntries } from "./books.js"
 import { DeveloperMessageItem, FunctionCallItem, FunctionCallOutputItem, ModelMessageItem, UserMessageItem, type InferenceInput, type InferenceOutput, type InferenceRunner, type SemanticEvent } from "@mozaik-ai/core"
 
 type Step = { name: string; args: any; out: any }
@@ -41,13 +43,46 @@ function history(input: InferenceInput) {
 	return { all, round, lastUserText, last: (name: string) => [...all].reverse().find((s) => s.name === name) }
 }
 
+/** Who the stand-in writes to for each kind of exception. */
+const RECIPIENT: Record<string, (e: any, ctx: any) => string> = {
+	missing_from_payout: (_, c) => (c.order?.processor === "WalletPay" ? "ops@walletpay.example" : "support@paystream.example"),
+	amount_mismatch: (_, c) => (c.order?.processor === "WalletPay" ? "ops@walletpay.example" : "support@paystream.example"),
+	duplicate_refund: (_, c) => (c.order?.processor === "WalletPay" ? "ops@walletpay.example" : "support@paystream.example"),
+	fee_overcharge: (_, c) => (c.order?.processor === "WalletPay" ? "ops@walletpay.example" : "support@paystream.example"),
+	unknown_line: (e) => (e.ref ? "support@paystream.example" : "support@paystream.example"),
+	refund_not_processed: (_, c) => (c.order?.processor === "WalletPay" ? "ops@walletpay.example" : "support@paystream.example"),
+	deposit_missing: () => "payments@northbank.example",
+	bank_fee_short: () => "payments@northbank.example",
+	fx_spread: () => "payments@northbank.example",
+	lost_dispute_unbooked: () => "team@northwind.example",
+	false_claim: (_, c) => c.message?.from ?? "support@paystream.example",
+}
+const ASK: Record<string, string> = {
+	missing_from_payout: "Please confirm whether this charge was settled and, if not, include it in the next payout.",
+	amount_mismatch: "Please explain why less than the order total was captured and settle the difference.",
+	duplicate_refund: "The refund was debited twice. Please reverse the second debit.",
+	fee_overcharge: "The fee is above our contracted rate. Please credit the difference.",
+	unknown_line: "We have no order with this reference. Please tell us which merchant account it belongs to.",
+	refund_not_processed: "We issued this refund but no refund debit appears in any payout. Please confirm whether it reached the customer.",
+	deposit_missing: "The processor reports this payout as sent but nothing has been credited. Please trace it.",
+	bank_fee_short: "The deposit arrived short of the payout. Please confirm the charge and whether it is per our fee schedule.",
+	fx_spread: "This conversion was well below the reference rate. Please explain the rate applied.",
+	lost_dispute_unbooked: "This chargeback was lost; please mark the order as charged back and stop fulfilment if pending.",
+	false_claim: "Our ledger shows a different figure for this payout. Please recheck your records before we treat this as settled.",
+}
+
 export class OfflineModel implements InferenceRunner {
+	private reviewed = false
 	async run(input: InferenceInput): Promise<InferenceOutput> {
 		await new Promise((r) => setTimeout(r, 40 + Math.random() * 120)) // let parallel loops interleave
 		const dev = input.context.getItems().find((i) => i instanceof DeveloperMessageItem) as DeveloperMessageItem | undefined
 		const role = dev?.content.text.match(/^ROLE: (\w+)/)?.[1]
 		const h = history(input)
-		if (h.lastUserText.startsWith("NUMBER GATE")) return this.controllerMemo(h, true)
+		if (h.lastUserText.startsWith("NUMBER GATE")) return this.controllerMemo(h, { typed: false, complete: this.reviewed })
+		if (h.lastUserText.startsWith("REVIEW:")) {
+			this.reviewed = true
+			return h.round.some((x) => x.name === "get_close_pack") ? this.controllerMemo(h, { typed: false, complete: true }) : call("get_close_pack")
+		}
 		switch (role) {
 			case "matcher":
 				return this.matcher(h)
@@ -56,7 +91,13 @@ export class OfflineModel implements InferenceRunner {
 			case "inbox":
 				return this.inbox(h)
 			case "controller":
-				return h.round.some((s) => s.name === "get_close_pack") ? this.controllerMemo(h, false) : call("get_close_pack")
+				return h.round.some((s) => s.name === "get_close_pack") ? this.controllerMemo(h, { typed: true, complete: false }) : call("get_close_pack")
+			case "chaser":
+				return this.chaser(h)
+			case "bookkeeper":
+				return this.bookkeeper(h)
+			case "reviewer":
+				return this.reviewer(h)
 		}
 		return say("Unknown role.")
 	}
@@ -100,7 +141,10 @@ export class OfflineModel implements InferenceRunner {
 			const pid = o.payouts_without_deposit_decision[0]
 			if (pid) {
 				const p = payouts.find((x) => x.payout_id === pid)
-				const sameCcy = deps.find((d) => !taken.has(d.deposit_id) && d.amount === p.net)
+				const minor = (x: string) => Math.round(Number(x.replace(/[^0-9.-]/g, "")) * 100)
+				const free = deps.filter((d) => !taken.has(d.deposit_id))
+				// exact amount first; otherwise a single deposit up to 50.00 short whose memo names the processor (bank fee)
+				const sameCcy = free.find((d) => d.amount === p.net) ?? free.find((d) => minor(p.net) - minor(d.amount) > 0 && minor(p.net) - minor(d.amount) <= 5000 && d.memo.toUpperCase().includes(pid.split("-")[1]))
 				const converted = deps.find((d) => !taken.has(d.deposit_id) && /^FX /.test(d.memo) && d.booked_on === p.payout_date)
 				const hit = p.net.startsWith("€") ? converted : sameCcy
 				return call("link_deposits", { payout_id: pid, deposit_ids: hit ? [hit.deposit_id] : [] })
@@ -137,6 +181,7 @@ export class OfflineModel implements InferenceRunner {
 				...disputes.filter((d) => d.status === "lost" && d.store_status === "paid").map((d) => ({ kind: "lost_dispute_unbooked", ref: d.order_id, note: `Chargeback ${d.dispute_id} lost; sale still booked as paid` })),
 				...disputes.filter((d) => d.status === "open").map((d) => ({ kind: "dispute_open", ref: d.order_id, note: `Chargeback ${d.dispute_id} open; funds withheld` })),
 				...Object.keys(debited).filter((id) => debited[id] > (issued[id] ?? 0)).map((ref) => ({ kind: "duplicate_refund", ref, note: "More refund debits than refunds issued" })),
+				...Object.keys(issued).filter((id) => (debited[id] ?? 0) < issued[id]).map((ref) => ({ kind: "refund_not_processed", ref, note: "Store issued a refund no processor ever debited" })),
 			]
 			return call("flag_exceptions", { exceptions: ex })
 		}
@@ -176,20 +221,70 @@ export class OfflineModel implements InferenceRunner {
 		return say("Checked every email against the ledger. Contradicted claims are raised as exceptions and kept out of the books.")
 	}
 
-	private controllerMemo(h: ReturnType<typeof history>, afterGate: boolean): InferenceOutput {
+	private chaser(h: ReturnType<typeof history>): InferenceOutput {
+		const id = h.lastUserText.match(/EX-\d+/)?.[0]
+		if (!h.all.some((s) => s.name === "get_exception")) return call("get_exception", { exception_id: id })
+		const info = h.last("get_exception")!.out
+		if (info.error) return say(info.error)
+		const e = info.exception
+		if (!h.all.some((s) => s.name === "draft_message")) {
+			const to = RECIPIENT[e.kind]?.(e, info.context) ?? "team@northwind.example"
+			const impact = e.impact.map((f: any) => `{{${f.fact}}}`).join(" and ")
+			return call("draft_message", {
+				exception_id: e.id,
+				to,
+				subject: `Northwind Goods: ${e.kind.replace(/_/g, " ")} on ${e.ref}`,
+				body: `Hello,\n\nDuring our Black Friday close we found an issue on ${e.ref}: ${e.note.replace(/^Verifier warning not raised by an agent: /, "")}. Amount at stake: ${impact}.\n\n${ASK[e.kind] ?? "Please advise."}\n\nThank you,\nNorthwind Goods finance`,
+			})
+		}
+		return say(`Drafted the follow-up for ${e.id}.`)
+	}
+
+	private bookkeeper(h: ReturnType<typeof history>): InferenceOutput {
+		const done = (n: string) => h.round.some((s) => s.name === n)
+		if (!h.all.some((s) => s.name === "get_chart_of_accounts")) return call("get_chart_of_accounts")
+		if (!done("get_posting_facts")) return call("get_posting_facts")
+		// stand-in shortcut: the textbook entry for each ref still to post (an LLM assembles these itself)
+		const next = standardEntries(state())[0]
+		if (next) return call("post_journal", next)
+		if (!done("get_close_proof")) return call("get_close_proof")
+		const p = h.last("get_close_proof")!.out
+		return say(p.fully_explained ? "Posted every entry; processor clearing is explained in every currency." : `Posted what I could; clearing is not explained in ${p.clearing.filter((c: any) => !c.explained).map((c: any) => c.ccy).join(", ")}.`)
+	}
+
+	private reviewer(h: ReturnType<typeof history>): InferenceOutput {
+		const done = (n: string) => h.all.some((s) => s.name === n)
+		if (!done("get_memo_draft")) return call("get_memo_draft")
+		if (!done("get_close_pack")) return call("get_close_pack")
+		if (!done("submit_review")) {
+			const auto: string[] = h.last("get_memo_draft")!.out.automatic_checks
+			return call("submit_review", { verdict: auto.length ? "revise" : "approve", issues: auto })
+		}
+		return say("Review submitted.")
+	}
+
+	private controllerMemo(h: ReturnType<typeof history>, o: { typed: boolean; complete: boolean }): InferenceOutput {
 		const pack = h.last("get_close_pack")!.out
 		const c = pack.counts
-		const ex = [...pack.exceptions].sort((a: any, b: any) => (b.impact.length ? 1 : 0) - (a.impact.length ? 1 : 0))
-		const action = ex.map((e: any, i: number) => `${i + 1}. **${e.kind.replace(/_/g, " ")}** on ${e.ref}${e.impact[0] ? ` — {{${e.impact[0].fact}}}` : ""}. ${e.note}`).join("\n")
-		// First draft types one figure by hand, the way a person would; the Number Gate must catch it.
-		const typed = afterGate ? `{{${pack.streams[0].net_payouts.fact}}}` : pack.streams[0].net_payouts.shows_as
+		const b = pack.books
+		const money = (e: any) => (e.impact[0] ? 1 : 0)
+		let ex = [...pack.exceptions].sort((a: any, z: any) => money(z) - money(a))
+		// The stand-in's first draft skips the last exception and types one figure by hand,
+		// so the Number Gate and the Reviewer have something real to catch.
+		if (!o.complete) ex = ex.slice(0, -1)
+		const drafted = new Set(pack.outreach_drafted.map((d: any) => d.exception))
+		const action = ex.map((e: any, i: number) => `${i + 1}. **${e.id} ${e.kind.replace(/_/g, " ")}** on ${e.ref}${e.impact[0] ? ` — {{${e.impact[0].fact}}}` : ""}. ${e.note.replace(/^Verifier warning not raised by an agent: /, "")}.${drafted.has(e.id) ? " Draft ready for review." : ""}`).join("\n")
+		const typed = o.typed ? pack.streams[0].net_payouts.shows_as : `{{${pack.streams[0].net_payouts.fact}}}`
+		const list = (xs: any[]) => (xs.length ? xs.map((x) => `{{${x.fact}}}`).join(", ") : "nothing")
 		return say(`## Summary
-The weekend is not fully reconciled: {{${c.payouts_received.fact}}} of {{${c.payouts.fact}}} payouts are matched to bank deposits and {{${c.exceptions.fact}}} verified exceptions remain. Paystream USD paid out ${typed} net over the period.
+${b.every_cent_explained ? "Every cent between sales and the bank is explained by a posted entry" : "Not every cent is explained yet"}: {{${c.payouts_received.fact}}} of {{${c.payouts.fact}}} payouts reached the bank and {{${c.exceptions.fact}}} verified exceptions remain. Processors owe the store ${list(b.receivable_from_processors)}; customers are owed ${list(b.refunds_owed_to_customers)}; ${list(b.cash_in_transit)} is in transit. Paystream USD paid out ${typed} net over the period.
 
 ## Needs action
 ${action}
 
 ## What was verified
-Every link between payout lines, orders and deposits was re-checked by the Verifier against the source rows; {{${c.lines_linked.fact}}} of {{${c.lines_total.fact}}} payout lines are linked. Figures in this memo are fact tokens. This is not financial advice.`)
+Every link between payout lines, orders and deposits was re-checked by the Verifier against the source rows ({{${c.lines_linked.fact}}} of {{${c.lines_total.fact}}} payout lines linked). The close is posted to a double-entry ledger that ${b.trial_balance_balanced ? "balances in every currency" : "does NOT balance yet"}, and processor clearing ${b.every_cent_explained ? "nets to zero" : `is left with ${list(b.clearing_left_unexplained)}`}.
+
+This is not financial advice.`)
 	}
 }
