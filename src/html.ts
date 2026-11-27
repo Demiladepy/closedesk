@@ -31,7 +31,7 @@ const KIND: Record<string, { title: string; who: "Processor" | "Bank" | "Custome
 }
 const WHO_ORDER = ["Processor", "Bank", "Customer", "Store team", "Sender"]
 
-export function renderHtml(s: CloseState, meta: { model: string; mode: string; durationMs: number; tokens: string }, opts: { standalone: boolean }) {
+export function renderHtml(s: CloseState, meta: { model: string; mode: string; durationMs: number; tokens: string; ev?: Record<string, any> }, opts: { standalone: boolean }) {
 	// ---------- footnotes: facts numbered in order of first use ----------
 	const notes = new Map<string, number>()
 	const fact = (id: string) => s.facts.get(id)
@@ -171,7 +171,7 @@ export function renderHtml(s: CloseState, meta: { model: string; mode: string; d
 		.join("")
 
 	const body = `
-<nav class="nav"><div class="wrap nav-in"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" class="mark-bg"/><circle cx="32" cy="32" r="17" fill="none" class="mark-fg-stroke" stroke-width="4"/><rect x="23" y="25.5" width="18" height="4" rx="2" class="mark-fg"/><rect x="23" y="34.5" width="18" height="4" rx="2" class="mark-fg"/></svg><span>CloseDesk</span></a><div class="nav-links"><a href="#problems">Problems</a><a href="#payouts">Payouts</a><a href="#books">Books</a><a href="#outreach">Follow-ups</a><a href="#team">Team</a><a href="#memo">Memo</a></div></div></nav>
+<nav class="nav"><div class="wrap nav-in"><a class="brand" href="#top"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" class="mark-bg"/><circle cx="32" cy="32" r="17" fill="none" class="mark-fg-stroke" stroke-width="4"/><rect x="23" y="25.5" width="18" height="4" rx="2" class="mark-fg"/><rect x="23" y="34.5" width="18" height="4" rx="2" class="mark-fg"/></svg><span>CloseDesk</span></a><div class="nav-links"><a href="#problems">Problems</a><a href="#payouts">Payouts</a><a href="#books">Books</a><a href="#outreach">Follow-ups</a><a href="#team">Team</a>${meta.ev ? '<a href="#score">Score</a>' : ""}<a href="#memo">Memo</a></div></div></nav>
 <main id="top">
 <section class="hero"><div class="wrap">
 <p class="eyebrow">Northwind Goods · Black Friday close · 27–30 November 2026</p>
@@ -218,6 +218,7 @@ ${drafts.length ? `<section id="outreach" class="band"><div class="wrap">
 </div>
 </div></section>
 
+${meta.ev ? scoreSection(meta.ev, meta.mode) : ""}
 <section id="memo" class="band"><div class="wrap narrow">
 <h2>The controller's memo.</h2>
 <div class="memo">${memo}</div>
@@ -242,8 +243,8 @@ openFor(location.hash)
   --bg: #ffffff; --band: #f5f5f7; --fg: #1d1d1f; --muted: #6e6e73; --hair: #d2d2d7; --link: #0066cc;
   --ok: #1d7d35; --ok-bg: #e8f5eb; --warn: #9a4a00; --warn-bg: #fdf0e1; --bad: #c8102e; --bad-bg: #fdeaec;
   --bar: #1d1d1f; --nav: rgba(251,251,253,.8);
-  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
-  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --display: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --text: "Varela Round", "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
@@ -257,7 +258,10 @@ openFor(location.hash)
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: 56px }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.47 var(--text); letter-spacing: -0.016em; -webkit-font-smoothing: antialiased }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--text); letter-spacing: 0; -webkit-font-smoothing: antialiased }
+/* Varela Round has a single weight: anything bold, numeric or label-like is set in Montserrat */
+strong, b, th, summary, .p-title, .p-impact, .stat-label, .tag, .group-title, .fig, .num, .fn-val, .eyebrow, .disclaimer, .k, .tile-eyebrow, .acct, .nav-links a, .meta, .stat-note, .tile-note, .sub, .p-ref, .count, .summary-note { font-family: var(--display) }
+.p-ref, .sub, .stat-note, .tile-note, .meta { font-weight: 500 }
 .fig, .num, .stat-big, .tile-big, .fn-val { font-variant-numeric: tabular-nums }
 a { color: var(--link); text-decoration: none } a:hover { text-decoration: underline }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px }
@@ -277,15 +281,15 @@ section { padding-block: 88px }
 .band { background: var(--band) }
 .hero { padding-block: 104px 72px; text-align: center }
 .eyebrow { margin: 0 0 14px; font-size: 17px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em }
-h1 { margin: 0 auto; max-width: 15ch; font: 600 clamp(40px, 7vw, 80px)/1.05 var(--display); letter-spacing: -0.035em; text-wrap: balance }
+h1 { margin: 0 auto; max-width: 15ch; font: 700 clamp(38px, 6.6vw, 76px)/1.06 var(--display); letter-spacing: -0.03em; text-wrap: balance }
 .lede { margin: 26px auto 0; max-width: 34em; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.38; color: var(--muted); letter-spacing: -0.015em; text-wrap: balance }
 .lede .fig { color: var(--fg); font-weight: 600 }
 .meta { margin: 28px 0 0; font-size: 14px; color: var(--muted) }
-h2 { margin: 0 0 12px; font: 600 clamp(32px, 4.6vw, 48px)/1.08 var(--display); letter-spacing: -0.03em; text-wrap: balance; max-width: 18ch }
+h2 { margin: 0 0 14px; font: 700 clamp(30px, 4.4vw, 46px)/1.1 var(--display); letter-spacing: -0.025em; text-wrap: balance; max-width: 18ch }
 .section-lede { margin: 0 0 44px; max-width: 38em; font-size: 19px; color: var(--muted); line-height: 1.42 }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px }
 .stat { display: flex; flex-direction: column; gap: 6px }
-.stat-big { font: 600 clamp(36px, 5vw, 56px)/1 var(--display); letter-spacing: -0.035em }
+.stat-big { font: 700 clamp(34px, 4.6vw, 52px)/1 var(--display); letter-spacing: -0.03em }
 .stat-big .of { color: var(--muted); font-weight: 500 }
 .stat-label { font-size: 17px; font-weight: 600 }
 .stat-note { font-size: 14px; color: var(--muted) }
@@ -366,9 +370,34 @@ details > .scroll { padding-bottom: 24px }
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23f5f5f7' stroke-width='4'/%3E%3Crect x='23' y='25.5' width='18' height='4' rx='2' fill='%23f5f5f7'/%3E%3Crect x='23' y='34.5' width='18' height='4' rx='2' fill='%23f5f5f7'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Varela+Round&display=swap">
 <style>${style}</style>`
 	return opts.standalone
 		? `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${head}\n</head>\n<body>${body}\n</body>\n</html>\n`
 		: `${head}\n${body}\n`
+}
+
+/** Results against the generator's answer key (ground_truth.json), which no agent reads. */
+function scoreSection(ev: Record<string, any>, mode: string) {
+	const pct = (r: string) => {
+		const [a, b] = String(r).split("/").map(Number)
+		return b ? Math.round((100 * a) / b) : 0
+	}
+	const row = (label: string, value: string, good: boolean, note = "") => `<tr><td>${label}${note ? `<div class="sub">${note}</div>` : ""}</td><td class="num">${esc(value)}</td><td>${good ? '<span class="tag tag-ok">pass</span>' : '<span class="tag tag-warn">review</span>'}</td></tr>`
+	const rows = [
+		row("Planted problems found by agents", ev.exceptions_found_by_agents, pct(ev.exceptions_found_by_agents) >= 90, "before the code safety net"),
+		row("Planted problems found in total", ev.exceptions_found_total, pct(ev.exceptions_found_total) >= 95),
+		row("False alarms", String(ev.false_exceptions.length), ev.false_exceptions.length === 0),
+		row("Payout lines tied to the right order", ev.line_links_correct, pct(ev.line_links_correct) >= 98),
+		row("Payouts tied to the right deposits", ev.deposit_links_correct, pct(ev.deposit_links_correct) >= 90),
+		row("Emails judged correctly", ev.claims_correct, pct(ev.claims_correct) === 100),
+		row("Journal entries posted by the agent", ev.journal_entries_by_agent, pct(ev.journal_entries_by_agent) >= 90, "the rest by the safety net"),
+		row("Books balanced, every cent explained", ev.books_balanced && ev.every_cent_explained ? "yes" : "no", ev.books_balanced && ev.every_cent_explained),
+		row("Figures without a source", String(ev.unsourced_numbers_in_output.length), ev.unsourced_numbers_in_output.length === 0),
+	].join("")
+	return `<section id="score"><div class="wrap">
+<h2>Scored against the answer key.</h2>
+<p class="section-lede">The dataset is generated with planted problems and a sealed answer key that no agent reads. This run, by ${esc(mode === "live" ? "a live model" : "the offline stand-in")}, compared with it.</p>
+<div class="scroll"><table class="spec"><tbody>${rows}</tbody></table></div>
+</div></section>`
 }

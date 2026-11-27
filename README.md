@@ -8,6 +8,25 @@
 
 <sub>The report each run produces (`out/close-report.html`). Live sample: see [Deploy](#deploy). Every superscript is a footnote to the fact and source rows behind that figure.</sub>
 
+[![ci](https://github.com/Demiladepy/closedesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Demiladepy/closedesk/actions/workflows/ci.yml)
+
+### For judges: 60 seconds
+
+```bash
+npm install
+npm start -- --offline     # whole team, no key, ~8 s → open out/close-report.html
+npm start                  # same with Claude (ANTHROPIC_API_KEY in .env)
+```
+
+| Criterion | Where to look |
+|---|---|
+| **Useful** (30) | A small cross-border store's Black Friday payouts don't match sales. CloseDesk finds why (14 kinds of problem), books it in a double-entry ledger, **proves every cent is explained** (processor clearing nets to zero), and drafts the follow-up to the processor, bank or customer. |
+| **Multi-agent on Mozaik** (30) | 8 agents + 2 code participants on one runtime, all event-driven. Five work **in parallel** from one kickoff; the Chaser reacts to each problem the moment it is confirmed; shared typed `CloseState`; **checks between them**: Verifier on every proposal, Number Gate and Approval Gate (interception), a Reviewer agent that sends the memo back. See the timeline on the report page and [`docs/patterns.md`](docs/patterns.md). |
+| **It works** (25) | Offline mode needs no key; `npm test` (23 tests, incl. a 25-seed property test); CI runs tests, an offline close and a 5-seed benchmark on every push. |
+| **Care with financial data** (15) | Agents cannot type numbers. Every figure is a fact with source rows; the page footnotes each one. A planted fake "processor support" email is caught. Synthetic data only; not-advice disclaimer on every output. |
+
+**What the agents decide vs what code checks.** Agents do the judgement: reading messy references (`#NW10023`, `Order NW-10023 (gift)`), choosing among ambiguous deposits, deciding which problem applies, assembling journal entries, choosing whom to chase and writing to them, judging the memo. Code does the arithmetic and refuses anything it cannot prove.
+
 Black Friday weekend leaves a small store with hundreds of card charges, refunds and chargebacks across several payment processors and currencies. Then the payouts arrive, net of fees, sometimes split across two deposits, sometimes short a bank fee, sometimes converted at a poor rate, and sometimes not at all, and **they don't add up to sales**. Closing the weekend means:
 - matching every payout line to an order and every payout to a deposit,
 - explaining every gap,

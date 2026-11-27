@@ -135,12 +135,12 @@ if (result === "timeout") console.error(`\n${C.red}Timed out; writing what the t
 const tokens = offline ? "offline: 0 tokens" : `${usage.calls} model calls, ${usage.inputTokens.toLocaleString()} in / ${usage.outputTokens.toLocaleString()} out tokens${usage.failures ? `, ${usage.failures} failed` : ""}${usage.budgetHit ? " (call budget reached)" : ""}`
 const report = renderReport(s, { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens })
 writeFileSync(join(OUT, "close-report.md"), report)
-const meta = { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens }
+const ev = evaluate(s)
+const meta = { model, mode: offline ? "offline stand-in" : "live", durationMs: Date.now() - t0, tokens, ev }
 writeFileSync(join(OUT, "close-report.html"), renderHtml(s, meta, { standalone: true }))
 writeFileSync(join(OUT, "close-report.fragment.html"), renderHtml(s, meta, { standalone: false }))
 writeFileSync(join(OUT, "facts.json"), JSON.stringify(s.facts.all(), null, 2))
 writeFileSync(join(OUT, "exceptions.json"), JSON.stringify(s.exceptions, null, 2))
-const ev = evaluate(s)
 writeFileSync(join(OUT, "eval.json"), JSON.stringify({ model, offline, ...ev, usage }, null, 2))
 audit.end()
 
